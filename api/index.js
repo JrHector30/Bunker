@@ -3231,26 +3231,34 @@ app.put('/api/orders/details/:id', async (req, res) => {
     }
 });
 
-// List cashier sessions (arqueos) that started on a given date (YYYY-MM-DD local time)
+// List cashier sessions (arqueos) that started, ended, or were active within a given date or date range (YYYY-MM-DD local time)
 app.get('/api/staff/stats/sessions', async (req, res) => {
-    const { date } = req.query; // Expect YYYY-MM-DD
-    if (!date) return res.status(400).json({ error: "Date is required" });
+    const { date, startDate, endDate } = req.query; // Expect YYYY-MM-DD or range
+    const startStr = startDate || date;
+    const endStr = endDate || date;
+    if (!startStr) return res.status(400).json({ error: "Date or startDate is required" });
 
     try {
         const tenantId = getTenantId(req);
         // Convert YYYY-MM-DD to local Peru Time range (UTC-5)
-        const start = new Date(`${date}T00:00:00.000-05:00`);
-        const end = new Date(`${date}T23:59:59.999-05:00`);
+        const start = new Date(`${startStr}T00:00:00.000-05:00`);
+        const end = new Date(`${endStr}T23:59:59.999-05:00`);
 
         const arqueos = await prisma.arqueo.findMany({
             where: {
                 restauranteId: tenantId,
                 OR: [
                     { fechaInicio: { gte: start, lte: end } },
-                    { fechaFin: { gte: start, lte: end } }
+                    { fechaFin: { gte: start, lte: end } },
+                    {
+                        AND: [
+                            { fechaInicio: { lte: end } },
+                            { OR: [{ fechaFin: { gte: start } }, { fechaFin: null }] }
+                        ]
+                    }
                 ]
             },
-            orderBy: { id: 'asc' }
+            orderBy: { id: 'desc' }
         });
 
         const arqueosWithUsers = await Promise.all(arqueos.map(async (arq) => {
@@ -3258,10 +3266,38 @@ app.get('/api/staff/stats/sessions', async (req, res) => {
                 where: { id: arq.usuarioId },
                 select: { nombre: true }
             });
+
+            // Calculate total ventas and pedidos for this session
+            const comandas = await prisma.comanda.findMany({
+                where: {
+                    estado: 'cerrada',
+                    restauranteId: tenantId,
+                    fecha: {
+                        gte: arq.fechaInicio,
+                        lte: arq.fechaFin || new Date()
+                    }
+                },
+                include: {
+                    detalles: {
+                        include: { plato: true }
+                    }
+                }
+            });
+
+            const totalVentas = comandas.reduce((acc, c) => {
+                const cmdTotal = (c.detalles || []).reduce((sum, d) => {
+                    const price = d.plato ? d.plato.precio : (d.precio || 0);
+                    return sum + (price * d.cantidad);
+                }, 0);
+                return acc + cmdTotal;
+            }, 0);
+
             return {
                 ...arq,
                 numeroSesion: arq.numeroSesion != null ? arq.numeroSesion : arq.id,
-                usuario: userObj ? { nombre: userObj.nombre } : { nombre: 'Hector' }
+                usuario: userObj ? { nombre: userObj.nombre } : { nombre: 'Hector' },
+                totalVentas: parseFloat(totalVentas.toFixed(2)),
+                pedidosCount: comandas.length
             };
         }));
 
@@ -3367,7 +3403,7 @@ app.get('/api/staff/stats', async (req, res) => {
             const waiterComandas = comandas.filter(c => c.usuarioId === w.id);
             const totalTables = waiterComandas.length;
             const totalSales = waiterComandas.reduce((acc, c) => {
-                const orderTotal = c.detalles.reduce((sum, d) => sum + (d.plato.precio * d.cantidad), 0);
+                const orderTotal = (c.detalles || []).reduce((sum, d) => sum + ((d.plato ? d.plato.precio : (d.precio || 0)) * d.cantidad), 0);
                 return acc + orderTotal;
             }, 0);
 
@@ -3478,13 +3514,13 @@ app.get('/api/staff/stats', async (req, res) => {
                 usuarioRol: c.usuario ? c.usuario.rol : 'mozo',
                 mesaId: c.mesaId,
                 mesaNum: c.mesa ? c.mesa.numero : 'Mesa',
-                total: c.detalles.reduce((sum, d) => sum + (d.plato.precio * d.cantidad), 0),
-                detalles: c.detalles.map(d => ({
+                total: (c.detalles || []).reduce((sum, d) => sum + ((d.plato ? d.plato.precio : (d.precio || 0)) * d.cantidad), 0),
+                detalles: (c.detalles || []).map(d => ({
                     id: d.id,
                     platoId: d.platoId,
-                    descripcion: d.plato.nombre,
+                    descripcion: d.plato ? d.plato.nombre : (d.descripcion || 'Producto'),
                     cantidad: d.cantidad,
-                    precio: d.plato.precio,
+                    precio: d.plato ? d.plato.precio : (d.precio || 0),
                     cocineroId: d.cocineroId,
                     cocineroNombre: d.cocinero ? d.cocinero.nombre : null,
                     estado: d.estado,

@@ -5,7 +5,6 @@ import {
   FileDown,
   FolderOpen,
   Inbox,
-  X,
   Check,
   Minus,
   Clock,
@@ -14,15 +13,13 @@ import {
   ChefHat,
   ArrowUpRight,
   AlertCircle,
-  Trash2,
+  HelpCircle,
 } from "lucide-react";
 import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import { format } from "date-fns";
 import { DropdownRangeDatePicker } from "../components/DropdownRangeDatePicker";
-import { formatCurrency, formatNumber } from "../utils/formatters";
 import { useNotification } from "../context/NotificationContext";
-import { useConfirmation } from "../context/ConfirmationContext";
 import { getActiveRestaurantName } from "../utils/tenant";
 
 const WAITER_BAR_COLORS = [
@@ -57,10 +54,14 @@ export default function ReportesView({
   onExportPdf,
 }) {
   const { showToast } = useNotification();
-  const { showConfirmation } = useConfirmation();
 
-  // State
-  const [date, setDate] = useState(new Date());
+  // Date Range state (mode="range", default to today)
+  const [dateRange, setDateRange] = useState(() => {
+    const today = new Date();
+    return { from: today, to: today };
+  });
+
+  // Sessions and Active Arqueo state
   const [sessions, setSessions] = useState([]);
   const [selectedSessionId, setSelectedSessionId] = useState(null);
   const [requiresSelection, setRequiresSelection] = useState(false);
@@ -88,21 +89,26 @@ export default function ReportesView({
     [onNotify, showToast]
   );
 
-  const dateQueryStr = useMemo(() => {
-    if (!date) return format(new Date(), "yyyy-MM-dd");
-    const y = date.getFullYear();
-    const m = String(date.getMonth() + 1).padStart(2, "0");
-    const d = String(date.getDate()).padStart(2, "0");
-    return `${y}-${m}-${d}`;
-  }, [date]);
+  // Formatting date range query parameters
+  const startDateStr = useMemo(() => {
+    if (!dateRange?.from) return format(new Date(), "yyyy-MM-dd");
+    return format(dateRange.from, "yyyy-MM-dd");
+  }, [dateRange]);
 
-  const dateDisplayStr = useMemo(() => {
-    if (!date) return format(new Date(), "dd-MM-yyyy");
-    const y = date.getFullYear();
-    const m = String(date.getMonth() + 1).padStart(2, "0");
-    const d = String(date.getDate()).padStart(2, "0");
-    return `${d}-${m}-${y}`;
-  }, [date]);
+  const endDateStr = useMemo(() => {
+    if (!dateRange?.from) return format(new Date(), "yyyy-MM-dd");
+    return dateRange.to ? format(dateRange.to, "yyyy-MM-dd") : format(dateRange.from, "yyyy-MM-dd");
+  }, [dateRange]);
+
+  const dateRangeDisplayStr = useMemo(() => {
+    if (!dateRange?.from) return format(new Date(), "dd-MM-yyyy");
+    const start = format(dateRange.from, "dd-MM-yyyy");
+    if (dateRange.to && dateRange.to.getTime() !== dateRange.from.getTime()) {
+      const end = format(dateRange.to, "dd-MM-yyyy");
+      return `${start} a ${end}`;
+    }
+    return start;
+  }, [dateRange]);
 
   // Fetch stats for specific arqueo
   const fetchArqueoStats = useCallback((arqueoId, showLoading = true) => {
@@ -137,7 +143,7 @@ export default function ReportesView({
       });
   }, []);
 
-  // Fetch sessions for the selected date
+  // Fetch cashier sessions (arqueos) for the selected date range
   useEffect(() => {
     if (initialSessions && initialSessions.length > 0) {
       setSessions(initialSessions);
@@ -153,7 +159,9 @@ export default function ReportesView({
     setError(null);
 
     setLoading(true);
-    fetch(`/api/staff/stats/sessions?date=${dateQueryStr}&_t=${Date.now()}`)
+    fetch(
+      `/api/staff/stats/sessions?startDate=${startDateStr}&endDate=${endDateStr}&_t=${Date.now()}`
+    )
       .then(async (res) => {
         if (!res.ok) throw new Error(`Error de servidor (Status: ${res.status})`);
         const contentType = res.headers.get("content-type");
@@ -182,9 +190,9 @@ export default function ReportesView({
         setError(err.message || "Error al conectar con el servidor");
         setLoading(false);
       });
-  }, [dateQueryStr, initialSessions, fetchArqueoStats]);
+  }, [startDateStr, endDateStr, initialSessions, fetchArqueoStats]);
 
-  // Polling if session is open
+  // Polling if current session is open
   useEffect(() => {
     if (!selectedSessionId) return;
 
@@ -201,32 +209,8 @@ export default function ReportesView({
     };
   }, [selectedSessionId, sessions, fetchArqueoStats]);
 
-  // Range of days in arqueo
-  const rangeDays = useMemo(() => {
-    if (!arqueoInfo) return [];
-    const days = [];
-    const start = new Date(arqueoInfo.fechaInicio);
-    const end = arqueoInfo.fechaFin ? new Date(arqueoInfo.fechaFin) : new Date();
-
-    const currentDate = new Date(start.getFullYear(), start.getMonth(), start.getDate());
-    const endDate = new Date(end.getFullYear(), end.getMonth(), end.getDate());
-
-    let safety = 0;
-    while (currentDate <= endDate && safety < 100) {
-      const y = currentDate.getFullYear();
-      const m = String(currentDate.getMonth() + 1).padStart(2, "0");
-      const d = String(currentDate.getDate()).padStart(2, "0");
-      const key = `${y}-${m}-${d}`;
-      if (!days.includes(key)) days.push(key);
-      currentDate.setDate(currentDate.getDate() + 1);
-      safety++;
-    }
-    return days;
-  }, [arqueoInfo]);
-
-  // Available days for filter
+  // Available days for filter inside the active session
   const availableDays = useMemo(() => {
-    if (rangeDays.length > 0) return rangeDays;
     const setOfDays = new Set();
     rawComandas.forEach((c) => {
       if (c.fecha) {
@@ -237,53 +221,71 @@ export default function ReportesView({
         setOfDays.add(`${y}-${m}-${dt}`);
       }
     });
+
+    if (arqueoInfo?.fechaInicio) {
+      const dStart = new Date(arqueoInfo.fechaInicio);
+      const yS = dStart.getFullYear();
+      const mS = String(dStart.getMonth() + 1).padStart(2, "0");
+      const dtS = String(dStart.getDate()).padStart(2, "0");
+      setOfDays.add(`${yS}-${mS}-${dtS}`);
+    }
+
     return Array.from(setOfDays).sort();
-  }, [rangeDays, rawComandas]);
+  }, [rawComandas, arqueoInfo]);
 
   // Active consolidated session data
   const activeSession = useMemo(() => {
     if (!arqueoInfo) return null;
 
     const numero = arqueoInfo.numeroSesion != null ? arqueoInfo.numeroSesion : arqueoInfo.id;
-    const startStr = format(new Date(arqueoInfo.fechaInicio), "HH:mm");
-    const endStr = arqueoInfo.fechaFin ? format(new Date(arqueoInfo.fechaFin), "HH:mm") : "Activa";
+    const startStr = format(new Date(arqueoInfo.fechaInicio), "dd/MM HH:mm");
+    const endStr = arqueoInfo.fechaFin
+      ? format(new Date(arqueoInfo.fechaFin), "dd/MM HH:mm")
+      : "Activa";
     const horario = `${startStr} - ${endStr}`;
     const matchedSess = sessions.find((s) => s.id === arqueoInfo.id);
     const responsable = matchedSess?.usuario?.nombre || arqueoInfo.usuario?.nombre || "Hector";
     const estado = arqueoInfo.estado === "abierto" ? "Abierta" : "Cerrada";
 
-    // Ventas Diarias
+    // Ventas Diarias: Build cleanly only for days with sales or active session dates
     const dailyMap = {};
-    rangeDays.forEach((dayStr) => {
-      const parts = dayStr.split("-");
-      dailyMap[dayStr] = {
-        label: `${parts[2]}/${parts[1]}`,
-        dateStr: dayStr,
-        monto: 0,
-      };
-    });
-
     rawComandas.forEach((c) => {
       const cDate = new Date(c.fecha);
       const y = cDate.getFullYear();
       const m = String(cDate.getMonth() + 1).padStart(2, "0");
       const d = String(cDate.getDate()).padStart(2, "0");
       const key = `${y}-${m}-${d}`;
-      if (dailyMap[key]) {
-        dailyMap[key].monto += c.total || 0;
-      } else {
+      if (!dailyMap[key]) {
         dailyMap[key] = {
           label: `${d}/${m}`,
           dateStr: key,
-          monto: c.total || 0,
+          monto: 0,
         };
       }
+      dailyMap[key].monto += c.total || 0;
     });
 
-    const ventasDiarias = Object.values(dailyMap).map((item) => ({
-      ...item,
-      monto: parseFloat(item.monto.toFixed(2)),
-    }));
+    // If no comandas exist, add opening day
+    if (Object.keys(dailyMap).length === 0 && arqueoInfo?.fechaInicio) {
+      const dStart = new Date(arqueoInfo.fechaInicio);
+      const yS = dStart.getFullYear();
+      const mS = String(dStart.getMonth() + 1).padStart(2, "0");
+      const dtS = String(dStart.getDate()).padStart(2, "0");
+      const key = `${yS}-${mS}-${dtS}`;
+      dailyMap[key] = {
+        label: `${dtS}/${mS}`,
+        dateStr: key,
+        monto: 0,
+      };
+    }
+
+    // Sort chronologically and format
+    const ventasDiarias = Object.values(dailyMap)
+      .sort((a, b) => a.dateStr.localeCompare(b.dateStr))
+      .map((item) => ({
+        ...item,
+        monto: parseFloat(item.monto.toFixed(2)),
+      }));
 
     // Target comandas filtered by dayRangeFilter
     const targetComandas =
@@ -303,7 +305,8 @@ export default function ReportesView({
     // Ventas por mozo
     const waitersMap = {};
     targetComandas.forEach((c) => {
-      const uName = c.usuarioNombre || (c.usuarioRol === "admin" ? "Administrador" : "Sin mozo asignado");
+      const uName =
+        c.usuarioNombre || (c.usuarioRol === "admin" ? "Administrador" : "Sin mozo asignado");
       if (!waitersMap[uName]) {
         waitersMap[uName] = { mozo: uName, pedidos: 0, total: 0 };
       }
@@ -403,7 +406,9 @@ export default function ReportesView({
             kardexStatus = "Pendiente de cobro";
           } else {
             const hasMovement = movimientosInsumo.some(
-              (k) => k.motivo && (k.motivo.includes(`Comanda ID: ${c.id}`) || k.motivo.includes(`Comanda #${c.id}`))
+              (k) =>
+                k.motivo &&
+                (k.motivo.includes(`Comanda ID: ${c.id}`) || k.motivo.includes(`Comanda #${c.id}`))
             );
             kardexStatus = hasMovement ? "Stock descontado" : "Stock verificado";
           }
@@ -439,7 +444,7 @@ export default function ReportesView({
     return {
       id: arqueoInfo.id,
       numero,
-      fechaIso: dateQueryStr,
+      fechaIso: startDateStr,
       horario,
       estado,
       responsable,
@@ -450,23 +455,14 @@ export default function ReportesView({
       platosPorCocinero,
       comandas,
     };
-  }, [arqueoInfo, sessions, rangeDays, rawComandas, dayRangeFilter, movimientosInsumo, dateQueryStr]);
-
-  // Handle Date changes
-  const handleDateChange = (nextDate) => {
-    if (!nextDate) return;
-    setDate(new Date(nextDate));
-    setSelectedSessionId(null);
-    setRequiresSelection(false);
-    setDayRangeFilter("TODO");
-  };
-
-  const handleClear = () => {
-    setDate(new Date());
-    setSelectedSessionId(null);
-    setRequiresSelection(false);
-    setDayRangeFilter("TODO");
-  };
+  }, [
+    arqueoInfo,
+    sessions,
+    rawComandas,
+    dayRangeFilter,
+    movimientosInsumo,
+    startDateStr,
+  ]);
 
   // Visible Comandas for current filter
   const visibleComandas = useMemo(() => {
@@ -525,13 +521,12 @@ export default function ReportesView({
     if (onExportPdf) {
       onExportPdf(activeSession);
       notifyUser(
-        `Reporte PDF de Arqueo #${activeSession.numero} (${formatDateDisplay(activeSession.fechaIso)}) generado.`,
+        `Reporte PDF de Arqueo #${activeSession.numero} (${dateRangeDisplayStr}) generado.`,
         "success"
       );
       return;
     }
 
-    // Generate real PDF with jsPDF and autoTable
     const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
     const restName = getActiveRestaurantName();
     const rangeLabel = arqueoInfo.fechaFin
@@ -563,9 +558,9 @@ export default function ReportesView({
     const cardWidth = 43;
     const cardHeight = 18;
     const kpis = [
-      { label: "VENTAS TOTALES", val: `S/. ${formatCurrency(activeSession.ventaTotal)}`, color: [16, 185, 129] },
-      { label: "COMANDAS COBRADAS", val: `${formatNumber(activeSession.pedidosAtendidos)}`, color: [14, 165, 233] },
-      { label: "PLATOS COCINA", val: `${formatNumber(totalDishesPrepared)}`, color: [168, 85, 247] },
+      { label: "VENTAS TOTALES", val: `S/. ${activeSession.ventaTotal.toFixed(2)}`, color: [16, 185, 129] },
+      { label: "COMANDAS COBRADAS", val: `${activeSession.pedidosAtendidos}`, color: [14, 165, 233] },
+      { label: "PLATOS COCINA", val: `${totalDishesPrepared}`, color: [168, 85, 247] },
       { label: "FILTRO FECHA", val: dayRangeFilter === "TODO" ? "Todo el rango" : dayRangeFilter, color: [245, 158, 11] },
     ];
 
@@ -587,15 +582,15 @@ export default function ReportesView({
 
     let currentY = 68;
 
-    // Table 1: Mozos
+    // Table 1: Mozos (centered)
     doc.setFontSize(12);
     doc.setFont("helvetica", "bold");
     doc.setTextColor(30, 41, 59);
     doc.text("1. Rendimiento del Personal de Salón (Mozos)", 14, currentY);
 
     const waiterRows = activeSession.ventasPorMozo.map((w) => {
-      const avg = w.pedidos > 0 ? (w.total / w.pedidos) : 0;
-      return [w.mozo, `${formatNumber(w.pedidos)}`, `S/. ${formatCurrency(avg)}`, `S/. ${formatCurrency(w.total)}`];
+      const avg = w.pedidos > 0 ? (w.total / w.pedidos).toFixed(2) : "0.00";
+      return [w.mozo, `${w.pedidos}`, `S/. ${avg}`, `S/. ${w.total.toFixed(2)}`];
     });
 
     autoTable(doc, {
@@ -603,14 +598,14 @@ export default function ReportesView({
       head: [["Nombre del Mozo", "Comandas Atendidas", "Ticket Promedio", "Venta Total Cobrada"]],
       body: waiterRows.length > 0 ? waiterRows : [["Sin datos de mozos", "-", "-", "0.00"]],
       theme: "striped",
-      headStyles: { fillColor: [15, 23, 42], textColor: 255, fontStyle: "bold", fontSize: 9 },
-      bodyStyles: { fontSize: 8.5, textColor: 50 },
+      headStyles: { fillColor: [15, 23, 42], textColor: 255, fontStyle: "bold", fontSize: 9, halign: "center" },
+      bodyStyles: { fontSize: 8.5, textColor: 50, halign: "center" },
       margin: { left: 14, right: 14 },
     });
 
     currentY = doc.lastAutoTable.finalY + 10;
 
-    // Table 2: Cocina
+    // Table 2: Cocina (centered)
     doc.setFontSize(12);
     doc.setFont("helvetica", "bold");
     doc.setTextColor(30, 41, 59);
@@ -618,7 +613,7 @@ export default function ReportesView({
 
     const cookRows = activeSession.platosPorCocinero.map((c) => [
       c.cocinero,
-      `${formatNumber(c.platos)}`,
+      `${c.platos}`,
       `${c.porcentaje}%`,
       c.tiempoPromMin > 0 ? `${c.tiempoPromMin.toFixed(2)} min` : "Sin tiempo",
     ]);
@@ -628,14 +623,14 @@ export default function ReportesView({
       head: [["Cocinero", "Platos Despachados", "% Participación", "Tiempo Promedio de Prep."]],
       body: cookRows.length > 0 ? cookRows : [["Sin datos de cocina", "-", "-", "-"]],
       theme: "striped",
-      headStyles: { fillColor: [249, 115, 22], textColor: 255, fontStyle: "bold", fontSize: 9 },
-      bodyStyles: { fontSize: 8.5, textColor: 50 },
+      headStyles: { fillColor: [249, 115, 22], textColor: 255, fontStyle: "bold", fontSize: 9, halign: "center" },
+      bodyStyles: { fontSize: 8.5, textColor: 50, halign: "center" },
       margin: { left: 14, right: 14 },
     });
 
     currentY = doc.lastAutoTable.finalY + 10;
 
-    // Table 3: Auditoría
+    // Table 3: Auditoría (centered)
     if (currentY > 230) {
       doc.addPage();
       currentY = 20;
@@ -657,7 +652,7 @@ export default function ReportesView({
           `${item.cantidad}× ${item.nombre}`,
           item.cocinero,
           item.kardexStatus,
-          `S/. ${formatCurrency(item.subtotal)}`,
+          `S/. ${item.subtotal.toFixed(2)}`,
         ]);
       });
     });
@@ -667,8 +662,8 @@ export default function ReportesView({
       head: [["Comanda", "Mesa", "Mozo", "Hora", "Producto", "Cocinero", "Kardex", "Subtotal"]],
       body: auditoriaRows.length > 0 ? auditoriaRows : [["Sin comandas auditadas", "-", "-", "-", "-", "-", "-", "0.00"]],
       theme: "grid",
-      headStyles: { fillColor: [16, 185, 129], textColor: 255, fontStyle: "bold", fontSize: 8.5 },
-      bodyStyles: { fontSize: 7.5, textColor: 50 },
+      headStyles: { fillColor: [16, 185, 129], textColor: 255, fontStyle: "bold", fontSize: 8.5, halign: "center" },
+      bodyStyles: { fontSize: 7.5, textColor: 50, halign: "center" },
       margin: { left: 14, right: 14 },
     });
 
@@ -689,35 +684,9 @@ export default function ReportesView({
     doc.save(`${safeName}_Reporte_Arqueo_${sesionNum}.pdf`);
 
     notifyUser(
-      `Reporte PDF de Arqueo #${sesionNum} (${dateDisplayStr}) descargado exitosamente.`,
+      `Reporte PDF de Arqueo #${sesionNum} (${dateRangeDisplayStr}) descargado exitosamente.`,
       "success"
     );
-  };
-
-  // Danger delete action for day
-  const handleCleanDay = async () => {
-    if (!arqueoInfo) return;
-    const arqueoLabel = `Arqueo N° ${arqueoInfo.numeroSesion != null ? arqueoInfo.numeroSesion : arqueoInfo.id}`;
-    if (
-      !(await showConfirmation(
-        `⚠ PELIGRO:\n\n¿Estás seguro de ELIMINAR PERMANENTEMENTE todas las ventas y registros asociados a la sesión de caja del día ${dateDisplayStr} (${arqueoLabel})?\n\nEsta acción NO se puede deshacer.`,
-        { type: "danger" }
-      ))
-    )
-      return;
-
-    try {
-      const res = await fetch(`/api/staff/stats/daily?date=${dateQueryStr}`, { method: "DELETE" });
-      const data = await res.json();
-      if (res.ok) {
-        notifyUser(data.message || "Ventas eliminadas correctamente", "error");
-        setDate(new Date());
-      } else {
-        notifyUser("Error: " + data.error, "error");
-      }
-    } catch {
-      notifyUser("Error de conexión al eliminar datos", "error");
-    }
   };
 
   const detailTabs = activeSession
@@ -739,11 +708,19 @@ export default function ReportesView({
           </h1>
           {activeSession ? (
             <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-neutral-500 dark:text-neutral-400 tabular-nums">
-              <span className="font-medium text-neutral-800 dark:text-neutral-200">
+              <span className="font-semibold text-neutral-900 dark:text-neutral-100">
                 Arqueo #{activeSession.numero}
               </span>
               <span aria-hidden="true">·</span>
-              <span>{activeSession.estado}</span>
+              <span
+                className={`font-medium ${
+                  activeSession.estado === "Abierta"
+                    ? "text-emerald-600 dark:text-emerald-400"
+                    : "text-neutral-600 dark:text-neutral-400"
+                }`}
+              >
+                {activeSession.estado}
+              </span>
               <span aria-hidden="true">·</span>
               <span>{activeSession.horario}</span>
               <span aria-hidden="true">·</span>
@@ -751,15 +728,15 @@ export default function ReportesView({
             </div>
           ) : (
             <p className="mt-1.5 mb-0 text-xs text-neutral-500 dark:text-neutral-400">
-              Ventas por arqueo, rendimiento de mozos, cocina y auditoría de comandas.
+              Ventas por rango de caja, rendimiento de mozos, cocina y auditoría de comandas.
             </p>
           )}
         </div>
 
-        {/* Barra de controles con DropdownRangeDatePicker propio */}
+        {/* Barra de controles: Selector de Arqueo + DropdownRangeDatePicker en modo range */}
         <div className="flex flex-wrap items-center gap-2 shrink-0 relative z-30">
           {sessions.length > 1 && (
-            <div className="relative flex-1 sm:flex-initial min-w-[215px]">
+            <div className="relative flex-1 sm:flex-initial min-w-[220px]">
               <select
                 value={selectedSessionId ?? ""}
                 onChange={(e) => {
@@ -779,12 +756,12 @@ export default function ReportesView({
                 {!activeSession && <option value="">Seleccionar arqueo...</option>}
                 {sessions.map((s) => {
                   const num = s.numeroSesion != null ? s.numeroSesion : s.id;
-                  const startStr = format(new Date(s.fechaInicio), "HH:mm");
-                  const endStr = s.fechaFin ? format(new Date(s.fechaFin), "HH:mm") : "Activa";
-                  const userName = s.usuario?.nombre || "Hector";
+                  const startStr = format(new Date(s.fechaInicio), "dd/MM HH:mm");
+                  const user = s.usuario?.nombre || "Hector";
+                  const totalStr = s.totalVentas != null ? `S/. ${s.totalVentas.toFixed(2)}` : "";
                   return (
                     <option key={s.id} value={s.id}>
-                      Arqueo #{num} ({startStr} - {endStr}) · {userName}
+                      Arqueo #{num} ({startStr}) {totalStr ? `· ${totalStr}` : ""} · {user}
                     </option>
                   );
                 })}
@@ -793,55 +770,30 @@ export default function ReportesView({
             </div>
           )}
 
-          {/* Date Picker propio del sistema */}
-          <div className="relative flex-1 sm:flex-initial min-w-[180px]">
+          {/* Date Picker en modo RANGO (exactamente como en Caja) */}
+          <div className="relative flex-1 sm:flex-initial min-w-[210px]">
             <DropdownRangeDatePicker
-              mode="single"
-              value={date}
-              onChange={(selectedDate) => {
-                if (selectedDate) {
-                  setDate(selectedDate);
-                  setSelectedSessionId(null);
-                  setFilteredDay("TODO");
-                  setDayRangeFilter("TODO");
-                }
+              mode="range"
+              value={dateRange}
+              onChange={(range) => {
+                setDateRange(range);
+                setSelectedSessionId(null);
+                setDayRangeFilter("TODO");
               }}
-              placeholder="Seleccionar Fecha"
+              placeholder="Filtrar por Fecha"
               triggerClassName="!h-9 !rounded-lg text-xs font-medium !border-neutral-200 dark:!border-neutral-800 !bg-white dark:!bg-neutral-950 text-neutral-800 dark:text-neutral-200"
             />
           </div>
 
-          <button
-            type="button"
-            onClick={handleClear}
-            title="Restablecer a hoy"
-            aria-label="Restablecer fecha"
-            className="w-9 h-9 rounded-lg border border-solid border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 text-neutral-500 hover:text-neutral-900 dark:hover:text-white hover:bg-neutral-50 dark:hover:bg-neutral-900 flex items-center justify-center cursor-pointer shrink-0 transition-colors"
-          >
-            <X className="w-3.5 h-3.5" />
-          </button>
-
           {activeSession && (
-            <>
-              <button
-                type="button"
-                onClick={handleExportPdfClick}
-                className="h-9 px-3.5 rounded-lg border-0 bg-neutral-950 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white dark:text-neutral-950 text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap transition-colors"
-              >
-                <FileDown className="w-3.5 h-3.5" />
-                <span>Exportar PDF</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={handleCleanDay}
-                title="Eliminar registros de este arqueo"
-                aria-label="Eliminar registros"
-                className="w-9 h-9 rounded-lg border border-solid border-rose-200 dark:border-rose-900/50 bg-white dark:bg-neutral-950 text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center justify-center cursor-pointer shrink-0 transition-colors"
-              >
-                <Trash2 className="w-3.5 h-3.5" />
-              </button>
-            </>
+            <button
+              type="button"
+              onClick={handleExportPdfClick}
+              className="h-9 px-3.5 rounded-lg border-0 bg-neutral-950 dark:bg-white hover:bg-neutral-800 dark:hover:bg-neutral-200 text-white dark:text-neutral-950 text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer shrink-0 whitespace-nowrap transition-colors"
+            >
+              <FileDown className="w-3.5 h-3.5" />
+              <span>Exportar PDF</span>
+            </button>
           )}
         </div>
       </header>
@@ -863,7 +815,11 @@ export default function ReportesView({
           <p className="text-xs text-neutral-500 dark:text-neutral-400 mt-1 mb-4">{error}</p>
           <button
             type="button"
-            onClick={() => (selectedSessionId ? fetchArqueoStats(selectedSessionId, true) : setDate(new Date(date)))}
+            onClick={() =>
+              selectedSessionId
+                ? fetchArqueoStats(selectedSessionId, true)
+                : setDateRange({ from: new Date(), to: new Date() })
+            }
             className="h-8 px-3 rounded-lg border border-solid border-neutral-200 dark:border-neutral-800 text-xs font-medium text-neutral-800 dark:text-neutral-200 hover:bg-neutral-50 dark:hover:bg-neutral-900 cursor-pointer"
           >
             Reintentar
@@ -871,52 +827,57 @@ export default function ReportesView({
         </div>
       )}
 
-      {/* ESTADO 1: Sin sesión de caja */}
+      {/* ESTADO 1: Sin sesiones de caja en el rango */}
       {!loading && !error && sessions.length === 0 && (
         <section className="rounded-xl bg-white dark:bg-neutral-950 border border-solid border-neutral-200/80 dark:border-neutral-800 px-6 py-14 sm:py-20 text-center">
           <div className="w-11 h-11 rounded-xl border border-solid border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 text-neutral-500 dark:text-neutral-400 flex items-center justify-center mx-auto">
             <Inbox className="w-5 h-5 stroke-[1.75]" />
           </div>
           <h2 className="mt-4 mb-0 text-base font-semibold text-neutral-950 dark:text-white">
-            No hay sesión de caja registrada
+            No se encontraron aperturas de caja
           </h2>
           <p className="mt-1.5 mb-0 text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 max-w-md mx-auto">
-            No se encontró apertura de caja para el {dateDisplayStr}. Selecciona otra fecha o consulta un arqueo reciente.
+            No hay arqueos registrados en el rango de fechas ({dateRangeDisplayStr}). Prueba seleccionando otro rango o vuelve al día de hoy.
           </p>
 
           <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
             <button
               type="button"
-              onClick={handleClear}
+              onClick={() => {
+                const today = new Date();
+                setDateRange({ from: today, to: today });
+              }}
               className="h-9 px-3.5 rounded-lg border border-solid border-neutral-200 dark:border-neutral-800 bg-white dark:bg-neutral-950 hover:bg-neutral-50 dark:hover:bg-neutral-900 text-xs font-medium text-neutral-700 dark:text-neutral-200 cursor-pointer whitespace-nowrap transition-colors"
             >
-              Ir a Hoy ({formatDateDisplay(format(new Date(), "yyyy-MM-dd"))})
+              Ir al día de hoy ({format(new Date(), "dd-MM-yyyy")})
             </button>
           </div>
         </section>
       )}
 
-      {/* ESTADO 2: Múltiples sesiones detectadas */}
-      {!loading && !error && (sessions.length > 1 && (!activeSession || requiresSelection)) && (
+      {/* ESTADO 2: Múltiples sesiones detectadas en el rango */}
+      {!loading && !error && sessions.length > 1 && (!activeSession || requiresSelection) && (
         <section className="rounded-xl bg-white dark:bg-neutral-950 border border-solid border-neutral-200/80 dark:border-neutral-800 p-6 sm:p-10">
           <div className="max-w-lg">
             <div className="w-10 h-10 rounded-xl border border-solid border-neutral-200 dark:border-neutral-800 bg-neutral-50 dark:bg-neutral-900 text-neutral-600 dark:text-neutral-300 flex items-center justify-center">
               <FolderOpen className="w-5 h-5 stroke-[1.75]" />
             </div>
             <h2 className="mt-4 mb-0 text-base font-semibold text-neutral-950 dark:text-white">
-              Múltiples sesiones detectadas
+              Cajas aperturadas y cerradas ({sessions.length})
             </h2>
             <p className="mt-1 mb-0 text-xs sm:text-sm text-neutral-500 dark:text-neutral-400">
-              Se abrieron {sessions.length} arqueos de caja el {dateDisplayStr}. Elige una sesión para inspeccionar su detalle.
+              Se encontraron {sessions.length} sesiones de caja en el período {dateRangeDisplayStr}. Elige una para ver su reporte detallado.
             </p>
           </div>
 
-          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+          <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
             {sessions.map((sess) => {
               const num = sess.numeroSesion != null ? sess.numeroSesion : sess.id;
-              const startStr = format(new Date(sess.fechaInicio), "HH:mm");
-              const endStr = sess.fechaFin ? format(new Date(sess.fechaFin), "HH:mm") : "Activa";
+              const startStr = format(new Date(sess.fechaInicio), "dd/MM/yy HH:mm");
+              const endStr = sess.fechaFin ? format(new Date(sess.fechaFin), "dd/MM/yy HH:mm") : "Activa";
               const userName = sess.usuario?.nombre || "Hector";
+              const isClosed = sess.estado === "cerrado" || sess.estado === "cerrada";
+
               return (
                 <button
                   key={sess.id}
@@ -926,26 +887,38 @@ export default function ReportesView({
                     setSelectedSessionId(sess.id);
                     fetchArqueoStats(sess.id, true);
                   }}
-                  className="group rounded-xl border border-solid border-neutral-200/90 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/40 hover:bg-white dark:hover:bg-neutral-900 hover:border-neutral-900 dark:hover:border-neutral-300 p-4 text-left transition-all cursor-pointer"
+                  className="group rounded-xl border border-solid border-neutral-200/90 dark:border-neutral-800 bg-neutral-50/50 dark:bg-neutral-900/40 hover:bg-white dark:hover:bg-neutral-900 hover:border-neutral-900 dark:hover:border-neutral-300 p-4 text-left transition-all cursor-pointer flex flex-col justify-between"
                 >
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-sm font-semibold text-neutral-950 dark:text-white tabular-nums">
-                      Arqueo #{num}
-                    </span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-neutral-400 group-hover:text-neutral-950 dark:group-hover:text-white transition-colors" />
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-sm font-semibold text-neutral-950 dark:text-white tabular-nums">
+                        Arqueo #{num}
+                      </span>
+                      <span
+                        className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+                          !isClosed
+                            ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
+                            : "bg-neutral-200/80 text-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
+                        }`}
+                      >
+                        {!isClosed ? "Abierta" : "Cerrada"}
+                      </span>
+                    </div>
+
+                    <p className="mt-2.5 mb-0 text-xl font-bold text-neutral-900 dark:text-neutral-100 tabular-nums">
+                      S/. {sess.totalVentas != null ? sess.totalVentas.toFixed(2) : "0.00"}
+                    </p>
+
+                    <p className="mt-1 mb-0 text-[11px] text-neutral-400">
+                      {sess.pedidosCount != null ? `${sess.pedidosCount} comandas cobradas` : "Sin comandas"}
+                    </p>
                   </div>
-                  <p className="mt-2 mb-0 text-lg font-semibold text-neutral-900 dark:text-neutral-100 tabular-nums">
-                    {sess.totalVentas != null
-                      ? `S/. ${formatCurrency(sess.totalVentas)}`
-                      : sess.estado === "abierto"
-                      ? "En curso"
-                      : "Cerrada"}
-                  </p>
-                  <div className="mt-2.5 pt-2.5 border-0 border-t border-solid border-neutral-200/70 dark:border-neutral-800 flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400 tabular-nums">
-                    <span>
-                      {startStr} - {endStr}
+
+                  <div className="mt-3 pt-2.5 border-0 border-t border-solid border-neutral-200/70 dark:border-neutral-800 flex items-center justify-between text-[11px] text-neutral-500 dark:text-neutral-400 tabular-nums">
+                    <span className="truncate mr-2" title={`${startStr} a ${endStr}`}>
+                      {startStr}
                     </span>
-                    <span>{userName}</span>
+                    <span className="font-medium shrink-0">{userName}</span>
                   </div>
                 </button>
               );
@@ -957,18 +930,33 @@ export default function ReportesView({
       {/* ESTADO 3: Reporte Completo (cuando se selecciona una Caja) */}
       {!loading && !error && activeSession && (
         <div className="space-y-6">
+          {/* Mensaje informativo si el arqueo seleccionado no tuvo comandas */}
+          {activeSession.pedidosAtendidos === 0 && (
+            <div className="rounded-xl border border-solid border-neutral-200/80 dark:border-neutral-800 bg-neutral-50/60 dark:bg-neutral-900/40 p-5 text-center">
+              <div className="flex items-center justify-center gap-2 text-neutral-700 dark:text-neutral-300 font-medium text-sm">
+                <HelpCircle className="w-4 h-4 text-neutral-400" />
+                <span>
+                  El Arqueo #{activeSession.numero} no registró ventas ni comandas cobradas durante su período ({activeSession.horario}).
+                </span>
+              </div>
+              <p className="mt-1 mb-0 text-xs text-neutral-400">
+                Puedes cambiar a otro arqueo en el selector superior o elegir un rango de fechas con mayor actividad.
+              </p>
+            </div>
+          )}
+
           {/* Franja unificada de 4 KPIs */}
           <section
             aria-label="Indicadores principales del arqueo"
-            className="rounded-xl bg-white dark:bg-neutral-950 border border-solid border-neutral-200/80 dark:border-neutral-800 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x-0 sm:divide-x divide-neutral-200/80 dark:divide-neutral-800"
+            className="rounded-xl bg-white dark:bg-neutral-950 border border-solid border-neutral-200/80 dark:border-neutral-800 grid grid-cols-2 lg:grid-cols-4 divide-y lg:divide-y-0 divide-x-0 sm:divide-x divide-neutral-200/80 dark:divide-neutral-800 text-center"
           >
             <div className="p-5">
-              <div className="flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
+              <div className="flex items-center justify-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400">
                 <span>Venta total</span>
                 <Receipt className="w-3.5 h-3.5 text-neutral-400" />
               </div>
               <p className="mt-2 mb-0 text-2xl sm:text-[28px] font-semibold tracking-tight text-neutral-950 dark:text-white tabular-nums">
-                S/. {formatCurrency(activeSession.ventaTotal)}
+                S/. {activeSession.ventaTotal.toFixed(2)}
               </p>
               <p className="mt-1 mb-0 text-[11px] text-neutral-400 dark:text-neutral-500">
                 Cobrado en arqueo #{activeSession.numero}
@@ -976,12 +964,12 @@ export default function ReportesView({
             </div>
 
             <div className="p-5">
-              <div className="flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
+              <div className="flex items-center justify-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400">
                 <span>Pedidos atendidos</span>
                 <Users className="w-3.5 h-3.5 text-neutral-400" />
               </div>
               <p className="mt-2 mb-0 text-2xl sm:text-[28px] font-semibold tracking-tight text-neutral-950 dark:text-white tabular-nums">
-                {formatNumber(activeSession.pedidosAtendidos)}
+                {activeSession.pedidosAtendidos}
               </p>
               <p className="mt-1 mb-0 text-[11px] text-neutral-400 dark:text-neutral-500">
                 Comandas finalizadas
@@ -989,12 +977,12 @@ export default function ReportesView({
             </div>
 
             <div className="p-5">
-              <div className="flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
+              <div className="flex items-center justify-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400">
                 <span>Ticket promedio</span>
                 <span className="text-[11px] font-mono text-neutral-400">AVG</span>
               </div>
               <p className="mt-2 mb-0 text-2xl sm:text-[28px] font-semibold tracking-tight text-neutral-950 dark:text-white tabular-nums">
-                S/. {formatCurrency(avgTicket)}
+                S/. {avgTicket.toFixed(2)}
               </p>
               <p className="mt-1 mb-0 text-[11px] text-neutral-400 dark:text-neutral-500">
                 Por comanda cobrada
@@ -1002,12 +990,12 @@ export default function ReportesView({
             </div>
 
             <div className="p-5">
-              <div className="flex items-center justify-between text-xs text-neutral-500 dark:text-neutral-400">
+              <div className="flex items-center justify-center gap-1.5 text-xs text-neutral-500 dark:text-neutral-400">
                 <span>Producción cocina</span>
                 <Clock className="w-3.5 h-3.5 text-neutral-400" />
               </div>
               <p className="mt-2 mb-0 text-2xl sm:text-[28px] font-semibold tracking-tight text-neutral-950 dark:text-white tabular-nums">
-                {formatNumber(totalDishesPrepared)}
+                {totalDishesPrepared}
               </p>
               <p className="mt-1 mb-0 text-[11px] text-neutral-400 dark:text-neutral-500 tabular-nums">
                 Promedio {avgPrepTime.toFixed(2)} min / plato
@@ -1015,10 +1003,10 @@ export default function ReportesView({
             </div>
           </section>
 
-          {/* 3 Gráficos Estadísticos (con color) */}
+          {/* 3 Gráficos Estadísticos (con color y diseño compacto sin desbordamiento) */}
           <section className="grid grid-cols-1 lg:grid-cols-3 gap-4">
             {/* Gráfico 1: Ventas Diarias */}
-            <div className="rounded-xl bg-white dark:bg-neutral-950 border border-solid border-neutral-200/80 dark:border-neutral-800 p-5 flex flex-col justify-between">
+            <div className="rounded-xl bg-white dark:bg-neutral-950 border border-solid border-neutral-200/80 dark:border-neutral-800 p-5 flex flex-col justify-between overflow-hidden">
               <div className="flex items-baseline justify-between gap-2">
                 <h2 className="m-0 text-sm font-semibold text-neutral-950 dark:text-white">
                   Ventas diarias
@@ -1029,10 +1017,11 @@ export default function ReportesView({
                 </span>
               </div>
 
-              <div className="mt-5 relative h-40 flex items-end justify-around gap-3 px-1">
+              {/* Contenedor compacto con columna unificada (monto + barra + fecha) */}
+              <div className="mt-5 relative h-44 flex items-end justify-around gap-2 px-1 overflow-x-auto min-w-0">
                 <div
                   aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 flex flex-col justify-between"
+                  className="pointer-events-none absolute inset-0 flex flex-col justify-between pb-7"
                 >
                   <div className="border-0 border-b border-dashed border-neutral-200/70 dark:border-neutral-800/80" />
                   <div className="border-0 border-b border-dashed border-neutral-200/70 dark:border-neutral-800/80" />
@@ -1040,8 +1029,8 @@ export default function ReportesView({
                 </div>
 
                 {activeSession.ventasDiarias.length === 0 ? (
-                  <div className="relative z-10 w-full text-center text-xs text-neutral-400 my-auto">
-                    Sin ventas registradas
+                  <div className="relative z-10 w-full text-center text-xs text-neutral-400 my-auto pb-6">
+                    Sin ventas registradas en este período
                   </div>
                 ) : (
                   activeSession.ventasDiarias.map((d) => {
@@ -1050,6 +1039,7 @@ export default function ReportesView({
                         ? Math.max(8, Math.round((d.monto / maxDailySale) * 100))
                         : 0;
                     const isSelected = dayRangeFilter === d.dateStr;
+
                     return (
                       <div
                         key={d.label}
@@ -1058,17 +1048,18 @@ export default function ReportesView({
                             setDayRangeFilter((prev) => (prev === d.dateStr ? "TODO" : d.dateStr));
                           }
                         }}
-                        className="relative z-10 flex-1 flex flex-col items-center justify-end h-full group cursor-pointer"
-                        title={`${d.label}: S/. ${formatCurrency(d.monto)}`}
+                        className="relative z-10 flex flex-col items-center justify-end h-full min-w-[32px] max-w-[48px] flex-1 group cursor-pointer"
+                        title={`${d.label}: S/. ${d.monto.toFixed(2)}`}
                       >
-                        {d.monto > 0 && (
-                          <span className="text-[10.5px] font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums mb-1.5 opacity-90 group-hover:opacity-100 transition-opacity">
-                            {formatNumber(d.monto)}
-                          </span>
-                        )}
+                        {/* Monto arriba de la barra */}
+                        <span className="text-[10px] font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums mb-1 opacity-90 group-hover:opacity-100 transition-opacity truncate max-w-full">
+                          {d.monto > 0 ? d.monto : ""}
+                        </span>
+
+                        {/* Barra vertical */}
                         <div
                           style={{ height: d.monto > 0 ? `${pct}%` : "2px" }}
-                          className={`w-full max-w-[26px] rounded-t-sm transition-colors ${
+                          className={`w-full max-w-[24px] rounded-t-sm transition-colors ${
                             isSelected
                               ? "bg-neutral-950 dark:bg-white"
                               : d.monto > 0
@@ -1076,21 +1067,20 @@ export default function ReportesView({
                               : "bg-neutral-200 dark:bg-neutral-800"
                           }`}
                         />
+
+                        {/* Fecha exactamente debajo de su respectiva barra */}
+                        <span className="mt-2 text-[10.5px] text-neutral-400 dark:text-neutral-500 tabular-nums whitespace-nowrap text-center select-none">
+                          {d.label}
+                        </span>
                       </div>
                     );
                   })
                 )}
               </div>
-
-              <div className="flex justify-around gap-1 pt-2.5 text-[11px] text-neutral-400 tabular-nums">
-                {activeSession.ventasDiarias.map((d) => (
-                  <span key={d.label}>{d.label}</span>
-                ))}
-              </div>
             </div>
 
             {/* Gráfico 2: Ventas por Mozo */}
-            <div className="rounded-xl bg-white dark:bg-neutral-950 border border-solid border-neutral-200/80 dark:border-neutral-800 p-5 flex flex-col justify-between">
+            <div className="rounded-xl bg-white dark:bg-neutral-950 border border-solid border-neutral-200/80 dark:border-neutral-800 p-5 flex flex-col justify-between overflow-hidden">
               <div className="flex items-baseline justify-between gap-2">
                 <h2 className="m-0 text-sm font-semibold text-neutral-950 dark:text-white">
                   Ventas por mozo
@@ -1114,11 +1104,11 @@ export default function ReportesView({
                           <span className="font-medium text-neutral-900 dark:text-neutral-100 truncate">
                             {w.mozo}
                             <span className="ml-1.5 text-[11px] font-normal text-neutral-400 tabular-nums">
-                              · {formatNumber(w.pedidos)} {w.pedidos === 1 ? "pedido" : "pedidos"}
+                              · {w.pedidos} {w.pedidos === 1 ? "pedido" : "pedidos"}
                             </span>
                           </span>
                           <span className="font-semibold text-neutral-950 dark:text-white tabular-nums shrink-0">
-                            S/. {formatCurrency(w.total)}
+                            S/. {w.total.toFixed(2)}
                           </span>
                         </div>
                         <div className="h-2.5 w-full rounded-full bg-neutral-100 dark:bg-neutral-900 overflow-hidden">
@@ -1142,7 +1132,7 @@ export default function ReportesView({
             </div>
 
             {/* Gráfico 3: Platos por Cocinero */}
-            <div className="rounded-xl bg-white dark:bg-neutral-950 border border-solid border-neutral-200/80 dark:border-neutral-800 p-5 flex flex-col justify-between">
+            <div className="rounded-xl bg-white dark:bg-neutral-950 border border-solid border-neutral-200/80 dark:border-neutral-800 p-5 flex flex-col justify-between overflow-hidden">
               <div className="flex items-baseline justify-between gap-2">
                 <h2 className="m-0 text-sm font-semibold text-neutral-950 dark:text-white">
                   Platos por cocinero
@@ -1195,7 +1185,7 @@ export default function ReportesView({
                       })()
                     )}
                   </svg>
-                  <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+                  <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none text-center">
                     <span className="text-xl font-semibold text-neutral-950 dark:text-white tabular-nums leading-none">
                       {totalDishesPrepared}
                     </span>
@@ -1205,7 +1195,7 @@ export default function ReportesView({
 
                 <div className="flex-1 min-w-0 space-y-2.5">
                   {activeSession.platosPorCocinero.length === 0 ? (
-                    <div className="text-xs text-neutral-400">Sin datos de cocina</div>
+                    <div className="text-xs text-neutral-400 text-center">Sin datos de cocina</div>
                   ) : (
                     activeSession.platosPorCocinero.map((chef) => (
                       <div
@@ -1299,19 +1289,19 @@ export default function ReportesView({
               </div>
             </div>
 
-            {/* TAB 1: Mozos */}
+            {/* TAB 1: Mozos (Todas las columnas y contenidos centrados al medio) */}
             {activeTab === "mozos" && (
               <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse">
+                <table className="w-full border-collapse">
                   <thead>
-                    <tr className="border-0 border-b border-solid border-neutral-200/80 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
-                      <th className="py-2.5 px-5">Mozo</th>
-                      <th className="py-2.5 px-4 text-right">Pedidos</th>
-                      <th className="py-2.5 px-4 text-right">Ticket prom.</th>
-                      <th className="py-2.5 px-5 text-right">Venta total</th>
+                    <tr className="border-0 border-b border-solid border-neutral-200/80 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 text-[11px] font-medium text-neutral-500 dark:text-neutral-400 text-center">
+                      <th className="py-2.5 px-4 text-center">Mozo</th>
+                      <th className="py-2.5 px-4 text-center">Pedidos</th>
+                      <th className="py-2.5 px-4 text-center">Ticket prom.</th>
+                      <th className="py-2.5 px-4 text-center">Venta total</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/80 text-xs sm:text-[13px]">
+                  <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/80 text-xs sm:text-[13px] text-center">
                     {activeSession.ventasPorMozo.length === 0 ? (
                       <tr>
                         <td colSpan="4" className="py-8 text-center text-xs text-neutral-400">
@@ -1326,17 +1316,17 @@ export default function ReportesView({
                             key={w.mozo}
                             className="hover:bg-neutral-50/60 dark:hover:bg-neutral-900/40 transition-colors"
                           >
-                            <td className="py-3.5 px-5 font-medium text-neutral-950 dark:text-white">
+                            <td className="py-3.5 px-4 text-center font-medium text-neutral-950 dark:text-white align-middle">
                               {w.mozo}
                             </td>
-                            <td className="py-3.5 px-4 text-right text-neutral-600 dark:text-neutral-300 tabular-nums">
-                              {formatNumber(w.pedidos)}
+                            <td className="py-3.5 px-4 text-center text-neutral-600 dark:text-neutral-300 tabular-nums align-middle">
+                              {w.pedidos}
                             </td>
-                            <td className="py-3.5 px-4 text-right text-neutral-500 dark:text-neutral-400 tabular-nums">
-                              S/. {formatCurrency(waiterAvg)}
+                            <td className="py-3.5 px-4 text-center text-neutral-500 dark:text-neutral-400 tabular-nums align-middle">
+                              S/. {waiterAvg.toFixed(2)}
                             </td>
-                            <td className="py-3.5 px-5 text-right font-semibold text-neutral-950 dark:text-white tabular-nums">
-                              S/. {formatCurrency(w.total)}
+                            <td className="py-3.5 px-4 text-center font-semibold text-neutral-950 dark:text-white tabular-nums align-middle">
+                              S/. {w.total.toFixed(2)}
                             </td>
                           </tr>
                         );
@@ -1347,7 +1337,7 @@ export default function ReportesView({
               </div>
             )}
 
-            {/* TAB 2: Cocina */}
+            {/* TAB 2: Cocina (Todas las columnas y contenidos centrados al medio) */}
             {activeTab === "cocina" && (
               <div className="divide-y divide-neutral-200/70 dark:divide-neutral-800/80">
                 {activeSession.platosPorCocinero.length === 0 ? (
@@ -1379,7 +1369,7 @@ export default function ReportesView({
                               {chef.cocinero}
                             </span>
                             <span className="text-xs text-neutral-500 dark:text-neutral-400 tabular-nums shrink-0">
-                              · {formatNumber(chef.platos)} {chef.platos === 1 ? "plato" : "platos"}
+                              · {chef.platos} {chef.platos === 1 ? "plato" : "platos"}
                             </span>
                           </div>
 
@@ -1395,45 +1385,45 @@ export default function ReportesView({
 
                         {isOpen && (
                           <div className="border-0 border-t border-solid border-neutral-200/80 dark:border-neutral-800 bg-white dark:bg-neutral-950">
-                            {/* Desktop */}
+                            {/* Desktop (Centrado) */}
                             <div className="hidden md:block overflow-x-auto">
-                              <table className="w-full text-left border-collapse">
+                              <table className="w-full border-collapse">
                                 <thead>
-                                  <tr className="border-0 border-b border-solid border-neutral-200/70 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 text-[11px] font-medium text-neutral-500 dark:text-neutral-400">
-                                    <th className="py-2 pl-11 pr-3">Comanda</th>
-                                    <th className="py-2 px-3">Plato</th>
-                                    <th className="py-2 px-3 text-right">Cant.</th>
-                                    <th className="py-2 px-3">Mesa</th>
-                                    <th className="py-2 px-3">Mozo</th>
-                                    <th className="py-2 px-3 text-right">Tiempo</th>
-                                    <th className="py-2 px-5 text-right">Hora listo</th>
+                                  <tr className="border-0 border-b border-solid border-neutral-200/70 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 text-[11px] font-medium text-neutral-500 dark:text-neutral-400 text-center">
+                                    <th className="py-2 px-3 text-center">Comanda</th>
+                                    <th className="py-2 px-3 text-center">Plato</th>
+                                    <th className="py-2 px-3 text-center">Cant.</th>
+                                    <th className="py-2 px-3 text-center">Mesa</th>
+                                    <th className="py-2 px-3 text-center">Mozo</th>
+                                    <th className="py-2 px-3 text-center">Tiempo</th>
+                                    <th className="py-2 px-3 text-center">Hora listo</th>
                                   </tr>
                                 </thead>
-                                <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/60 text-xs">
+                                <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/60 text-xs text-center">
                                   {chef.itemsDetalle.map((dish, idx) => (
                                     <tr
                                       key={`${dish.comanda}-${idx}`}
                                       className="hover:bg-neutral-50/60 dark:hover:bg-neutral-900/30 transition-colors"
                                     >
-                                      <td className="py-2.5 pl-11 pr-3 font-mono font-semibold text-neutral-950 dark:text-white tabular-nums">
+                                      <td className="py-2.5 px-3 text-center font-mono font-semibold text-neutral-950 dark:text-white tabular-nums align-middle">
                                         {dish.comanda}
                                       </td>
-                                      <td className="py-2.5 px-3 text-neutral-700 dark:text-neutral-300">
+                                      <td className="py-2.5 px-3 text-center text-neutral-700 dark:text-neutral-300 align-middle">
                                         {dish.plato}
                                       </td>
-                                      <td className="py-2.5 px-3 text-right text-neutral-600 dark:text-neutral-300 tabular-nums">
+                                      <td className="py-2.5 px-3 text-center text-neutral-600 dark:text-neutral-300 tabular-nums align-middle">
                                         {dish.cantidad}
                                       </td>
-                                      <td className="py-2.5 px-3 text-neutral-500 dark:text-neutral-400">
+                                      <td className="py-2.5 px-3 text-center text-neutral-500 dark:text-neutral-400 align-middle">
                                         {dish.mesa}
                                       </td>
-                                      <td className="py-2.5 px-3 text-neutral-500 dark:text-neutral-400">
+                                      <td className="py-2.5 px-3 text-center text-neutral-500 dark:text-neutral-400 align-middle">
                                         {dish.mozo}
                                       </td>
-                                      <td className="py-2.5 px-3 text-right font-medium text-neutral-900 dark:text-neutral-100 tabular-nums">
+                                      <td className="py-2.5 px-3 text-center font-medium text-neutral-900 dark:text-neutral-100 tabular-nums align-middle">
                                         {dish.tiempo}
                                       </td>
-                                      <td className="py-2.5 px-5 text-right text-neutral-500 tabular-nums">
+                                      <td className="py-2.5 px-3 text-center text-neutral-500 tabular-nums align-middle">
                                         {dish.horaListo}
                                       </td>
                                     </tr>
@@ -1442,32 +1432,22 @@ export default function ReportesView({
                               </table>
                             </div>
 
-                            {/* Mobile */}
+                            {/* Mobile (Centrado) */}
                             <div className="md:hidden divide-y divide-neutral-100 dark:divide-neutral-800/70 px-5">
                               {chef.itemsDetalle.map((dish, idx) => (
                                 <div
                                   key={`${dish.comanda}-${idx}`}
-                                  className="py-3 flex items-start justify-between gap-3 text-xs"
+                                  className="py-3 flex flex-col items-center justify-center text-center gap-1.5 text-xs"
                                 >
-                                  <div className="min-w-0">
-                                    <p className="m-0 font-mono text-[11.5px] font-semibold text-neutral-950 dark:text-white tabular-nums">
-                                      Comanda {dish.comanda} · {dish.mesa}
-                                    </p>
-                                    <p className="mt-0.5 mb-0 text-neutral-700 dark:text-neutral-300">
-                                      {dish.cantidad}× {dish.plato}
-                                    </p>
-                                    <p className="mt-0.5 mb-0 text-[11px] text-neutral-400">
-                                      Mozo: {dish.mozo}
-                                    </p>
-                                  </div>
-                                  <div className="text-right shrink-0 tabular-nums">
-                                    <p className="m-0 font-medium text-neutral-900 dark:text-neutral-100">
-                                      {dish.tiempo}
-                                    </p>
-                                    <p className="mt-0.5 mb-0 text-[11px] text-neutral-400">
-                                      {dish.horaListo}
-                                    </p>
-                                  </div>
+                                  <p className="m-0 font-mono text-[12px] font-semibold text-neutral-950 dark:text-white tabular-nums">
+                                    Comanda {dish.comanda} · {dish.mesa}
+                                  </p>
+                                  <p className="m-0 text-neutral-700 dark:text-neutral-300 font-medium">
+                                    {dish.cantidad}× {dish.plato}
+                                  </p>
+                                  <p className="m-0 text-[11px] text-neutral-400">
+                                    Mozo: {dish.mozo} · Tiempo: {dish.tiempo} · Listo: {dish.horaListo}
+                                  </p>
                                 </div>
                               ))}
                             </div>
@@ -1480,7 +1460,7 @@ export default function ReportesView({
               </div>
             )}
 
-            {/* TAB 3: Comandas por Mozo */}
+            {/* TAB 3: Comandas por Mozo (Todas las columnas y contenidos centrados al medio) */}
             {activeTab === "por-mozo" && (
               <div className="divide-y divide-neutral-200/70 dark:divide-neutral-800/80">
                 {filteredWaiterGroups.length === 0 ? (
@@ -1518,7 +1498,7 @@ export default function ReportesView({
                           </div>
                           <div className="flex items-center gap-3 shrink-0">
                             <span className="text-[13px] font-semibold text-neutral-950 dark:text-white tabular-nums">
-                              S/. {formatCurrency(grp.total)}
+                              S/. {grp.total.toFixed(2)}
                             </span>
                             <ChevronDown
                               className={`w-4 h-4 text-neutral-400 transition-transform duration-150 ${
@@ -1535,7 +1515,7 @@ export default function ReportesView({
                                 key={cmd.id}
                                 className="rounded-lg bg-white dark:bg-neutral-950 border border-solid border-neutral-200/90 dark:border-neutral-800 overflow-hidden"
                               >
-                                {/* Cabecera diferenciada de Comanda */}
+                                {/* Cabecera de comanda centrada */}
                                 <div className="px-4 py-2.5 bg-neutral-100/80 dark:bg-neutral-900 border-0 border-b border-solid border-neutral-200/80 dark:border-neutral-800 flex flex-wrap items-center justify-between gap-2">
                                   <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 min-w-0">
                                     <span className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-neutral-950 dark:text-white tabular-nums">
@@ -1559,43 +1539,45 @@ export default function ReportesView({
                                     </span>
                                   </div>
                                   <span className="text-xs font-semibold text-neutral-950 dark:text-white tabular-nums shrink-0">
-                                    Total S/. {formatCurrency(cmd.total)}
+                                    Total S/. {cmd.total.toFixed(2)}
                                   </span>
                                 </div>
 
-                                {/* Tabla de Productos (Desktop) */}
+                                {/* Tabla de Productos (Desktop - Centrado) */}
                                 <div className="hidden md:block overflow-x-auto">
-                                  <table className="w-full text-left border-collapse">
+                                  <table className="w-full border-collapse">
                                     <thead>
-                                      <tr className="border-0 border-b border-solid border-neutral-100 dark:border-neutral-800/80 text-[11px] font-medium text-neutral-400">
-                                        <th className="py-2 pl-4 pr-3">
+                                      <tr className="border-0 border-b border-solid border-neutral-100 dark:border-neutral-800/80 text-[11px] font-medium text-neutral-400 text-center">
+                                        <th className="py-2 px-3 text-center">
                                           Productos ({cmd.items.length})
                                         </th>
-                                        <th className="py-2 px-3 text-right">Precio</th>
-                                        <th className="py-2 px-3">Cocinero</th>
-                                        <th className="py-2 px-3">Kardex</th>
-                                        <th className="py-2 pl-3 pr-4 text-right">Subtotal</th>
+                                        <th className="py-2 px-3 text-center">Precio</th>
+                                        <th className="py-2 px-3 text-center">Cocinero</th>
+                                        <th className="py-2 px-3 text-center">Kardex</th>
+                                        <th className="py-2 px-3 text-center">Subtotal</th>
                                       </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/60 text-xs">
+                                    <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/60 text-xs text-center">
                                       {cmd.items.map((item) => (
                                         <tr
                                           key={item.id}
                                           className="hover:bg-neutral-50/50 dark:hover:bg-neutral-900/30 transition-colors"
                                         >
-                                          <td className="py-2.5 pl-4 pr-3 text-neutral-700 dark:text-neutral-300">
-                                            <span className="font-mono font-medium text-neutral-500 dark:text-neutral-400 tabular-nums mr-2">
+                                          <td className="py-2.5 px-3 text-center text-neutral-700 dark:text-neutral-300 align-middle">
+                                            <span className="font-mono font-medium text-neutral-500 dark:text-neutral-400 tabular-nums mr-1.5">
                                               {item.cantidad}×
                                             </span>
                                             <span>{item.nombre}</span>
                                           </td>
-                                          <td className="py-2.5 px-3 text-right text-neutral-500 tabular-nums">
-                                            S/. {formatCurrency(item.precio)}
+                                          <td className="py-2.5 px-3 text-center text-neutral-500 tabular-nums align-middle">
+                                            S/. {item.precio.toFixed(2)}
                                           </td>
-                                          <td className="py-2.5 px-3 text-neutral-500">{item.cocinero}</td>
-                                          <td className="py-2.5 px-3">
+                                          <td className="py-2.5 px-3 text-center text-neutral-500 align-middle">
+                                            {item.cocinero}
+                                          </td>
+                                          <td className="py-2.5 px-3 text-center align-middle">
                                             <span
-                                              className={`inline-flex items-center gap-1 text-[11px] ${
+                                              className={`inline-flex items-center justify-center gap-1 text-[11px] ${
                                                 item.kardexStatus === "Stock verificado" ||
                                                 item.kardexStatus === "Stock descontado"
                                                   ? "text-neutral-800 dark:text-neutral-200 font-medium"
@@ -1611,8 +1593,8 @@ export default function ReportesView({
                                               <span>{item.kardexStatus}</span>
                                             </span>
                                           </td>
-                                          <td className="py-2.5 pl-3 pr-4 text-right font-medium text-neutral-800 dark:text-neutral-200 tabular-nums">
-                                            S/. {formatCurrency(item.subtotal)}
+                                          <td className="py-2.5 px-3 text-center font-medium text-neutral-800 dark:text-neutral-200 tabular-nums align-middle">
+                                            S/. {item.subtotal.toFixed(2)}
                                           </td>
                                         </tr>
                                       ))}
@@ -1620,26 +1602,24 @@ export default function ReportesView({
                                   </table>
                                 </div>
 
-                                {/* Filas de Productos (Mobile) */}
+                                {/* Filas de Productos (Mobile - Centrado) */}
                                 <div className="md:hidden divide-y divide-neutral-100 dark:divide-neutral-800/70 px-4">
                                   {cmd.items.map((item) => (
                                     <div
                                       key={item.id}
-                                      className="py-2.5 flex items-start justify-between gap-2 text-xs"
+                                      className="py-2.5 flex flex-col items-center justify-center text-center gap-1 text-xs"
                                     >
-                                      <div className="min-w-0">
-                                        <p className="m-0 text-neutral-800 dark:text-neutral-200">
-                                          <span className="font-mono font-medium text-neutral-500 mr-1.5 tabular-nums">
-                                            {item.cantidad}×
-                                          </span>
-                                          {item.nombre}
-                                        </p>
-                                        <p className="mt-0.5 mb-0 text-[11px] text-neutral-400">
-                                          {item.cocinero} · {item.kardexStatus}
-                                        </p>
-                                      </div>
-                                      <span className="font-medium text-neutral-800 dark:text-neutral-200 tabular-nums shrink-0">
-                                        S/. {formatCurrency(item.subtotal)}
+                                      <p className="m-0 text-neutral-800 dark:text-neutral-200">
+                                        <span className="font-mono font-medium text-neutral-500 mr-1.5 tabular-nums">
+                                          {item.cantidad}×
+                                        </span>
+                                        {item.nombre}
+                                      </p>
+                                      <p className="m-0 text-[11px] text-neutral-400">
+                                        {item.cocinero} · {item.kardexStatus}
+                                      </p>
+                                      <span className="font-semibold text-neutral-800 dark:text-neutral-200 tabular-nums">
+                                        Subtotal: S/. {item.subtotal.toFixed(2)}
                                       </span>
                                     </div>
                                   ))}
@@ -1655,7 +1635,7 @@ export default function ReportesView({
               </div>
             )}
 
-            {/* TAB 4: Auditoría */}
+            {/* TAB 4: Auditoría (Todas las columnas y contenidos centrados al medio) */}
             {activeTab === "auditoria" && (
               <div className="divide-y divide-neutral-200/70 dark:divide-neutral-800/80">
                 {visibleComandas.length === 0 ? (
@@ -1704,7 +1684,7 @@ export default function ReportesView({
                           </div>
                           <div className="flex items-center gap-3 shrink-0">
                             <span className="text-[13px] font-semibold text-neutral-950 dark:text-white tabular-nums">
-                              S/. {formatCurrency(cmd.total)}
+                              S/. {cmd.total.toFixed(2)}
                             </span>
                             <ChevronDown
                               className={`w-4 h-4 text-neutral-400 transition-transform duration-150 ${
@@ -1716,42 +1696,46 @@ export default function ReportesView({
 
                         {isOpen && (
                           <div className="border-0 border-t border-solid border-neutral-200/80 dark:border-neutral-800 bg-white dark:bg-neutral-950">
-                            {/* Desktop */}
+                            {/* Desktop (Centrado) */}
                             <div className="hidden md:block overflow-x-auto">
-                              <table className="w-full text-left border-collapse">
+                              <table className="w-full border-collapse">
                                 <thead>
-                                  <tr className="border-0 border-b border-solid border-neutral-100 dark:border-neutral-800/80 bg-neutral-50/60 dark:bg-neutral-900/30 text-[11px] font-medium text-neutral-400">
-                                    <th className="py-2 pl-11 pr-3">
+                                  <tr className="border-0 border-b border-solid border-neutral-100 dark:border-neutral-800/80 bg-neutral-50/60 dark:bg-neutral-900/30 text-[11px] font-medium text-neutral-400 text-center">
+                                    <th className="py-2 px-3 text-center">
                                       Productos ({cmd.items.length})
                                     </th>
-                                    <th className="py-2 px-3">Cocinero</th>
-                                    <th className="py-2 px-3">Kardex</th>
-                                    <th className="py-2 px-3">Estado</th>
-                                    <th className="py-2 px-5 text-right">Subtotal</th>
+                                    <th className="py-2 px-3 text-center">Cocinero</th>
+                                    <th className="py-2 px-3 text-center">Kardex</th>
+                                    <th className="py-2 px-3 text-center">Estado</th>
+                                    <th className="py-2 px-3 text-center">Subtotal</th>
                                   </tr>
                                 </thead>
-                                <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/60 text-xs">
+                                <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/60 text-xs text-center">
                                   {cmd.items.map((item) => (
                                     <tr
                                       key={item.id}
                                       className="hover:bg-neutral-50/50 dark:hover:bg-neutral-900/30 transition-colors"
                                     >
-                                      <td className="py-2.5 pl-11 pr-3 text-neutral-700 dark:text-neutral-300">
-                                        <span className="font-mono font-medium text-neutral-500 dark:text-neutral-400 tabular-nums mr-2">
+                                      <td className="py-2.5 px-3 text-center text-neutral-700 dark:text-neutral-300 align-middle">
+                                        <span className="font-mono font-medium text-neutral-500 dark:text-neutral-400 tabular-nums mr-1.5">
                                           {item.cantidad}×
                                         </span>
                                         <span>{item.nombre}</span>
                                       </td>
-                                      <td className="py-2.5 px-3 text-neutral-500">{item.cocinero}</td>
-                                      <td className="py-2.5 px-3 text-neutral-500">{item.kardexStatus}</td>
-                                      <td className="py-2.5 px-3">
-                                        <span className="inline-flex items-center gap-1 text-neutral-800 dark:text-neutral-200 capitalize font-medium">
+                                      <td className="py-2.5 px-3 text-center text-neutral-500 align-middle">
+                                        {item.cocinero}
+                                      </td>
+                                      <td className="py-2.5 px-3 text-center text-neutral-500 align-middle">
+                                        {item.kardexStatus}
+                                      </td>
+                                      <td className="py-2.5 px-3 text-center align-middle">
+                                        <span className="inline-flex items-center justify-center gap-1 text-neutral-800 dark:text-neutral-200 capitalize font-medium">
                                           <Check className="w-3 h-3 text-emerald-500" />
                                           {item.estado}
                                         </span>
                                       </td>
-                                      <td className="py-2.5 px-5 text-right font-medium text-neutral-800 dark:text-neutral-200 tabular-nums">
-                                        S/. {formatCurrency(item.subtotal)}
+                                      <td className="py-2.5 px-3 text-center font-medium text-neutral-800 dark:text-neutral-200 tabular-nums align-middle">
+                                        S/. {item.subtotal.toFixed(2)}
                                       </td>
                                     </tr>
                                   ))}
@@ -1759,30 +1743,28 @@ export default function ReportesView({
                               </table>
                             </div>
 
-                            {/* Mobile */}
-                            <div className="md:hidden divide-y divide-neutral-100 dark:divide-neutral-800/70 pl-9 pr-5">
+                            {/* Mobile (Centrado) */}
+                            <div className="md:hidden divide-y divide-neutral-100 dark:divide-neutral-800/70 px-5">
                               {cmd.items.map((item) => (
                                 <div
                                   key={item.id}
-                                  className="py-3 flex items-start justify-between gap-2 text-xs"
+                                  className="py-3 flex flex-col items-center justify-center text-center gap-1.5 text-xs"
                                 >
-                                  <div className="min-w-0">
-                                    <p className="m-0 text-neutral-800 dark:text-neutral-200">
-                                      <span className="font-mono font-medium text-neutral-500 mr-1.5 tabular-nums">
-                                        {item.cantidad}×
-                                      </span>
-                                      {item.nombre}
-                                    </p>
-                                    <p className="mt-0.5 mb-0 text-[11px] text-neutral-400">
-                                      {item.cocinero} · {item.kardexStatus}
-                                    </p>
-                                    <p className="mt-1 mb-0 inline-flex items-center gap-1 text-[11px] font-medium text-neutral-700 dark:text-neutral-300 capitalize">
-                                      <Check className="w-3 h-3 text-emerald-500" />
-                                      {item.estado}
-                                    </p>
-                                  </div>
-                                  <span className="font-medium text-neutral-800 dark:text-neutral-200 tabular-nums shrink-0">
-                                    S/. {formatCurrency(item.subtotal)}
+                                  <p className="m-0 text-neutral-800 dark:text-neutral-200">
+                                    <span className="font-mono font-medium text-neutral-500 mr-1.5 tabular-nums">
+                                      {item.cantidad}×
+                                    </span>
+                                    {item.nombre}
+                                  </p>
+                                  <p className="m-0 text-[11px] text-neutral-400">
+                                    {item.cocinero} · {item.kardexStatus}
+                                  </p>
+                                  <p className="m-0 inline-flex items-center justify-center gap-1 text-[11px] font-medium text-neutral-700 dark:text-neutral-300 capitalize">
+                                    <Check className="w-3 h-3 text-emerald-500" />
+                                    {item.estado}
+                                  </p>
+                                  <span className="font-semibold text-neutral-800 dark:text-neutral-200 tabular-nums">
+                                    Subtotal: S/. {item.subtotal.toFixed(2)}
                                   </span>
                                 </div>
                               ))}
