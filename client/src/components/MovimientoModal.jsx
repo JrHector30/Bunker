@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { X, Plus, DollarSign, ArrowUpRight, ArrowDownRight, CreditCard, Smartphone } from 'lucide-react';
+import { formatCurrency } from '../utils/formatters';
 
 export function MovimientoModal({ isOpen, onClose, onAddMovimiento, activeArqueo }) {
   const [tipo, setTipo] = useState('EGRESO'); // Match legacy: 'EGRESO' or 'INGRESO'
@@ -44,7 +45,7 @@ export function MovimientoModal({ isOpen, onClose, onAddMovimiento, activeArqueo
       }
 
       if (numMonto > availableLimit) {
-        newErrors.monto = `Monto de egreso supera el disponible en ${limitLabel} (S/. ${availableLimit.toFixed(2)})`;
+        newErrors.monto = `Monto de egreso supera el disponible en ${limitLabel} (S/. ${formatCurrency(availableLimit)})`;
       }
     }
 
@@ -192,9 +193,9 @@ export function MovimientoModal({ isOpen, onClose, onAddMovimiento, activeArqueo
                       <span className="relative inline-flex rounded-full h-2 w-2 bg-amber-500"></span>
                     </span>
                     <span className="font-semibold">
-                      {metodoPago === 'efectivo' && `Límite disponible en Caja: S/. ${cajaDisponible.toFixed(2)}`}
-                      {metodoPago === 'yape' && `Límite disponible en Yape: S/. ${yapeDisponible.toFixed(2)}`}
-                      {metodoPago === 'plin' && `Límite disponible en Plin: S/. ${plinDisponible.toFixed(2)}`}
+                      {metodoPago === 'efectivo' && `Límite disponible en Caja: S/. ${formatCurrency(cajaDisponible)}`}
+                      {metodoPago === 'yape' && `Límite disponible en Yape: S/. ${formatCurrency(yapeDisponible)}`}
+                      {metodoPago === 'plin' && `Límite disponible en Plin: S/. ${formatCurrency(plinDisponible)}`}
                     </span>
                   </div>
                 )}

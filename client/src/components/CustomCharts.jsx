@@ -1,5 +1,6 @@
 import React, { useState, useRef } from 'react';
 import { TrendingUp, BarChart3, CreditCard, DollarSign, Smartphone, Download, HelpCircle } from 'lucide-react';
+import { formatCurrency, formatNumber } from '../utils/formatters';
 
 export function CustomCharts({ arqueos, selectedArqueoId, onSelectArqueo }) {
   // SVG refs for exporting
@@ -218,14 +219,14 @@ export function CustomCharts({ arqueos, selectedArqueoId, onSelectArqueo }) {
         <div className="flex flex-wrap items-center gap-2 mb-3 text-xs font-sans">
           <div className="chart-pill-ingresos flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-semibold">
             <span className="w-2 h-2 rounded-full bg-emerald-500"></span>
-            <span>Ingresos: S/. {(selectedArqueo.totalBruto || 0).toFixed(2)}</span>
+            <span>Ingresos: S/. {formatCurrency(selectedArqueo.totalBruto || 0)}</span>
           </div>
           <div className="chart-pill-egresos flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-semibold">
             <span className="w-2 h-2 rounded-full bg-rose-500"></span>
-            <span>Egresos: S/. {(selectedArqueo.egresos || selectedArqueo.egreso || 0).toFixed(2)}</span>
+            <span>Egresos: S/. {formatCurrency(selectedArqueo.egresos || selectedArqueo.egreso || 0)}</span>
           </div>
           <div className="chart-pill-balance flex items-center gap-1.5 px-2.5 py-1 rounded-lg font-semibold">
-            <span>Balance Neto: S/. {((selectedArqueo.totalBruto || 0) - (selectedArqueo.egresos || selectedArqueo.egreso || 0)).toFixed(2)}</span>
+            <span>Balance Neto: S/. {formatCurrency((selectedArqueo.totalBruto || 0) - (selectedArqueo.egresos || selectedArqueo.egreso || 0))}</span>
           </div>
         </div>
 
@@ -258,7 +259,7 @@ export function CustomCharts({ arqueos, selectedArqueoId, onSelectArqueo }) {
             {/* Grid Lines */}
             {[0, 0.25, 0.5, 0.75, 1].map((p, i) => {
               const y = padding + p * (chartHeight - padding * 2);
-              const val = (maxOverall * (1 - p)).toFixed(0);
+              const val = formatNumber(maxOverall * (1 - p));
               return (
                 <g key={i} className="opacity-40">
                   <line
@@ -419,11 +420,11 @@ export function CustomCharts({ arqueos, selectedArqueoId, onSelectArqueo }) {
               </div>
               <div className="flex justify-between gap-4 text-emerald-500">
                 <span>Ingreso:</span>
-                <span className="font-mono font-bold">S/. {tooltipContent.ingreso.toFixed(2)}</span>
+                <span className="font-mono font-bold">S/. {formatCurrency(tooltipContent.ingreso)}</span>
               </div>
               <div className="flex justify-between gap-4 text-rose-500 mt-0.5">
                 <span>Egreso:</span>
-                <span className="font-mono font-bold">S/. {tooltipContent.egreso.toFixed(2)}</span>
+                <span className="font-mono font-bold">S/. {formatCurrency(tooltipContent.egreso)}</span>
               </div>
             </div>
           )}
@@ -451,7 +452,7 @@ export function CustomCharts({ arqueos, selectedArqueoId, onSelectArqueo }) {
         <div className="bg-[var(--bg-secondary)] border border-[var(--glass-border)] rounded-xl px-3 py-2 flex justify-between items-center text-xs mb-4 font-sans">
           <span className="text-[var(--text-muted)]">Monto Neto Analizado:</span>
           <span className="font-sans font-bold text-[var(--text-main)] bg-[var(--bg-surface)] px-2 py-0.5 rounded-md border border-[var(--glass-border)]">
-            S/. {(selectedArqueo.totalBruto || 0).toFixed(2)}
+            S/. {formatCurrency(selectedArqueo.totalBruto || 0)}
           </span>
         </div>
 
@@ -476,7 +477,7 @@ export function CustomCharts({ arqueos, selectedArqueoId, onSelectArqueo }) {
                       <span>{method.name.split(' ')[0]}</span>
                     </div>
                     <div className="font-sans font-semibold text-[var(--text-main)]">
-                      S/. {method.val.toFixed(2)}
+                      S/. {formatCurrency(method.val)}
                       <span className="text-[var(--text-muted)] text-[10px] ml-1">({percentage.toFixed(0)}%)</span>
                     </div>
                   </div>
@@ -540,7 +541,7 @@ export function CustomCharts({ arqueos, selectedArqueoId, onSelectArqueo }) {
                 <span className="text-[10px] font-semibold text-[var(--text-muted)] uppercase tracking-wider">Arqueo</span>
                 <span className="text-sm font-bold text-[var(--text-main)]">N° {selectedArqueo.numeroSesion != null ? selectedArqueo.numeroSesion : selectedArqueo.id}</span>
                 <span className="text-[9px] text-[var(--text-muted)] font-mono">
-                  S/. {(selectedArqueo.totalBruto || 0).toFixed(0)}
+                  S/. {formatNumber(selectedArqueo.totalBruto || 0)}
                 </span>
               </div>
             </div>

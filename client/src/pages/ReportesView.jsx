@@ -20,6 +20,7 @@ import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable";
 import { format } from "date-fns";
 import { DropdownRangeDatePicker } from "../components/DropdownRangeDatePicker";
+import { formatCurrency, formatNumber } from "../utils/formatters";
 import { useNotification } from "../context/NotificationContext";
 import { useConfirmation } from "../context/ConfirmationContext";
 import { getActiveRestaurantName } from "../utils/tenant";
@@ -562,9 +563,9 @@ export default function ReportesView({
     const cardWidth = 43;
     const cardHeight = 18;
     const kpis = [
-      { label: "VENTAS TOTALES", val: `S/. ${activeSession.ventaTotal.toFixed(2)}`, color: [16, 185, 129] },
-      { label: "COMANDAS COBRADAS", val: `${activeSession.pedidosAtendidos}`, color: [14, 165, 233] },
-      { label: "PLATOS COCINA", val: `${totalDishesPrepared}`, color: [168, 85, 247] },
+      { label: "VENTAS TOTALES", val: `S/. ${formatCurrency(activeSession.ventaTotal)}`, color: [16, 185, 129] },
+      { label: "COMANDAS COBRADAS", val: `${formatNumber(activeSession.pedidosAtendidos)}`, color: [14, 165, 233] },
+      { label: "PLATOS COCINA", val: `${formatNumber(totalDishesPrepared)}`, color: [168, 85, 247] },
       { label: "FILTRO FECHA", val: dayRangeFilter === "TODO" ? "Todo el rango" : dayRangeFilter, color: [245, 158, 11] },
     ];
 
@@ -593,8 +594,8 @@ export default function ReportesView({
     doc.text("1. Rendimiento del Personal de Salón (Mozos)", 14, currentY);
 
     const waiterRows = activeSession.ventasPorMozo.map((w) => {
-      const avg = w.pedidos > 0 ? (w.total / w.pedidos).toFixed(2) : "0.00";
-      return [w.mozo, `${w.pedidos}`, `S/. ${avg}`, `S/. ${w.total.toFixed(2)}`];
+      const avg = w.pedidos > 0 ? (w.total / w.pedidos) : 0;
+      return [w.mozo, `${formatNumber(w.pedidos)}`, `S/. ${formatCurrency(avg)}`, `S/. ${formatCurrency(w.total)}`];
     });
 
     autoTable(doc, {
@@ -617,7 +618,7 @@ export default function ReportesView({
 
     const cookRows = activeSession.platosPorCocinero.map((c) => [
       c.cocinero,
-      `${c.platos}`,
+      `${formatNumber(c.platos)}`,
       `${c.porcentaje}%`,
       c.tiempoPromMin > 0 ? `${c.tiempoPromMin.toFixed(2)} min` : "Sin tiempo",
     ]);
@@ -656,7 +657,7 @@ export default function ReportesView({
           `${item.cantidad}× ${item.nombre}`,
           item.cocinero,
           item.kardexStatus,
-          `S/. ${item.subtotal.toFixed(2)}`,
+          `S/. ${formatCurrency(item.subtotal)}`,
         ]);
       });
     });
@@ -935,7 +936,7 @@ export default function ReportesView({
                   </div>
                   <p className="mt-2 mb-0 text-lg font-semibold text-neutral-900 dark:text-neutral-100 tabular-nums">
                     {sess.totalVentas != null
-                      ? `S/. ${sess.totalVentas.toFixed(2)}`
+                      ? `S/. ${formatCurrency(sess.totalVentas)}`
                       : sess.estado === "abierto"
                       ? "En curso"
                       : "Cerrada"}
@@ -967,7 +968,7 @@ export default function ReportesView({
                 <Receipt className="w-3.5 h-3.5 text-neutral-400" />
               </div>
               <p className="mt-2 mb-0 text-2xl sm:text-[28px] font-semibold tracking-tight text-neutral-950 dark:text-white tabular-nums">
-                S/. {activeSession.ventaTotal.toFixed(2)}
+                S/. {formatCurrency(activeSession.ventaTotal)}
               </p>
               <p className="mt-1 mb-0 text-[11px] text-neutral-400 dark:text-neutral-500">
                 Cobrado en arqueo #{activeSession.numero}
@@ -980,7 +981,7 @@ export default function ReportesView({
                 <Users className="w-3.5 h-3.5 text-neutral-400" />
               </div>
               <p className="mt-2 mb-0 text-2xl sm:text-[28px] font-semibold tracking-tight text-neutral-950 dark:text-white tabular-nums">
-                {activeSession.pedidosAtendidos}
+                {formatNumber(activeSession.pedidosAtendidos)}
               </p>
               <p className="mt-1 mb-0 text-[11px] text-neutral-400 dark:text-neutral-500">
                 Comandas finalizadas
@@ -993,7 +994,7 @@ export default function ReportesView({
                 <span className="text-[11px] font-mono text-neutral-400">AVG</span>
               </div>
               <p className="mt-2 mb-0 text-2xl sm:text-[28px] font-semibold tracking-tight text-neutral-950 dark:text-white tabular-nums">
-                S/. {avgTicket.toFixed(2)}
+                S/. {formatCurrency(avgTicket)}
               </p>
               <p className="mt-1 mb-0 text-[11px] text-neutral-400 dark:text-neutral-500">
                 Por comanda cobrada
@@ -1006,7 +1007,7 @@ export default function ReportesView({
                 <Clock className="w-3.5 h-3.5 text-neutral-400" />
               </div>
               <p className="mt-2 mb-0 text-2xl sm:text-[28px] font-semibold tracking-tight text-neutral-950 dark:text-white tabular-nums">
-                {totalDishesPrepared}
+                {formatNumber(totalDishesPrepared)}
               </p>
               <p className="mt-1 mb-0 text-[11px] text-neutral-400 dark:text-neutral-500 tabular-nums">
                 Promedio {avgPrepTime.toFixed(2)} min / plato
@@ -1058,11 +1059,11 @@ export default function ReportesView({
                           }
                         }}
                         className="relative z-10 flex-1 flex flex-col items-center justify-end h-full group cursor-pointer"
-                        title={`${d.label}: S/. ${d.monto.toFixed(2)}`}
+                        title={`${d.label}: S/. ${formatCurrency(d.monto)}`}
                       >
                         {d.monto > 0 && (
                           <span className="text-[10.5px] font-semibold text-emerald-600 dark:text-emerald-400 tabular-nums mb-1.5 opacity-90 group-hover:opacity-100 transition-opacity">
-                            {d.monto}
+                            {formatNumber(d.monto)}
                           </span>
                         )}
                         <div
@@ -1113,11 +1114,11 @@ export default function ReportesView({
                           <span className="font-medium text-neutral-900 dark:text-neutral-100 truncate">
                             {w.mozo}
                             <span className="ml-1.5 text-[11px] font-normal text-neutral-400 tabular-nums">
-                              · {w.pedidos} {w.pedidos === 1 ? "pedido" : "pedidos"}
+                              · {formatNumber(w.pedidos)} {w.pedidos === 1 ? "pedido" : "pedidos"}
                             </span>
                           </span>
                           <span className="font-semibold text-neutral-950 dark:text-white tabular-nums shrink-0">
-                            S/. {w.total.toFixed(2)}
+                            S/. {formatCurrency(w.total)}
                           </span>
                         </div>
                         <div className="h-2.5 w-full rounded-full bg-neutral-100 dark:bg-neutral-900 overflow-hidden">
@@ -1329,13 +1330,13 @@ export default function ReportesView({
                               {w.mozo}
                             </td>
                             <td className="py-3.5 px-4 text-right text-neutral-600 dark:text-neutral-300 tabular-nums">
-                              {w.pedidos}
+                              {formatNumber(w.pedidos)}
                             </td>
                             <td className="py-3.5 px-4 text-right text-neutral-500 dark:text-neutral-400 tabular-nums">
-                              S/. {waiterAvg.toFixed(2)}
+                              S/. {formatCurrency(waiterAvg)}
                             </td>
                             <td className="py-3.5 px-5 text-right font-semibold text-neutral-950 dark:text-white tabular-nums">
-                              S/. {w.total.toFixed(2)}
+                              S/. {formatCurrency(w.total)}
                             </td>
                           </tr>
                         );
@@ -1378,7 +1379,7 @@ export default function ReportesView({
                               {chef.cocinero}
                             </span>
                             <span className="text-xs text-neutral-500 dark:text-neutral-400 tabular-nums shrink-0">
-                              · {chef.platos} {chef.platos === 1 ? "plato" : "platos"}
+                              · {formatNumber(chef.platos)} {chef.platos === 1 ? "plato" : "platos"}
                             </span>
                           </div>
 
@@ -1517,7 +1518,7 @@ export default function ReportesView({
                           </div>
                           <div className="flex items-center gap-3 shrink-0">
                             <span className="text-[13px] font-semibold text-neutral-950 dark:text-white tabular-nums">
-                              S/. {grp.total.toFixed(2)}
+                              S/. {formatCurrency(grp.total)}
                             </span>
                             <ChevronDown
                               className={`w-4 h-4 text-neutral-400 transition-transform duration-150 ${
@@ -1558,7 +1559,7 @@ export default function ReportesView({
                                     </span>
                                   </div>
                                   <span className="text-xs font-semibold text-neutral-950 dark:text-white tabular-nums shrink-0">
-                                    Total S/. {cmd.total.toFixed(2)}
+                                    Total S/. {formatCurrency(cmd.total)}
                                   </span>
                                 </div>
 
@@ -1589,7 +1590,7 @@ export default function ReportesView({
                                             <span>{item.nombre}</span>
                                           </td>
                                           <td className="py-2.5 px-3 text-right text-neutral-500 tabular-nums">
-                                            S/. {item.precio.toFixed(2)}
+                                            S/. {formatCurrency(item.precio)}
                                           </td>
                                           <td className="py-2.5 px-3 text-neutral-500">{item.cocinero}</td>
                                           <td className="py-2.5 px-3">
@@ -1611,7 +1612,7 @@ export default function ReportesView({
                                             </span>
                                           </td>
                                           <td className="py-2.5 pl-3 pr-4 text-right font-medium text-neutral-800 dark:text-neutral-200 tabular-nums">
-                                            S/. {item.subtotal.toFixed(2)}
+                                            S/. {formatCurrency(item.subtotal)}
                                           </td>
                                         </tr>
                                       ))}
@@ -1638,7 +1639,7 @@ export default function ReportesView({
                                         </p>
                                       </div>
                                       <span className="font-medium text-neutral-800 dark:text-neutral-200 tabular-nums shrink-0">
-                                        S/. {item.subtotal.toFixed(2)}
+                                        S/. {formatCurrency(item.subtotal)}
                                       </span>
                                     </div>
                                   ))}
@@ -1703,7 +1704,7 @@ export default function ReportesView({
                           </div>
                           <div className="flex items-center gap-3 shrink-0">
                             <span className="text-[13px] font-semibold text-neutral-950 dark:text-white tabular-nums">
-                              S/. {cmd.total.toFixed(2)}
+                              S/. {formatCurrency(cmd.total)}
                             </span>
                             <ChevronDown
                               className={`w-4 h-4 text-neutral-400 transition-transform duration-150 ${
@@ -1750,7 +1751,7 @@ export default function ReportesView({
                                         </span>
                                       </td>
                                       <td className="py-2.5 px-5 text-right font-medium text-neutral-800 dark:text-neutral-200 tabular-nums">
-                                        S/. {item.subtotal.toFixed(2)}
+                                        S/. {formatCurrency(item.subtotal)}
                                       </td>
                                     </tr>
                                   ))}
@@ -1781,7 +1782,7 @@ export default function ReportesView({
                                     </p>
                                   </div>
                                   <span className="font-medium text-neutral-800 dark:text-neutral-200 tabular-nums shrink-0">
-                                    S/. {item.subtotal.toFixed(2)}
+                                    S/. {formatCurrency(item.subtotal)}
                                   </span>
                                 </div>
                               ))}

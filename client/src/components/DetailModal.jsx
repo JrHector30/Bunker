@@ -3,6 +3,7 @@ import CloseButton from './ui/CloseButton';
 import { X, DollarSign, Smartphone, CreditCard, HelpCircle, FileText, ArrowUpRight, ArrowDownRight } from 'lucide-react';
 import { useNotification } from '../context/NotificationContext';
 import { networkStatus, offlineCashService } from '../offline';
+import { formatCurrency } from '../utils/formatters';
 
 export function DetailModal({ isOpen, onClose, arqueoId }) {
   const { showToast } = useNotification();
@@ -125,16 +126,16 @@ export function DetailModal({ isOpen, onClose, arqueoId }) {
             <div className="grid grid-cols-3 gap-3">
               <div className="bg-slate-50 dark:bg-white border border-slate-200 dark:border-slate-200 p-3 rounded-lg text-center">
                 <span className="block text-[10px] font-bold text-slate-400 uppercase tracking-widest mb-1">Monto Inicial</span>
-                <span className="text-sm font-bold font-mono text-slate-700">S/. {(arqueo.montoInicial || 0).toFixed(2)}</span>
+                <span className="text-sm font-bold font-mono text-slate-700">S/. {formatCurrency(arqueo.montoInicial || 0)}</span>
               </div>
               <div className="bg-emerald-50/50 dark:bg-white border border-emerald-200 dark:border-emerald-300 p-3 rounded-lg text-center">
                 <span className="block text-[10px] font-bold text-emerald-600 uppercase tracking-widest mb-1">Efectivo en Caja</span>
-                <span className="text-sm font-bold font-mono text-emerald-700">S/. {(arqueo.totalCaja || 0).toFixed(2)}</span>
+                <span className="text-sm font-bold font-mono text-emerald-700">S/. {formatCurrency(arqueo.totalCaja || 0)}</span>
               </div>
               <div className="bg-slate-50 dark:bg-white border border-slate-200 dark:border-slate-200 p-3 rounded-lg text-center">
                 <span className="block text-[10px] font-bold text-slate-500 uppercase tracking-widest mb-1">Total en Bruto</span>
                 <span className="text-sm font-bold font-mono text-slate-700">
-                  {arqueo.totalBruto !== null ? `S/. ${Number(arqueo.totalBruto).toFixed(2)}` : 'Inconsistente'}
+                  {arqueo.totalBruto !== null ? `S/. ${formatCurrency(arqueo.totalBruto)}` : 'Inconsistente'}
                 </span>
               </div>
             </div>
@@ -154,7 +155,7 @@ export function DetailModal({ isOpen, onClose, arqueoId }) {
                       <item.icon className={`w-4 h-4 ${item.color}`} />
                       <span className="text-xs font-medium text-slate-600">{item.name}</span>
                     </div>
-                    <span className="font-mono text-xs font-bold text-slate-800">S/. {item.val.toFixed(2)}</span>
+                    <span className="font-mono text-xs font-bold text-slate-800">S/. {formatCurrency(item.val)}</span>
                   </div>
                 ))}
               </div>
@@ -166,14 +167,14 @@ export function DetailModal({ isOpen, onClose, arqueoId }) {
                 <span className="block text-xs font-semibold text-slate-400 uppercase tracking-widest mb-1.5">Fondo de Propinas</span>
                 <div className="p-3 rounded-lg border border-amber-200 dark:border-amber-300 bg-amber-50/30 dark:bg-white flex justify-between items-center">
                   <span className="text-xs text-amber-800 font-semibold">Acumulado</span>
-                  <span className="font-mono text-xs font-bold text-amber-700">S/. {(arqueo.totalPropinas || arqueo.propinas || 0).toFixed(2)}</span>
+                  <span className="font-mono text-xs font-bold text-amber-700">S/. {formatCurrency(arqueo.totalPropinas || arqueo.propinas || 0)}</span>
                 </div>
               </div>
               <div>
                 <span className="block text-xs font-semibold text-slate-400 uppercase tracking-widest mb-1.5">Egresos / Retiros de Caja</span>
                 <div className="p-3 rounded-lg border border-rose-200 dark:border-rose-300 bg-rose-50/30 dark:bg-white flex justify-between items-center">
                   <span className="text-xs text-rose-800 font-semibold">Retirado en Efectivo</span>
-                  <span className="font-mono text-xs font-bold text-rose-700">S/. {(arqueo.egresos || 0).toFixed(2)}</span>
+                  <span className="font-mono text-xs font-bold text-rose-700">S/. {formatCurrency(arqueo.egresos || 0)}</span>
                 </div>
               </div>
             </div>
@@ -213,7 +214,7 @@ export function DetailModal({ isOpen, onClose, arqueoId }) {
                         </div>
                       </div>
                       <span className={`font-mono font-bold ${mov.tipo === 'INGRESO' ? 'text-emerald-600' : 'text-rose-600'}`}>
-                        {mov.tipo === 'INGRESO' ? '+' : '-'} S/. {mov.monto.toFixed(2)}
+                        {mov.tipo === 'INGRESO' ? '+' : '-'} S/. {formatCurrency(mov.monto)}
                       </span>
                     </div>
                   ))}

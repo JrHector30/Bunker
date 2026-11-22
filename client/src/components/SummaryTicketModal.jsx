@@ -5,6 +5,7 @@ import { useNotification } from '../context/NotificationContext';
 import { enqueueTicket } from '../utils/printer';
 import { networkStatus, offlineCashService } from '../offline';
 import { getActiveRestaurantName } from '../utils/tenant';
+import { formatCurrency } from '../utils/formatters';
 
 export function SummaryTicketModal({ isOpen, onClose, arqueoId }) {
   const { showToast } = useNotification();
@@ -159,7 +160,7 @@ export function SummaryTicketModal({ isOpen, onClose, arqueoId }) {
                     )}
                     <div className="flex justify-between font-bold pt-1">
                       <span>M. INICIAL:</span>
-                      <span>S/. {(summaryData.montoInicial || 0).toFixed(2)}</span>
+                      <span>S/. {formatCurrency(summaryData.montoInicial || 0)}</span>
                     </div>
                   </div>
 
@@ -169,31 +170,31 @@ export function SummaryTicketModal({ isOpen, onClose, arqueoId }) {
                     <div className="font-bold">DESGLOSE DE INGRESOS:</div>
                     <div className="flex justify-between pl-2">
                       <span>EFECTIVO:</span>
-                      <span>S/. {(summaryData.ingresos?.efectivo || 0).toFixed(2)}</span>
+                      <span>S/. {formatCurrency(summaryData.ingresos?.efectivo || 0)}</span>
                     </div>
                     <div className="flex justify-between pl-2">
                       <span>TARJETA (POS):</span>
-                      <span>S/. {(summaryData.ingresos?.tarjeta || 0).toFixed(2)}</span>
+                      <span>S/. {formatCurrency(summaryData.ingresos?.tarjeta || 0)}</span>
                     </div>
                     <div className="flex justify-between pl-2">
                       <span>YAPE:</span>
-                      <span>S/. {(summaryData.ingresos?.yape || 0).toFixed(2)}</span>
+                      <span>S/. {formatCurrency(summaryData.ingresos?.yape || 0)}</span>
                     </div>
                     <div className="flex justify-between pl-2">
                       <span>PLIN:</span>
-                      <span>S/. {(summaryData.ingresos?.plin || 0).toFixed(2)}</span>
+                      <span>S/. {formatCurrency(summaryData.ingresos?.plin || 0)}</span>
                     </div>
                     <div className="flex justify-between pl-2">
                       <span>IZIPAY:</span>
-                      <span>S/. {(summaryData.ingresos?.izipay || 0).toFixed(2)}</span>
+                      <span>S/. {formatCurrency(summaryData.ingresos?.izipay || 0)}</span>
                     </div>
                     <div className="flex justify-between pl-2">
                       <span>NIUBIZ:</span>
-                      <span>S/. {(summaryData.ingresos?.niubiz || 0).toFixed(2)}</span>
+                      <span>S/. {formatCurrency(summaryData.ingresos?.niubiz || 0)}</span>
                     </div>
                     <div className="flex justify-between pl-2">
                       <span>MANUALES:</span>
-                      <span>S/. {(summaryData.ingresos?.manual || 0).toFixed(2)}</span>
+                      <span>S/. {formatCurrency(summaryData.ingresos?.manual || 0)}</span>
                     </div>
                   </div>
 
@@ -201,7 +202,7 @@ export function SummaryTicketModal({ isOpen, onClose, arqueoId }) {
 
                   <div className="flex justify-between font-bold">
                     <span>TOTAL VENTAS:</span>
-                    <span>S/. {getVentasTotal(summaryData).toFixed(2)}</span>
+                    <span>S/. {formatCurrency(getVentasTotal(summaryData))}</span>
                   </div>
 
                   <div className="text-center tracking-tight text-slate-400">--------------------------------</div>
@@ -210,15 +211,15 @@ export function SummaryTicketModal({ isOpen, onClose, arqueoId }) {
                     <div className="font-bold">RESUMEN EFECTIVO NETO:</div>
                     <div className="flex justify-between pl-2">
                       <span>INGRESO TOTAL:</span>
-                      <span>S/. {((summaryData.ingresos?.efectivo || 0) + (summaryData.ingresos?.manual || 0)).toFixed(2)}</span>
+                      <span>S/. {formatCurrency((summaryData.ingresos?.efectivo || 0) + (summaryData.ingresos?.manual || 0))}</span>
                     </div>
                     <div className="flex justify-between pl-2">
                       <span>EGRESO TOTAL:</span>
-                      <span>S/. {(summaryData.egresos || 0).toFixed(2)}</span>
+                      <span>S/. {formatCurrency(summaryData.egresos || 0)}</span>
                     </div>
                     <div className="flex justify-between pl-2 font-bold">
                       <span>NETO EN CAJA:</span>
-                      <span>S/. {(summaryData.totalCaja || 0).toFixed(2)}</span>
+                      <span>S/. {formatCurrency(summaryData.totalCaja || 0)}</span>
                     </div>
                   </div>
 

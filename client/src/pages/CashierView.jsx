@@ -1264,7 +1264,7 @@ const CashierView = () => {
 
         doc.setFontSize(11);
         doc.setTextColor(40, 40, 40);
-        doc.text(`Monto Inicial: S/. ${(fullData.montoInicial || fullData.inicio || 0).toFixed(2)}`, 145, 20);
+        doc.text(`Monto Inicial: S/. ${formatCurrency(fullData.montoInicial || fullData.inicio || 0)}`, 145, 20);
 
         doc.setFontSize(14);
         doc.text("Reporte: Arqueo de Caja", 14, 28);
@@ -1299,7 +1299,7 @@ const CashierView = () => {
           formatTime(fullData.fechaInicio),
           'Total en Caja (Inicial + Efectivo Salón)',
           '-',
-          `S/. ${baseCashBalance.toFixed(2)}`
+          `S/. ${formatCurrency(baseCashBalance)}`
         ]);
 
         const sortedMovements = [...(fullData.movimientos || [])].sort((a, b) => new Date(a.fecha) - new Date(b.fecha));
@@ -1311,16 +1311,16 @@ const CashierView = () => {
             flowHistoryRows.push([
               formatTime(m.fecha),
               `Ingreso: ${m.concepto}`,
-              `+ S/. ${m.monto.toFixed(2)}`,
-              `S/. ${runningStart.toFixed(2)}`
+              `+ S/. ${formatCurrency(m.monto)}`,
+              `S/. ${formatCurrency(runningStart)}`
             ]);
           } else {
             runningStart -= m.monto;
             flowHistoryRows.push([
               formatTime(m.fecha),
               `Egreso: ${m.concepto}`,
-              `- S/. ${m.monto.toFixed(2)}`,
-              `S/. ${runningStart.toFixed(2)}`
+              `- S/. ${formatCurrency(m.monto)}`,
+              `S/. ${formatCurrency(runningStart)}`
             ]);
           }
         });
@@ -1363,11 +1363,11 @@ const CashierView = () => {
             docText,
             `Venta Mesa ${v.mesa}`,
             v.mozo || 'General',
-            `Pago: ${(v.metodo || 'EFECTIVO').toUpperCase()}${v.propina > 0 ? ` + Propina S/. ${v.propina.toFixed(2)}` : ''}`,
-            `S/. ${v.total.toFixed(2)}`
+            `Pago: ${(v.metodo || 'EFECTIVO').toUpperCase()}${v.propina > 0 ? ` + Propina S/. ${formatCurrency(v.propina)}` : ''}`,
+            `S/. ${formatCurrency(v.total)}`
           ];
         });
-        ingresosRows.push(['', '', '', '', 'Total en Bruto:', `S/. ${totalVentasMonto.toFixed(2)}`]);
+        ingresosRows.push(['', '', '', '', 'Total en Bruto:', `S/. ${formatCurrency(totalVentasMonto)}`]);
 
         if (ingresosRows.length === 1) {
           ingresosRows.unshift(["-", "-", "Sin ventas en este turno", "-", "-", "S/. 0.00"]);
@@ -1402,7 +1402,7 @@ const CashierView = () => {
 
         const propinasRows = (fullData.propinasPorMozo || []).map(m => [
           m.nombre,
-          `S/. ${(m.propinas || 0).toFixed(2)}`
+          `S/. ${formatCurrency(m.propinas || 0)}`
         ]);
         if (propinasRows.length === 0) {
           propinasRows.push(["-", "No se registraron propinas en este turno."]);
@@ -1421,10 +1421,10 @@ const CashierView = () => {
         currentY = doc.lastAutoTable.finalY + 10;
         doc.setFontSize(10);
         doc.setFont("helvetica", "bold");
-        doc.text(`Total Propinas Recaudadas: S/. ${(fullData.totalPropinas || fullData.propinas || 0).toFixed(2)}`, 14, currentY);
+        doc.text(`Total Propinas Recaudadas: S/. ${formatCurrency(fullData.totalPropinas || fullData.propinas || 0)}`, 14, currentY);
         currentY += 10;
 
-        doc.text(`Resumen Turno #${fullData.numeroSesion || fullData.id}: M. Inicial: S/. ${(fullData.montoInicial || fullData.inicio || 0).toFixed(2)} | Ventas: S/. ${fullData.totalBruto.toFixed(2)} | Saldo Final (Caja): S/. ${fullData.totalCaja.toFixed(2)}`, 14, currentY);
+        doc.text(`Resumen Turno #${fullData.numeroSesion || fullData.id}: M. Inicial: S/. ${formatCurrency(fullData.montoInicial || fullData.inicio || 0)} | Ventas: S/. ${formatCurrency(fullData.totalBruto)} | Saldo Final (Caja): S/. ${formatCurrency(fullData.totalCaja)}`, 14, currentY);
       }
 
       const dateStr = new Date().toISOString().split('T')[0];
@@ -1530,7 +1530,7 @@ const CashierView = () => {
                 <Wallet className="w-4 h-4 text-emerald-600" />
                 <span>Cuentas Abiertas ({openTables.length})</span>
               </span>
-              <span className="text-xs font-bold tabular-nums text-emerald-600">S/. {totalSaloonPending.toFixed(2)}</span>
+              <span className="text-xs font-bold tabular-nums text-emerald-600">S/. {formatCurrency(totalSaloonPending)}</span>
             </button>
           </header>
 
@@ -1680,12 +1680,12 @@ const CashierView = () => {
 
                           {/* Inicio */}
                           <td className="py-3 px-4 text-right font-sans text-[var(--text-main)] text-[13.5px] font-semibold !text-center">
-                            S/. {(arq.montoInicial || arq.inicio || 0).toFixed(2)}
+                            S/. {formatCurrency(arq.montoInicial || arq.inicio || 0)}
                           </td>
 
                           {/* Egreso */}
                           <td className="py-3 px-4 text-right font-sans text-rose-600 dark:text-rose-455 font-bold text-[13.5px] !text-center">
-                            S/. {(arq.egresos || 0).toFixed(2)}
+                            S/. {formatCurrency(arq.egresos || 0)}
                           </td>
 
                           {/* Ingreso Detalle Breakdown */}
@@ -1693,7 +1693,7 @@ const CashierView = () => {
                             <div className="grid grid-cols-2 gap-1 max-w-[250px] mx-auto text-[11px] font-mono">
                               <div className="flex items-center justify-between px-1.5 py-0.5 rounded-sm bg-[var(--input-bg)] border border-[var(--glass-border)] font-sans">
                                 <span className="text-[var(--text-muted)]">Efectivo:</span>
-                                <span className="font-bold text-[var(--text-main)]">{(arq.ingresos?.efectivo || 0).toFixed(2)}</span>
+                                <span className="font-bold text-[var(--text-main)]">{formatCurrency(arq.ingresos?.efectivo || 0)}</span>
                               </div>
                               <div className="flex items-center justify-between px-1.5 py-0.5 rounded-sm bg-blue-500/10 border border-blue-500/20 group/eye font-sans">
                                 <span className="flex items-center gap-0.5 text-[var(--text-muted)]">
@@ -1705,7 +1705,7 @@ const CashierView = () => {
                                     <Eye className="w-2.5 h-2.5" />
                                   </button>
                                 </span>
-                                <span className="font-bold text-blue-700 dark:text-blue-400">{digitalSum.toFixed(2)}</span>
+                                <span className="font-bold text-blue-700 dark:text-blue-400">{formatCurrency(digitalSum)}</span>
                               </div>
                               <div className="flex items-center justify-between px-1.5 py-0.5 rounded-sm bg-amber-500/10 border border-amber-500/20 font-sans">
                                 <span className="flex items-center gap-0.5 text-[var(--text-muted)]">
@@ -1717,29 +1717,29 @@ const CashierView = () => {
                                     <Eye className="w-2.5 h-2.5" />
                                   </button>
                                 </span>
-                                <span className="font-bold text-amber-700 dark:text-amber-400">{cardSum.toFixed(2)}</span>
+                                <span className="font-bold text-amber-700 dark:text-amber-400">{formatCurrency(cardSum)}</span>
                               </div>
                               <div className="flex items-center justify-between px-1.5 py-0.5 rounded-sm bg-[var(--input-bg)] border border-[var(--glass-border)] font-sans">
                                 <span className="text-[var(--text-muted)]">Manual:</span>
-                                <span className="font-bold text-[var(--text-main)]">{(arq.ingresos?.manual || 0).toFixed(2)}</span>
+                                <span className="font-bold text-[var(--text-main)]">{formatCurrency(arq.ingresos?.manual || 0)}</span>
                               </div>
                             </div>
 
                             {/* Expanded wallets details overlay */}
                             {expandedDig[arq.id] && (
                               <div className="text-[12px] p-2 rounded mt-1 max-w-[250px] mx-auto space-y-0.5 font-sans animate-fade-in bg-[var(--bg-surface)] border border-[var(--glass-border)] text-[var(--text-main)] shadow-md">
-                                <div className="flex justify-between"><span>Yape:</span><span>S/. {(arq.ingresos?.yape || 0).toFixed(2)}</span></div>
-                                <div className="flex justify-between"><span>Plin:</span><span>S/. {(arq.ingresos?.plin || 0).toFixed(2)}</span></div>
+                                <div className="flex justify-between"><span>Yape:</span><span>S/. {formatCurrency(arq.ingresos?.yape || 0)}</span></div>
+                                <div className="flex justify-between"><span>Plin:</span><span>S/. {formatCurrency(arq.ingresos?.plin || 0)}</span></div>
                               </div>
                             )}
 
                             {/* Expanded cards POS details overlay */}
                             {expandedTarj[arq.id] && (
                               <div className="text-[12px] p-2 rounded mt-1 max-w-[250px] mx-auto space-y-0.5 font-sans animate-fade-in bg-[var(--bg-surface)] border border-[var(--glass-border)] text-[var(--text-main)] shadow-md">
-                                <div className="flex justify-between"><span>Izipay:</span><span>S/. {(arq.ingresos?.izipay || 0).toFixed(2)}</span></div>
-                                <div className="flex justify-between"><span>Niubiz:</span><span>S/. {(arq.ingresos?.niubiz || 0).toFixed(2)}</span></div>
+                                <div className="flex justify-between"><span>Izipay:</span><span>S/. {formatCurrency(arq.ingresos?.izipay || 0)}</span></div>
+                                <div className="flex justify-between"><span>Niubiz:</span><span>S/. {formatCurrency(arq.ingresos?.niubiz || 0)}</span></div>
                                 {(arq.ingresos?.tarjeta || 0) > 0 && (
-                                  <div className="flex justify-between"><span>Otros:</span><span>S/. {(arq.ingresos?.tarjeta || 0).toFixed(2)}</span></div>
+                                  <div className="flex justify-between"><span>Otros:</span><span>S/. {formatCurrency(arq.ingresos?.tarjeta || 0)}</span></div>
                                 )}
                               </div>
                             )}
@@ -1747,17 +1747,17 @@ const CashierView = () => {
 
                           {/* Propinas */}
                           <td className="py-3 px-4 text-right font-sans text-amber-600 dark:text-amber-450 font-semibold text-[14.5px] !text-center">
-                            S/. {(arq.totalPropinas || arq.propinas || 0).toFixed(2)}
+                            S/. {formatCurrency(arq.totalPropinas || arq.propinas || 0)}
                           </td>
 
                           {/* Total Caja */}
                           <td className="py-4 px-4 text-[14.5px] font-bold font-sans text-[var(--text-main)] !text-center">
-                            S/. {(arq.totalCaja || 0).toFixed(2)}
+                            S/. {formatCurrency(arq.totalCaja || 0)}
                           </td>
 
                           {/* Total Bruto */}
                           <td className="py-3 px-4 text-right font-sans font-bold text-[var(--text-main)] text-[14.5px] !text-center">
-                            S/. {(arq.totalBruto || 0).toFixed(2)}
+                            S/. {formatCurrency(arq.totalBruto || 0)}
                           </td>
 
                           {/* Actions */}
@@ -1837,7 +1837,7 @@ const CashierView = () => {
                         <div className="flex items-center gap-2">
                           <div className="text-right">
                             <p className="text-[10px] font-bold uppercase text-slate-400">Bruto</p>
-                            <p className="text-sm font-bold tabular-nums text-slate-900 dark:text-white">S/. {sTotalBruto.toFixed(2)}</p>
+                            <p className="text-sm font-bold tabular-nums text-slate-900 dark:text-white">S/. {formatCurrency(sTotalBruto)}</p>
                           </div>
                           {/* Botón de Acción (⋮) con SmoothDropdown */}
                           <div className="shrink-0" onClick={(e) => e.stopPropagation()}>
@@ -1852,15 +1852,15 @@ const CashierView = () => {
                       </div>
 
                       <div className="grid grid-cols-3 gap-2 pt-2 border-t border-slate-200/70 dark:border-slate-800 text-[11px] tabular-nums">
-                        <div><span className="text-slate-400 block">Inicio</span><strong className="text-slate-700 dark:text-slate-200">S/. {sInicio.toFixed(2)}</strong></div>
-                        <div><span className="text-slate-400 block">Egresos</span><strong className="text-rose-600">S/. {sEgresos.toFixed(2)}</strong></div>
-                        <div className="text-right"><span className="text-slate-400 block">Total Caja</span><strong className="text-slate-800 dark:text-slate-100">S/. {sTotalCaja.toFixed(2)}</strong></div>
+                        <div><span className="text-slate-400 block">Inicio</span><strong className="text-slate-700 dark:text-slate-200">S/. {formatCurrency(sInicio)}</strong></div>
+                        <div><span className="text-slate-400 block">Egresos</span><strong className="text-rose-600">S/. {formatCurrency(sEgresos)}</strong></div>
+                        <div className="text-right"><span className="text-slate-400 block">Total Caja</span><strong className="text-slate-800 dark:text-slate-100">S/. {formatCurrency(sTotalCaja)}</strong></div>
                       </div>
 
                       <div className="grid grid-cols-2 gap-1.5 text-[11px] tabular-nums pt-1">
                         <div className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 flex justify-between items-center">
                           <span className="text-slate-500 dark:text-slate-400">Efectivo:</span>
-                          <strong className="text-slate-800 dark:text-slate-100">{sEfectivo.toFixed(2)}</strong>
+                          <strong className="text-slate-800 dark:text-slate-100">{formatCurrency(sEfectivo)}</strong>
                         </div>
                         <div className="px-2.5 py-1.5 rounded-lg bg-blue-50/70 dark:bg-blue-950/20 border border-blue-200/70 dark:border-blue-900/30 flex justify-between items-center">
                           <span className="flex items-center gap-1 text-blue-600 dark:text-blue-400">
@@ -1877,7 +1877,7 @@ const CashierView = () => {
                               <Eye className="w-3 h-3" />
                             </button>
                           </span>
-                          <strong className="text-blue-700 dark:text-blue-300">{digitalSum.toFixed(2)}</strong>
+                          <strong className="text-blue-700 dark:text-blue-300">{formatCurrency(digitalSum)}</strong>
                         </div>
                         <div className="px-2.5 py-1.5 rounded-lg bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200/70 dark:border-amber-900/30 flex justify-between items-center">
                           <span className="flex items-center gap-1 text-amber-600 dark:text-amber-400">
@@ -1894,29 +1894,29 @@ const CashierView = () => {
                               <Eye className="w-3 h-3" />
                             </button>
                           </span>
-                          <strong className="text-amber-700 dark:text-amber-300">{cardSum.toFixed(2)}</strong>
+                          <strong className="text-amber-700 dark:text-amber-300">{formatCurrency(cardSum)}</strong>
                         </div>
                         <div className="px-2.5 py-1.5 rounded-lg bg-white dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700/60 flex justify-between items-center">
                           <span className="text-slate-500 dark:text-slate-400">Propinas:</span>
-                          <strong className="text-amber-600 dark:text-amber-400">{sPropinas.toFixed(2)}</strong>
+                          <strong className="text-amber-600 dark:text-amber-400">{formatCurrency(sPropinas)}</strong>
                         </div>
                       </div>
 
                       {/* Desglose Digital expandido en Mobile */}
                       {expandedDig[s.id] && (
                         <div className="text-[11px] p-2 rounded-xl bg-blue-50/90 dark:bg-blue-950/40 border border-blue-200/80 dark:border-blue-900/40 text-blue-900 dark:text-blue-200 space-y-1 animate-in fade-in duration-150">
-                          <div className="flex justify-between"><span>Yape:</span><strong className="tabular-nums">S/. {(s.ingresos?.yape || 0).toFixed(2)}</strong></div>
-                          <div className="flex justify-between"><span>Plin:</span><strong className="tabular-nums">S/. {(s.ingresos?.plin || 0).toFixed(2)}</strong></div>
+                          <div className="flex justify-between"><span>Yape:</span><strong className="tabular-nums">S/. {formatCurrency(s.ingresos?.yape || 0)}</strong></div>
+                          <div className="flex justify-between"><span>Plin:</span><strong className="tabular-nums">S/. {formatCurrency(s.ingresos?.plin || 0)}</strong></div>
                         </div>
                       )}
 
                       {/* Desglose Tarjetas expandido en Mobile */}
                       {expandedTarj[s.id] && (
                         <div className="text-[11px] p-2 rounded-xl bg-amber-50/90 dark:bg-amber-950/40 border border-amber-200/80 dark:border-amber-900/40 text-amber-900 dark:text-amber-200 space-y-1 animate-in fade-in duration-150">
-                          <div className="flex justify-between"><span>Izipay:</span><strong className="tabular-nums">S/. {(s.ingresos?.izipay || 0).toFixed(2)}</strong></div>
-                          <div className="flex justify-between"><span>Niubiz:</span><strong className="tabular-nums">S/. {(s.ingresos?.niubiz || 0).toFixed(2)}</strong></div>
+                          <div className="flex justify-between"><span>Izipay:</span><strong className="tabular-nums">S/. {formatCurrency(s.ingresos?.izipay || 0)}</strong></div>
+                          <div className="flex justify-between"><span>Niubiz:</span><strong className="tabular-nums">S/. {formatCurrency(s.ingresos?.niubiz || 0)}</strong></div>
                           {(s.ingresos?.tarjeta || 0) > 0 && (
-                            <div className="flex justify-between"><span>Otros:</span><strong className="tabular-nums">S/. {(s.ingresos?.tarjeta || 0).toFixed(2)}</strong></div>
+                            <div className="flex justify-between"><span>Otros:</span><strong className="tabular-nums">S/. {formatCurrency(s.ingresos?.tarjeta || 0)}</strong></div>
                           )}
                         </div>
                       )}
@@ -1991,7 +1991,7 @@ const CashierView = () => {
                   <div>
                     <p className="text-[11px] font-bold text-[var(--text-muted)] uppercase tracking-widest font-sans">Total en Caja</p>
                     <h2 className="text-2xl font-extrabold text-emerald-600 dark:text-emerald-450 mt-1 font-sans">
-                      S/. {(activeKpiData.totalCaja || 0).toFixed(2)}
+                      S/. {formatCurrency(activeKpiData.totalCaja || 0)}
                     </h2>
                   </div>
                   <p className="text-[10px] text-[var(--text-muted)] mt-2 font-sans">Saldo en efectivo disponible</p>
@@ -2001,7 +2001,7 @@ const CashierView = () => {
                   <div>
                     <p className="text-[11px] font-bold text-[var(--text-muted)] uppercase tracking-widest font-sans">Total Bruto</p>
                     <h2 className="text-2xl font-extrabold text-[var(--text-main)] mt-1 font-sans">
-                      S/. {(activeKpiData.totalBruto || 0).toFixed(2)}
+                      S/. {formatCurrency(activeKpiData.totalBruto || 0)}
                     </h2>
                   </div>
                   <div className="flex gap-1 mt-2">
@@ -2015,7 +2015,7 @@ const CashierView = () => {
                   <div>
                     <p className="text-[11px] font-bold text-[var(--text-muted)] uppercase tracking-widest font-sans">Flujo Digital</p>
                     <h2 className="text-2xl font-extrabold text-blue-500 dark:text-blue-405 mt-1 font-sans">
-                      S/. {((activeKpiData.ingresos?.yape || 0) + (activeKpiData.ingresos?.plin || 0)).toFixed(2)}
+                      S/. {formatCurrency((activeKpiData.ingresos?.yape || 0) + (activeKpiData.ingresos?.plin || 0))}
                     </h2>
                   </div>
                   <p className="text-[10px] text-[var(--text-muted)] mt-2 font-sans">Yape + Plin acumulado</p>
@@ -2025,7 +2025,7 @@ const CashierView = () => {
                   <div>
                     <p className="text-[11px] font-bold text-[var(--text-muted)] uppercase tracking-widest font-sans">Flujo Tarjeta</p>
                     <h2 className="text-2xl font-extrabold text-amber-500 dark:text-amber-450 mt-1 font-sans">
-                      S/. {((activeKpiData.ingresos?.tarjeta || 0) + (activeKpiData.ingresos?.izipay || 0) + (activeKpiData.ingresos?.niubiz || 0)).toFixed(2)}
+                      S/. {formatCurrency((activeKpiData.ingresos?.tarjeta || 0) + (activeKpiData.ingresos?.izipay || 0) + (activeKpiData.ingresos?.niubiz || 0))}
                     </h2>
                   </div>
                   <p className="text-[10px] text-[var(--text-muted)] mt-2 font-sans">Tarjetas POS registradas</p>
@@ -2067,7 +2067,7 @@ const CashierView = () => {
                 <div className="flex justify-between items-center text-xs text-slate-600 dark:text-slate-400 mb-1">
                   <span className="font-semibold">Por cobrar en salón:</span>
                   <span className="font-bold text-sm text-slate-900 dark:text-white tabular-nums">
-                    S/. {totalSaloonPending.toFixed(2)}
+                    S/. {formatCurrency(totalSaloonPending)}
                   </span>
                 </div>
                 <div className="text-[10px] text-slate-500 dark:text-slate-400 leading-normal font-sans">
@@ -2106,7 +2106,7 @@ const CashierView = () => {
                             Mesa {cuenta.mesa?.numero || ''}
                           </span>
                           <span className="chart-pill-ingresos font-sans text-xs font-bold px-2.5 py-0.5 rounded-lg tabular-nums inline-flex items-center">
-                            {comandaHasError ? 'Precio no disponible' : `S/. ${comandaTotal.toFixed(2)}`}
+                            {comandaHasError ? 'Precio no disponible' : `S/. ${formatCurrency(comandaTotal)}`}
                           </span>
                         </div>
 
@@ -2120,7 +2120,7 @@ const CashierView = () => {
                                   {prod.plato?.nombre || 'Plato sin datos'}
                                 </span>
                                 <span className="tabular-nums font-semibold text-slate-800 dark:text-slate-200">
-                                  {price !== null ? `S/. ${(prod.cantidad * price).toFixed(2)}` : 'N/D'}
+                                  {price !== null ? `S/. ${formatCurrency(prod.cantidad * price)}` : 'N/D'}
                                 </span>
                               </div>
                             );
@@ -2215,7 +2215,7 @@ const CashierView = () => {
                 <div className="flex justify-between items-center text-xs text-slate-600 dark:text-slate-400 mb-1">
                   <span className="font-semibold">Por cobrar en salón:</span>
                   <span className="font-bold text-sm text-slate-900 dark:text-white tabular-nums">
-                    S/. {totalSaloonPending.toFixed(2)}
+                    S/. {formatCurrency(totalSaloonPending)}
                   </span>
                 </div>
                 <div className="text-[10px] text-slate-500 dark:text-slate-400">
@@ -2254,7 +2254,7 @@ const CashierView = () => {
                             Mesa {cuenta.mesa?.numero || ''}
                           </span>
                           <span className="chart-pill-ingresos font-sans text-xs font-bold px-2.5 py-0.5 rounded-lg tabular-nums inline-flex items-center">
-                            {comandaHasError ? 'Precio no disponible' : `S/. ${comandaTotal.toFixed(2)}`}
+                            {comandaHasError ? 'Precio no disponible' : `S/. ${formatCurrency(comandaTotal)}`}
                           </span>
                         </div>
 
@@ -2268,7 +2268,7 @@ const CashierView = () => {
                                   {prod.plato?.nombre || 'Plato sin datos'}
                                 </span>
                                 <span className="tabular-nums font-medium text-slate-700 dark:text-slate-300">
-                                  {price !== null ? `S/. ${(prod.cantidad * price).toFixed(2)}` : 'N/D'}
+                                  {price !== null ? `S/. ${formatCurrency(prod.cantidad * price)}` : 'N/D'}
                                 </span>
                               </div>
                             );

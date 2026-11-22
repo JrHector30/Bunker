@@ -5,6 +5,7 @@ import { useNotification } from '../context/NotificationContext';
 import { setOptimisticLock } from '../hooks/useCache';
 import { enqueueTicket } from '../utils/printer';
 import { getActiveRestaurantName } from '../utils/tenant';
+import { formatCurrency } from '../utils/formatters';
 import { networkStatus, NetworkState, offlineCheckoutService, offlineSnapshotService, resolveItemPrice, db } from '../offline';
 
 export function CheckoutModal({ isOpen, onClose, order, onSuccess }) {
@@ -164,14 +165,14 @@ export function CheckoutModal({ isOpen, onClose, order, onSuccess }) {
     text += `--------------------------------\n`;
     order.detalles.forEach(d => {
       if (d.estado !== 'anulado') {
-        text += `• ${d.cantidad}x ${d.plato.nombre} - S/. ${(d.plato.precio * d.cantidad).toFixed(2)}\n`;
+        text += `• ${d.cantidad}x ${d.plato.nombre} - S/. ${formatCurrency(d.plato.precio * d.cantidad)}\n`;
       }
     });
     text += `--------------------------------\n`;
     if (propinaMonto > 0) {
-      text += `*Propina:* S/. ${propinaMonto.toFixed(2)}\n`;
+      text += `*Propina:* S/. ${formatCurrency(propinaMonto)}\n`;
     }
-    text += `*Total Cobrado:* *S/. ${totalFinal.toFixed(2)}*\n\n`;
+    text += `*Total Cobrado:* *S/. ${formatCurrency(totalFinal)}*\n\n`;
     text += `¡Gracias por su visita!`;
 
     const encodedText = encodeURIComponent(text);
@@ -226,7 +227,7 @@ export function CheckoutModal({ isOpen, onClose, order, onSuccess }) {
       resolvedPaymentMethod = billeteraProveedor.toLowerCase();
     }
 
-    const titleMsg = `¿Finalizar cobro por S/. ${totalFinal.toFixed(2)}?`;
+    const titleMsg = `¿Finalizar cobro por S/. ${formatCurrency(totalFinal)}?`;
     if (await showConfirmation(titleMsg, { type: 'warning' })) {
       const targetTableId = order.mesaId || order.tableId || order.id;
 
@@ -461,7 +462,7 @@ export function CheckoutModal({ isOpen, onClose, order, onSuccess }) {
                         {d.plato?.nombre || d.nombre || 'Plato sin datos'}
                       </span>
                       <span className="font-mono font-medium text-[var(--text-main)]">
-                        {price !== null ? `S/. ${(d.cantidad * price).toFixed(2)}` : 'Precio no disponible'}
+                        {price !== null ? `S/. ${formatCurrency(d.cantidad * price)}` : 'Precio no disponible'}
                       </span>
                     </div>
                   );
@@ -470,7 +471,7 @@ export function CheckoutModal({ isOpen, onClose, order, onSuccess }) {
               <div className="border-t border-[var(--glass-border)] mt-2.5 pt-2 flex justify-between items-center text-xs font-bold text-[var(--text-main)] font-sans">
                 <span>Subtotal Consumido:</span>
                 <span className="font-mono text-sm">
-                  {subtotal !== null ? `S/. ${subtotal.toFixed(2)}` : 'Precio no disponible'}
+                  {subtotal !== null ? `S/. ${formatCurrency(subtotal)}` : 'Precio no disponible'}
                 </span>
               </div>
             </div>
@@ -524,7 +525,7 @@ export function CheckoutModal({ isOpen, onClose, order, onSuccess }) {
                   <div className="flex justify-between items-center text-xs font-bold text-[var(--text-main)] font-sans pt-1">
                     <span>Vuelto:</span>
                     <span className={vuelto > 0 ? 'text-emerald-500 text-sm font-mono' : 'text-[var(--text-muted)] font-mono'}>
-                      S/. {vuelto.toFixed(2)}
+                      S/. {formatCurrency(vuelto)}
                     </span>
                   </div>
                 </div>
@@ -627,7 +628,7 @@ export function CheckoutModal({ isOpen, onClose, order, onSuccess }) {
 
               <div className="flex justify-between text-[11px] text-[var(--text-muted)] mt-1 font-mono">
                 <span>Monto propina calculada:</span>
-                <span>S/. {propinaMonto.toFixed(2)}</span>
+                <span>S/. {formatCurrency(propinaMonto)}</span>
               </div>
             </div>
 
@@ -882,7 +883,7 @@ export function CheckoutModal({ isOpen, onClose, order, onSuccess }) {
                 <span className="text-xs text-[var(--text-muted)]">Subtotal + Propina</span>
               </div>
               <span className="text-xl font-bold font-mono text-emerald-500">
-                {totalFinal !== null ? `S/. ${totalFinal.toFixed(2)}` : 'Precio no disponible'}
+                {totalFinal !== null ? `S/. ${formatCurrency(totalFinal)}` : 'Precio no disponible'}
               </span>
             </div>
 
