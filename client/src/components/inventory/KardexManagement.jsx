@@ -916,35 +916,35 @@ export default function KardexManagement({
                               {grp.items.map((item, index) => (
                                 <div
                                   key={item.id}
-                                  className={`flex items-start gap-3 rounded-xl p-3 transition-all duration-500 ease-in-out hover:bg-neutral-100 dark:hover:bg-neutral-800/50 ${isOpen
+                                  className={`flex items-center gap-3.5 sm:gap-4 rounded-2xl p-3 sm:px-4 transition-all duration-300 ease-in-out hover:bg-neutral-100/70 dark:hover:bg-neutral-800/50 ${isOpen
                                       ? 'translate-y-0 opacity-100'
                                       : 'translate-y-4 opacity-0'
                                     }`}
                                   style={{
-                                    transitionDelay: isOpen ? `${index * 75}ms` : '0ms',
+                                    transitionDelay: isOpen ? `${index * 50}ms` : '0ms',
                                   }}
                                 >
-                                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-neutral-100 transition-colors duration-300 dark:bg-neutral-800">
-                                    <Package className="h-4 w-4 text-neutral-600 dark:text-neutral-300" />
+                                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-neutral-100 dark:bg-neutral-800 transition-colors duration-200">
+                                    <Package className="h-5 w-5 text-neutral-600 dark:text-neutral-300" />
                                   </div>
 
                                   <div className="min-w-0 flex-1">
                                     <h4 className="text-sm font-semibold text-neutral-900 dark:text-white truncate">
                                       {item.insumo}
                                     </h4>
-                                    <p className="truncate text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 tabular-nums">
+                                    <p className="truncate text-xs sm:text-sm text-neutral-500 dark:text-neutral-400 tabular-nums mt-0.5">
                                       Stock: {item.stockAnterior} → {item.stockNuevo}{' '}
                                       {item.unidad} · {item.usuario}
                                     </p>
                                   </div>
 
-                                  <div className="shrink-0 pt-0.5 text-right tabular-nums">
+                                  <div className="shrink-0 text-right tabular-nums">
                                     <span
                                       className={`block text-xs sm:text-sm font-bold ${style.text}`}
                                     >
                                       {formatSignedQty(item.cantidad, item.unidad)}
                                     </span>
-                                    <span className="block text-[11px] text-neutral-400 dark:text-neutral-500">
+                                    <span className="block text-[11px] sm:text-xs text-neutral-400 dark:text-neutral-500 mt-0.5">
                                       {item.fechaHora.split(', ')[1] ?? item.fechaHora}
                                     </span>
                                   </div>

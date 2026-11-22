@@ -76,3 +76,37 @@ export const numberToLetters = (amount) => {
 
     return `SON: ${text} CON ${decimalPart.toString().padStart(2, '0')}/100 SOLES`;
 };
+
+/**
+ * Formats a number with thousands separators (comma) and fixed decimals.
+ * Example: 1258 -> "1,258.00", 1258.5 -> "1,258.50"
+ */
+export const formatCurrency = (val, decimals = 2) => {
+    const num = Number(val);
+    if (isNaN(num)) return (0).toFixed(decimals);
+    return num.toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+    });
+};
+
+/**
+ * Formats an integer or number with thousands separators (comma).
+ * Example: 1258 -> "1,258"
+ */
+export const formatNumber = (val, decimals = 0) => {
+    const num = Number(val);
+    if (isNaN(num)) return '0';
+    return num.toLocaleString('en-US', {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals,
+    });
+};
+
+/**
+ * Formats currency with prefix (default "S/. ") and thousands comma.
+ * Example: 1258 -> "S/. 1,258.00"
+ */
+export const formatMoney = (val, prefix = 'S/. ') => {
+    return `${prefix}${formatCurrency(val)}`;
+};

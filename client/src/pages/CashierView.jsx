@@ -5,6 +5,7 @@ import jsPDF from 'jspdf';
 import { getActiveRestaurant, getActiveRestaurantName } from '../utils/tenant';
 import autoTable from 'jspdf-autotable';
 import * as XLSX from 'xlsx';
+import { formatCurrency, formatNumber } from '../utils/formatters';
 import {
   Plus, FileSpreadsheet, Eye, Printer, MoreVertical,
   Trash, Search, X, Receipt, CheckCircle, ChevronLeft, ChevronRight, ChevronFirst, ChevronLast,
@@ -1038,7 +1039,7 @@ const CashierView = () => {
       ctx.lineTo(canvas.width - padding.right, y);
       ctx.stroke();
 
-      ctx.fillText(`S/. ${val.toFixed(2)}`, padding.left - 12, y);
+      ctx.fillText(`S/. ${formatCurrency(val)}`, padding.left - 12, y);
     }
 
     ctx.textAlign = 'center';
@@ -1103,7 +1104,7 @@ const CashierView = () => {
           ctx.font = 'bold 12px sans-serif';
           ctx.textAlign = 'center';
           ctx.textBaseline = 'bottom';
-          ctx.fillText(`S/. ${p.amount.toFixed(2)}`, p.x, p.y - 12);
+          ctx.fillText(`S/. ${formatCurrency(p.amount)}`, p.x, p.y - 12);
         }
       });
     }
@@ -1195,10 +1196,10 @@ const CashierView = () => {
         doc.setFontSize(11);
         doc.setTextColor(40, 40, 40);
         doc.setFont("helvetica", "bold");
-        doc.text(`S/. ${totalVentas.toFixed(2)}`, 18, startY + 16);
-        doc.text(`S/. ${totalIngresosManuales.toFixed(2)}`, 62, startY + 16);
-        doc.text(`S/. ${totalEgresosManuales.toFixed(2)}`, 108, startY + 16);
-        doc.text(`S/. ${totalCajaConsolidado.toFixed(2)}`, 152, startY + 16);
+        doc.text(`S/. ${formatCurrency(totalVentas)}`, 18, startY + 16);
+        doc.text(`S/. ${formatCurrency(totalIngresosManuales)}`, 62, startY + 16);
+        doc.text(`S/. ${formatCurrency(totalEgresosManuales)}`, 108, startY + 16);
+        doc.text(`S/. ${formatCurrency(totalCajaConsolidado)}`, 152, startY + 16);
 
         let currentY = startY + 30;
         doc.setFontSize(12);
@@ -1214,12 +1215,12 @@ const CashierView = () => {
             arq.usuario?.nombre || 'Admin',
             formatDate(arq.fechaInicio, true),
             arq.fechaFin ? formatDate(arq.fechaFin, true) : 'Abierto',
-            `S/. ${(arq.montoInicial || arq.inicio || 0).toFixed(2)}`,
-            `S/. ${(arq.totalBruto || 0).toFixed(2)}`,
-            `S/. ${manualIng.toFixed(2)}`,
-            `S/. ${(arq.egresos || 0).toFixed(2)}`,
-            `S/. ${(arq.totalCaja || 0).toFixed(2)}`,
-            `S/. ${runningAccumulated.toFixed(2)}`
+            `S/. ${formatCurrency(arq.montoInicial || arq.inicio || 0)}`,
+            `S/. ${formatCurrency(arq.totalBruto || 0)}`,
+            `S/. ${formatCurrency(manualIng)}`,
+            `S/. ${formatCurrency(arq.egresos || 0)}`,
+            `S/. ${formatCurrency(arq.totalCaja || 0)}`,
+            `S/. ${formatCurrency(runningAccumulated)}`
           ];
         });
 
