@@ -1,0 +1,1051 @@
+{
+  "version": 1,
+  "generatedAt": "2026-11-26T01:38:25.285365+00:00",
+  "files": {
+    ".env.example": {
+      "overview": "Archivo de configuración (.env.example) del entorno o herramientas de build.",
+      "sections": []
+    },
+    "GUIA_EXPOSICION_Y_DEMO_10MIN.md": {
+      "overview": "Guía maestra de sustentación (10 min teoría + 10 min demo en vivo) con roles de Melanie y Hector.",
+      "sections": [],
+      "tourOrder": 1
+    },
+    "PROCESO_ATOMICO_COBRO_MESA_MERMAID.md": {
+      "overview": "Diagrama Mermaid y especificación del flujo atómico de cobro: Caja + Liberación de Mesas + Kardex.",
+      "sections": [],
+      "tourOrder": 1
+    },
+    "README.md": {
+      "overview": "Documentación principal de Búnker: arquitectura general, comandos de instalación, despliegue y guía rápida.",
+      "sections": [],
+      "tourOrder": 1
+    },
+    "adenda_sustentacion_bunker.html": {
+      "overview": "Archivo fuente adenda_sustentacion_bunker.html (html) perteneciente al proyecto Búnker.",
+      "sections": []
+    },
+    "database.sql": {
+      "overview": "Archivo fuente database.sql (sql) perteneciente al proyecto Búnker.",
+      "sections": []
+    },
+    "desktop.ini": {
+      "overview": "Archivo de configuración (desktop.ini) del entorno o herramientas de build.",
+      "sections": []
+    },
+    "files_to_upload.txt": {
+      "overview": "Documento informativo del proyecto (files_to_upload.txt).",
+      "sections": []
+    },
+    "package.json": {
+      "overview": "Manifiesto raíz del proyecto servidor (Node.js, Express 5, Prisma 5, scripts de arranque y build para Vercel).",
+      "sections": []
+    },
+    "seccion_9_financiamiento.html": {
+      "overview": "Archivo fuente seccion_9_financiamiento.html (html) perteneciente al proyecto Búnker.",
+      "sections": []
+    },
+    "temp.css": {
+      "overview": "Archivo fuente temp.css (css) perteneciente al proyecto Búnker.",
+      "sections": []
+    },
+    "vercel.json": {
+      "overview": "Configuración de despliegue en Vercel: enrutamiento de /api hacia api/index.js y servicio de SPA React.",
+      "sections": [],
+      "tourOrder": 7
+    },
+    "client/.env.development": {
+      "overview": "Archivo de configuración (.env.development) del entorno o herramientas de build.",
+      "sections": []
+    },
+    "client/README.md": {
+      "overview": "Documento informativo del proyecto (README.md).",
+      "sections": []
+    },
+    "client/doctor-report.txt": {
+      "overview": "Documento informativo del proyecto (doctor-report.txt).",
+      "sections": []
+    },
+    "client/index.html": {
+      "overview": "Archivo fuente index.html (html) perteneciente al proyecto Búnker.",
+      "sections": []
+    },
+    "client/package.json": {
+      "overview": "Archivo de configuración (package.json) del entorno o herramientas de build.",
+      "sections": []
+    },
+    "client/react-doctor-report.txt": {
+      "overview": "Documento informativo del proyecto (react-doctor-report.txt).",
+      "sections": []
+    },
+    "client/public/manifest.json": {
+      "overview": "Archivo de configuración (manifest.json) del entorno o herramientas de build.",
+      "sections": []
+    },
+    "client/public/robots.txt": {
+      "overview": "Documento informativo del proyecto (robots.txt).",
+      "sections": []
+    },
+    "client/public/sitemap.xml": {
+      "overview": "Archivo de configuración (sitemap.xml) del entorno o herramientas de build.",
+      "sections": []
+    },
+    "client/public/test_thesis.html": {
+      "overview": "Archivo fuente test_thesis.html (html) perteneciente al proyecto Búnker.",
+      "sections": []
+    },
+    "printer-server/.env.example": {
+      "overview": "Recurso del servidor local de impresión térmica (.env.example).",
+      "sections": []
+    },
+    "printer-server/BunkerTray.ps1": {
+      "overview": "Aplicación de bandeja del sistema (System Tray) en Windows para monitorear y controlar el servicio de impresión de Búnker.",
+      "sections": []
+    },
+    "printer-server/Bunker_Bandeja.bat": {
+      "overview": "Recurso del servidor local de impresión térmica (Bunker_Bandeja.bat).",
+      "sections": []
+    },
+    "printer-server/PROBAR_COCINA_CON_CONSOLA.bat": {
+      "overview": "Recurso del servidor local de impresión térmica (PROBAR_COCINA_CON_CONSOLA.bat).",
+      "sections": []
+    },
+    "printer-server/package.json": {
+      "overview": "Recurso del servidor local de impresión térmica (package.json).",
+      "sections": []
+    },
+    "printer-server/print_escpos.ps1": {
+      "overview": "Script PowerShell de bajo nivel para envío de comandos RAW/ESC-POS a impresoras térmicas en red local.",
+      "sections": []
+    },
+    "printer-server/selector.ps1": {
+      "overview": "Recurso del servidor local de impresión térmica (selector.ps1).",
+      "sections": []
+    },
+    "printer-server/stop_services.ps1": {
+      "overview": "Recurso del servidor local de impresión térmica (stop_services.ps1).",
+      "sections": []
+    },
+    ".vercelignore": {
+      "overview": "Archivo fuente .vercelignore (unknown) perteneciente al proyecto Búnker.",
+      "sections": []
+    },
+    "api/index.js": {
+      "overview": "Servidor backend Express monolítico multi-tenant: autenticación JWT, mesas, comandas, KDS, caja, inventario, recetarios y sincronización atómica (/api/sync/operations).",
+      "sections": [],
+      "tourOrder": 7
+    },
+    "check_db_perf.js": {
+      "overview": "Archivo fuente check_db_perf.js (javascript) perteneciente al proyecto Búnker.",
+      "sections": []
+    },
+    "client/eslint.config.js": {
+      "overview": "Archivo fuente eslint.config.js (javascript) perteneciente al proyecto Búnker.",
+      "sections": []
+    },
+    "client/postcss.config.js": {
+      "overview": "Archivo fuente postcss.config.js (javascript) perteneciente al proyecto Búnker.",
+      "sections": []
+    },
+    "client/public/sw.js": {
+      "overview": "Archivo fuente sw.js (javascript) perteneciente al proyecto Búnker.",
+      "sections": []
+    },
+    "client/src/App.jsx": {
+      "overview": "Enrutador principal React Router de Búnker con control de permisos por rol, multi-tenant y rutas protegidas.",
+      "sections": [],
+      "tourOrder": 2
+    },
+    "client/src/components/AtomicSyncModal.jsx": {
+      "overview": "Modal visual de Sincronización Atómica en 4 pasos al restablecer la conexión a internet.",
+      "sections": [],
+      "tourOrder": 6
+    },
+    "client/src/components/Aurora.jsx": {
+      "overview": "Componente React de interfaz (Aurora.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/CategorizedCombobox.jsx": {
+      "overview": "Componente React de interfaz (CategorizedCombobox.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/CheckoutModal.jsx": {
+      "overview": "Modal principal de cobro atómico: método de pago, propinas, comprobante (Ticket/Boleta/Factura), validación de cocina e integración offline.",
+      "sections": [],
+      "tourOrder": 5
+    },
+    "client/src/components/CircularCarousel.css": {
+      "overview": "Componente React de interfaz (CircularCarousel.css) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/CircularCarousel.jsx": {
+      "overview": "Componente React de interfaz (CircularCarousel.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/CustomCharts.jsx": {
+      "overview": "Componente React de interfaz (CustomCharts.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/DashboardLayout.jsx": {
+      "overview": "Componente React de interfaz (DashboardLayout.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/DetailModal.jsx": {
+      "overview": "Componente React de interfaz (DetailModal.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/DropdownRangeDatePicker.jsx": {
+      "overview": "Componente React de interfaz (DropdownRangeDatePicker.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/ErrorBoundary.jsx": {
+      "overview": "Componente React de interfaz (ErrorBoundary.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/HeroCarousel.jsx": {
+      "overview": "Componente React de interfaz (HeroCarousel.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/MesasMobileView.jsx": {
+      "overview": "Componente React de interfaz (MesasMobileView.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/MovimientoModal.jsx": {
+      "overview": "Componente React de interfaz (MovimientoModal.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/PaloteoModal.jsx": {
+      "overview": "Componente React de interfaz (PaloteoModal.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/PaymentModal.jsx": {
+      "overview": "Modal de cobro alternativo/legado con cálculo de IGV, vuelto y validación de documentos.",
+      "sections": []
+    },
+    "client/src/components/PermissionsConfig.jsx": {
+      "overview": "Componente React de interfaz (PermissionsConfig.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/RevealOnScroll.jsx": {
+      "overview": "Componente React de interfaz (RevealOnScroll.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/SimpleCombobox.jsx": {
+      "overview": "Componente React de interfaz (SimpleCombobox.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/SummaryTicketModal.jsx": {
+      "overview": "Componente React de interfaz (SummaryTicketModal.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/TableRadialMenu.jsx": {
+      "overview": "Componente React de interfaz (TableRadialMenu.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/ToggleSwitch.jsx": {
+      "overview": "Componente React de interfaz (ToggleSwitch.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/VoiceAI.jsx": {
+      "overview": "Componente React de interfaz (VoiceAI.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/VoicePoweredOrb.jsx": {
+      "overview": "Componente React de interfaz (VoicePoweredOrb.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/animate-ui/icons/info.jsx": {
+      "overview": "Componente React de interfaz (info.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/dashboard/KitchenStatusChart.jsx": {
+      "overview": "Componente React de interfaz (KitchenStatusChart.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/dashboard/KpiCards.jsx": {
+      "overview": "Componente React de interfaz (KpiCards.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/dashboard/KpiDetailModal.jsx": {
+      "overview": "Componente React de interfaz (KpiDetailModal.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/dashboard/LatestOrdersTable.jsx": {
+      "overview": "Componente React de interfaz (LatestOrdersTable.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/dashboard/OrderDetailModal.jsx": {
+      "overview": "Componente React de interfaz (OrderDetailModal.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/dashboard/PopularMenuCard.jsx": {
+      "overview": "Componente React de interfaz (PopularMenuCard.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/dashboard/RatingsCard.jsx": {
+      "overview": "Componente React de interfaz (RatingsCard.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/dashboard/ReviewsModal.jsx": {
+      "overview": "Componente React de interfaz (ReviewsModal.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/dashboard/SalesChart.jsx": {
+      "overview": "Componente React de interfaz (SalesChart.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/dashboard/dashboardData.js": {
+      "overview": "Componente React de interfaz (dashboardData.js) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/inventory/AlmacenesModal.jsx": {
+      "overview": "Subcomponente del módulo de Inventario y Recetario: AlmacenesModal.jsx.",
+      "sections": []
+    },
+    "client/src/components/inventory/AuditoriaManagement.jsx": {
+      "overview": "Subcomponente del módulo de Inventario y Recetario: AuditoriaManagement.jsx.",
+      "sections": []
+    },
+    "client/src/components/inventory/DeleteConfirmModal.jsx": {
+      "overview": "Subcomponente del módulo de Inventario y Recetario: DeleteConfirmModal.jsx.",
+      "sections": []
+    },
+    "client/src/components/inventory/DishModal.jsx": {
+      "overview": "Subcomponente del módulo de Inventario y Recetario: DishModal.jsx.",
+      "sections": []
+    },
+    "client/src/components/inventory/FilterCombobox.jsx": {
+      "overview": "Subcomponente del módulo de Inventario y Recetario: FilterCombobox.jsx.",
+      "sections": []
+    },
+    "client/src/components/inventory/ImportInventoryTraceModal.jsx": {
+      "overview": "Subcomponente del módulo de Inventario y Recetario: ImportInventoryTraceModal.jsx.",
+      "sections": []
+    },
+    "client/src/components/inventory/InsumoDetailsModal.jsx": {
+      "overview": "Subcomponente del módulo de Inventario y Recetario: InsumoDetailsModal.jsx.",
+      "sections": []
+    },
+    "client/src/components/inventory/InsumoModal.jsx": {
+      "overview": "Subcomponente del módulo de Inventario y Recetario: InsumoModal.jsx.",
+      "sections": []
+    },
+    "client/src/components/inventory/InsumosManagement.jsx": {
+      "overview": "Subcomponente del módulo de Inventario y Recetario: InsumosManagement.jsx.",
+      "sections": []
+    },
+    "client/src/components/inventory/KardexManagement.jsx": {
+      "overview": "Subcomponente del módulo de Inventario y Recetario: KardexManagement.jsx.",
+      "sections": []
+    },
+    "client/src/components/inventory/MenuKpiRow.jsx": {
+      "overview": "Subcomponente del módulo de Inventario y Recetario: MenuKpiRow.jsx.",
+      "sections": []
+    },
+    "client/src/components/inventory/MenuPlatosManagement.jsx": {
+      "overview": "Subcomponente del módulo de Inventario y Recetario: MenuPlatosManagement.jsx.",
+      "sections": []
+    },
+    "client/src/components/inventory/MenuPlatosMobileView.jsx": {
+      "overview": "Subcomponente del módulo de Inventario y Recetario: MenuPlatosMobileView.jsx.",
+      "sections": []
+    },
+    "client/src/components/inventory/MoveAlmacenModal.jsx": {
+      "overview": "Subcomponente del módulo de Inventario y Recetario: MoveAlmacenModal.jsx.",
+      "sections": []
+    },
+    "client/src/components/inventory/RecipeCostModal.jsx": {
+      "overview": "Subcomponente del módulo de Inventario y Recetario: RecipeCostModal.jsx.",
+      "sections": []
+    },
+    "client/src/components/inventory/SmoothDropDown.jsx": {
+      "overview": "Subcomponente del módulo de Inventario y Recetario: SmoothDropDown.jsx.",
+      "sections": []
+    },
+    "client/src/components/recetario/AddIngredientModal.jsx": {
+      "overview": "Componente React de interfaz (AddIngredientModal.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/recetario/LeftMetricsPanel.jsx": {
+      "overview": "Componente React de interfaz (LeftMetricsPanel.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/recetario/RecetarioEscandallo.jsx": {
+      "overview": "Componente React de interfaz (RecetarioEscandallo.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/recetario/RecipeHeader.jsx": {
+      "overview": "Componente React de interfaz (RecipeHeader.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/recetario/RightTablePanel.jsx": {
+      "overview": "Componente React de interfaz (RightTablePanel.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/recetario/TechnicalSheetModal.jsx": {
+      "overview": "Componente React de interfaz (TechnicalSheetModal.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/recetario/Toast.jsx": {
+      "overview": "Componente React de interfaz (Toast.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/recetario/TopNav.jsx": {
+      "overview": "Componente React de interfaz (TopNav.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/recetario/UnsavedChangesModal.jsx": {
+      "overview": "Componente React de interfaz (UnsavedChangesModal.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/recetario/mockData.js": {
+      "overview": "Componente React de interfaz (mockData.js) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/tables/MesasMobileView.jsx": {
+      "overview": "Componente React de interfaz (MesasMobileView.jsx) utilizado en los flujos operativos de Búnker.",
+      "sections": []
+    },
+    "client/src/components/ui/BackButton.jsx": {
+      "overview": "Componente de interfaz reutilizable (BackButton.jsx) del sistema de diseño de Búnker.",
+      "sections": []
+    },
+    "client/src/components/ui/BorderBeam.jsx": {
+      "overview": "Componente de interfaz reutilizable (BorderBeam.jsx) del sistema de diseño de Búnker.",
+      "sections": []
+    },
+    "client/src/components/ui/Button.jsx": {
+      "overview": "Componente de interfaz reutilizable (Button.jsx) del sistema de diseño de Búnker.",
+      "sections": []
+    },
+    "client/src/components/ui/Calendar.jsx": {
+      "overview": "Componente de interfaz reutilizable (Calendar.jsx) del sistema de diseño de Búnker.",
+      "sections": []
+    },
+    "client/src/components/ui/CategorySmoothDropDown.jsx": {
+      "overview": "Componente de interfaz reutilizable (CategorySmoothDropDown.jsx) del sistema de diseño de Búnker.",
+      "sections": []
+    },
+    "client/src/components/ui/CloseButton.jsx": {
+      "overview": "Componente de interfaz reutilizable (CloseButton.jsx) del sistema de diseño de Búnker.",
+      "sections": []
+    },
+    "client/src/components/ui/CustomCheckbox.jsx": {
+      "overview": "Componente de interfaz reutilizable (CustomCheckbox.jsx) del sistema de diseño de Búnker.",
+      "sections": []
+    },
+    "client/src/components/ui/EditButton.jsx": {
+      "overview": "Componente de interfaz reutilizable (EditButton.jsx) del sistema de diseño de Búnker.",
+      "sections": []
+    },
+    "client/src/components/ui/Popover.jsx": {
+      "overview": "Componente de interfaz reutilizable (Popover.jsx) del sistema de diseño de Búnker.",
+      "sections": []
+    },
+    "client/src/components/ui/Select.jsx": {
+      "overview": "Componente de interfaz reutilizable (Select.jsx) del sistema de diseño de Búnker.",
+      "sections": []
+    },
+    "client/src/components/ui/SmoothDropdown.jsx": {
+      "overview": "Componente de interfaz reutilizable (SmoothDropdown.jsx) del sistema de diseño de Búnker.",
+      "sections": []
+    },
+    "client/src/components/ui/ToggleSwitch.jsx": {
+      "overview": "Componente de interfaz reutilizable (ToggleSwitch.jsx) del sistema de diseño de Búnker.",
+      "sections": []
+    },
+    "client/src/components/ui/Trash2Icon.jsx": {
+      "overview": "Componente de interfaz reutilizable (Trash2Icon.jsx) del sistema de diseño de Búnker.",
+      "sections": []
+    },
+    "client/src/components/ui/calendar-isolation.css": {
+      "overview": "Componente de interfaz reutilizable (calendar-isolation.css) del sistema de diseño de Búnker.",
+      "sections": []
+    },
+    "client/src/context/AuthContext.jsx": {
+      "overview": "Contexto global de React (AuthContext.jsx) para estado compartido en la aplicación.",
+      "sections": []
+    },
+    "client/src/context/CajaContext.jsx": {
+      "overview": "Contexto global de React (CajaContext.jsx) para estado compartido en la aplicación.",
+      "sections": []
+    },
+    "client/src/context/ConfirmationContext.jsx": {
+      "overview": "Contexto global de React (ConfirmationContext.jsx) para estado compartido en la aplicación.",
+      "sections": []
+    },
+    "client/src/context/NotificationContext.jsx": {
+      "overview": "Contexto global de React (NotificationContext.jsx) para estado compartido en la aplicación.",
+      "sections": []
+    },
+    "client/src/context/ThemeContext.jsx": {
+      "overview": "Contexto global de React (ThemeContext.jsx) para estado compartido en la aplicación.",
+      "sections": []
+    },
+    "client/src/hooks/useCache.js": {
+      "overview": "Custom Hook de React (useCache.js) para lógica reutilizable en frontend.",
+      "sections": []
+    },
+    "client/src/hooks/useCache.test.jsx": {
+      "overview": "Custom Hook de React (useCache.test.jsx) para lógica reutilizable en frontend.",
+      "sections": []
+    },
+    "client/src/index.css": {
+      "overview": "Archivo fuente index.css (css) perteneciente al proyecto Búnker.",
+      "sections": []
+    },
+    "client/src/main.jsx": {
+      "overview": "Punto de entrada del cliente React; inicializa el árbol de componentes, estilos globales y registro PWA/offline.",
+      "sections": [],
+      "tourOrder": 2
+    },
+    "client/src/offline/adapters/operationAdapter.js": {
+      "overview": "Módulo del motor Offline-First encargado de operationAdapter.",
+      "sections": []
+    },
+    "client/src/offline/adapters/orderOperationAdapter.js": {
+      "overview": "Módulo del motor Offline-First encargado de orderOperationAdapter.",
+      "sections": []
+    },
+    "client/src/offline/adapters/printerOperationAdapter.js": {
+      "overview": "Módulo del motor Offline-First encargado de printerOperationAdapter.",
+      "sections": []
+    },
+    "client/src/offline/adapters/productOperationAdapter.js": {
+      "overview": "Módulo del motor Offline-First encargado de productOperationAdapter.",
+      "sections": []
+    },
+    "client/src/offline/adapters/tableOperationAdapter.js": {
+      "overview": "Módulo del motor Offline-First encargado de tableOperationAdapter.",
+      "sections": []
+    },
+    "client/src/offline/constants/recordingSources.js": {
+      "overview": "Módulo del motor Offline-First encargado de recordingSources.",
+      "sections": []
+    },
+    "client/src/offline/database.js": {
+      "overview": "Módulo del motor Offline-First encargado de database.",
+      "sections": []
+    },
+    "client/src/offline/index.js": {
+      "overview": "Módulo del motor Offline-First encargado de index.",
+      "sections": []
+    },
+    "client/src/offline/network/networkStatus.js": {
+      "overview": "Monitor de estado de red (Online / Offline / Sincronizando) y detección de conectividad real.",
+      "sections": []
+    },
+    "client/src/offline/offlineService.js": {
+      "overview": "Módulo del motor Offline-First encargado de offlineService.",
+      "sections": []
+    },
+    "client/src/offline/offlineUtils.js": {
+      "overview": "Módulo del motor Offline-First encargado de offlineUtils.",
+      "sections": []
+    },
+    "client/src/offline/operations/createOperation.js": {
+      "overview": "Módulo del motor Offline-First encargado de createOperation.",
+      "sections": []
+    },
+    "client/src/offline/operations/entityTypes.js": {
+      "overview": "Módulo del motor Offline-First encargado de entityTypes.",
+      "sections": []
+    },
+    "client/src/offline/operations/operationTypes.js": {
+      "overview": "Módulo del motor Offline-First encargado de operationTypes.",
+      "sections": []
+    },
+    "client/src/offline/queue/queueService.js": {
+      "overview": "Módulo del motor Offline-First encargado de queueService.",
+      "sections": []
+    },
+    "client/src/offline/readiness/offlineReadiness.js": {
+      "overview": "Módulo del motor Offline-First encargado de offlineReadiness.",
+      "sections": []
+    },
+    "client/src/offline/scratch/test_cache.js": {
+      "overview": "Módulo del motor Offline-First encargado de test_cache.",
+      "sections": []
+    },
+    "client/src/offline/services/offlineCashService.js": {
+      "overview": "Módulo del motor Offline-First encargado de offlineCashService.",
+      "sections": []
+    },
+    "client/src/offline/services/offlineCheckoutService.js": {
+      "overview": "Servicio de cobro offline atómico: liquida pedidos en Dexie, libera mesas padre e hijas y encola la operación en syncQueue.",
+      "sections": [],
+      "tourOrder": 6
+    },
+    "client/src/offline/services/offlineKitchenService.js": {
+      "overview": "Módulo del motor Offline-First encargado de offlineKitchenService.",
+      "sections": []
+    },
+    "client/src/offline/services/offlineOrderService.js": {
+      "overview": "Módulo del motor Offline-First encargado de offlineOrderService.",
+      "sections": []
+    },
+    "client/src/offline/services/offlineSnapshotService.js": {
+      "overview": "Hidratación de snapshot operacional desde el servidor hacia IndexedDB antes de operar sin conexión.",
+      "sections": [],
+      "tourOrder": 6
+    },
+    "client/src/offline/shadow/shadowRecorder.js": {
+      "overview": "Módulo del motor Offline-First encargado de shadowRecorder.",
+      "sections": []
+    },
+    "client/src/offline/sync/backoff.js": {
+      "overview": "Módulo del motor Offline-First encargado de backoff.",
+      "sections": []
+    },
+    "client/src/offline/sync/errorClassifier.js": {
+      "overview": "Módulo del motor Offline-First encargado de errorClassifier.",
+      "sections": []
+    },
+    "client/src/offline/sync/handlers/orderItemSyncHandler.js": {
+      "overview": "Despachador de sincronización para ítems de comanda (UPDATE_ORDER_ITEM, ADD_ORDER_ITEM, REMOVE_ORDER_ITEM).",
+      "sections": []
+    },
+    "client/src/offline/sync/handlers/orderSyncHandler.js": {
+      "overview": "Manejador de sincronización offline para entidades asociadas a orderSyncHandler.js.",
+      "sections": []
+    },
+    "client/src/offline/sync/handlers/productSyncHandler.js": {
+      "overview": "Manejador de sincronización offline para entidades asociadas a productSyncHandler.js.",
+      "sections": []
+    },
+    "client/src/offline/sync/syncConfig.js": {
+      "overview": "Módulo del motor Offline-First encargado de syncConfig.",
+      "sections": []
+    },
+    "client/src/offline/sync/syncDispatcher.js": {
+      "overview": "Orquestador FIFO de sincronización atómica: despacha operaciones pendientes al servidor por tipo de entidad.",
+      "sections": [],
+      "tourOrder": 6
+    },
+    "client/src/offline/sync/syncEngine.js": {
+      "overview": "Módulo del motor Offline-First encargado de syncEngine.",
+      "sections": []
+    },
+    "client/src/offline/tables.js": {
+      "overview": "Módulo del motor Offline-First encargado de tables.",
+      "sections": []
+    },
+    "client/src/pages/CashierView.jsx": {
+      "overview": "Módulo de Caja Blindada: apertura/cierre de arqueo, desglose multicanal (Efectivo, Yape, Plin, Tarjeta), egresos y cuentas abiertas.",
+      "sections": [],
+      "tourOrder": 5
+    },
+    "client/src/pages/CategoriesView.jsx": {
+      "overview": "Vista principal de pantalla para el módulo Categories.",
+      "sections": []
+    },
+    "client/src/pages/HomeView.jsx": {
+      "overview": "Vista principal de pantalla para el módulo Home.",
+      "sections": []
+    },
+    "client/src/pages/InventoryView.jsx": {
+      "overview": "Gestión integral de inventario: catálogo de platos, insumos, escandallo de recetarios y movimientos de Kardex.",
+      "sections": [],
+      "tourOrder": 5
+    },
+    "client/src/pages/Kitchen/BatchSuggestion.jsx": {
+      "overview": "Subcomponente del monitor KDS de cocina (BatchSuggestion.jsx) para gestión visual de comandas.",
+      "sections": []
+    },
+    "client/src/pages/Kitchen/CuriousFactsSlider.jsx": {
+      "overview": "Subcomponente del monitor KDS de cocina (CuriousFactsSlider.jsx) para gestión visual de comandas.",
+      "sections": []
+    },
+    "client/src/pages/Kitchen/KitchenBoard.jsx": {
+      "overview": "Subcomponente del monitor KDS de cocina (KitchenBoard.jsx) para gestión visual de comandas.",
+      "sections": []
+    },
+    "client/src/pages/Kitchen/KitchenClock.jsx": {
+      "overview": "Subcomponente del monitor KDS de cocina (KitchenClock.jsx) para gestión visual de comandas.",
+      "sections": []
+    },
+    "client/src/pages/Kitchen/KitchenColumn.jsx": {
+      "overview": "Subcomponente del monitor KDS de cocina (KitchenColumn.jsx) para gestión visual de comandas.",
+      "sections": []
+    },
+    "client/src/pages/Kitchen/KitchenContext.jsx": {
+      "overview": "Subcomponente del monitor KDS de cocina (KitchenContext.jsx) para gestión visual de comandas.",
+      "sections": []
+    },
+    "client/src/pages/Kitchen/KitchenHeader.jsx": {
+      "overview": "Subcomponente del monitor KDS de cocina (KitchenHeader.jsx) para gestión visual de comandas.",
+      "sections": []
+    },
+    "client/src/pages/Kitchen/KitchenSounds.js": {
+      "overview": "Subcomponente del monitor KDS de cocina (KitchenSounds.js) para gestión visual de comandas.",
+      "sections": []
+    },
+    "client/src/pages/Kitchen/KitchenStats.jsx": {
+      "overview": "Subcomponente del monitor KDS de cocina (KitchenStats.jsx) para gestión visual de comandas.",
+      "sections": []
+    },
+    "client/src/pages/Kitchen/KitchenTimers.jsx": {
+      "overview": "Subcomponente del monitor KDS de cocina (KitchenTimers.jsx) para gestión visual de comandas.",
+      "sections": []
+    },
+    "client/src/pages/Kitchen/KitchenView.jsx": {
+      "overview": "Subcomponente del monitor KDS de cocina (KitchenView.jsx) para gestión visual de comandas.",
+      "sections": []
+    },
+    "client/src/pages/Kitchen/OrderCard.jsx": {
+      "overview": "Subcomponente del monitor KDS de cocina (OrderCard.jsx) para gestión visual de comandas.",
+      "sections": []
+    },
+    "client/src/pages/Kitchen/hooks/useKitchenBatch.js": {
+      "overview": "Subcomponente del monitor KDS de cocina (useKitchenBatch.js) para gestión visual de comandas.",
+      "sections": []
+    },
+    "client/src/pages/Kitchen/hooks/useKitchenPolling.js": {
+      "overview": "Subcomponente del monitor KDS de cocina (useKitchenPolling.js) para gestión visual de comandas.",
+      "sections": []
+    },
+    "client/src/pages/Kitchen/hooks/useKitchenTimers.js": {
+      "overview": "Subcomponente del monitor KDS de cocina (useKitchenTimers.js) para gestión visual de comandas.",
+      "sections": []
+    },
+    "client/src/pages/KitchenView.jsx": {
+      "overview": "Monitor KDS de cocina sin papel: recepción de comandas en tiempo real, semáforo de demoras y despacho por plato.",
+      "sections": [],
+      "tourOrder": 4
+    },
+    "client/src/pages/LandingView.jsx": {
+      "overview": "Página comercial de presentación de Búnker para captación de restaurantes.",
+      "sections": []
+    },
+    "client/src/pages/LoginPage.jsx": {
+      "overview": "Vista principal de pantalla para el módulo LoginPage.",
+      "sections": []
+    },
+    "client/src/pages/ReportesView.jsx": {
+      "overview": "Vista principal de pantalla para el módulo Reportes.",
+      "sections": []
+    },
+    "client/src/pages/SettingsView.jsx": {
+      "overview": "Panel de configuración del local: activación transparente de Modo Offline, impresoras térmicas y diagnóstico de red.",
+      "sections": [],
+      "tourOrder": 8
+    },
+    "client/src/pages/StaffStatsView.jsx": {
+      "overview": "Vista principal de pantalla para el módulo StaffStats.",
+      "sections": []
+    },
+    "client/src/pages/SuperAdminView.jsx": {
+      "overview": "Vista principal de pantalla para el módulo SuperAdmin.",
+      "sections": []
+    },
+    "client/src/pages/SupportView.jsx": {
+      "overview": "Vista principal de pantalla para el módulo Support.",
+      "sections": []
+    },
+    "client/src/pages/TablesView.jsx": {
+      "overview": "Módulo de Salón 2D interactivo: gestión visual de mesas, unión padre-hija, estados en vivo y disparo de cobro.",
+      "sections": [],
+      "tourOrder": 3
+    },
+    "client/src/pages/TenantLoginView.jsx": {
+      "overview": "Vista principal de pantalla para el módulo TenantLogin.",
+      "sections": []
+    },
+    "client/src/pages/UsersView.jsx": {
+      "overview": "Vista principal de pantalla para el módulo Users.",
+      "sections": []
+    },
+    "client/src/pages/WaiterOrderView.jsx": {
+      "overview": "Vista principal de pantalla para el módulo WaiterOrder.",
+      "sections": []
+    },
+    "client/src/utils/auditLogger.js": {
+      "overview": "Módulo de utilidades frontend (auditLogger.js).",
+      "sections": []
+    },
+    "client/src/utils/formatters.js": {
+      "overview": "Módulo de utilidades frontend (formatters.js).",
+      "sections": []
+    },
+    "client/src/utils/inventoryExcel.js": {
+      "overview": "Módulo de utilidades frontend (inventoryExcel.js).",
+      "sections": []
+    },
+    "client/src/utils/printer.js": {
+      "overview": "Utilidades cliente para encolar tickets hacia el servidor local de impresión térmica.",
+      "sections": [],
+      "tourOrder": 8
+    },
+    "client/src/utils/tenant.js": {
+      "overview": "Utilidades de resolución multi-tenant para identificar el restaurante activo y construir cabeceras HTTP.",
+      "sections": [],
+      "tourOrder": 2
+    },
+    "client/src/utils/textMatching.js": {
+      "overview": "Módulo de utilidades frontend (textMatching.js).",
+      "sections": []
+    },
+    "client/src/views/NotFoundView.jsx": {
+      "overview": "Archivo fuente NotFoundView.jsx (javascript) perteneciente al proyecto Búnker.",
+      "sections": []
+    },
+    "client/tailwind.config.js": {
+      "overview": "Archivo fuente tailwind.config.js (javascript) perteneciente al proyecto Búnker.",
+      "sections": []
+    },
+    "client/vite.config.js": {
+      "overview": "Archivo fuente vite.config.js (javascript) perteneciente al proyecto Búnker.",
+      "sections": []
+    },
+    "printer-server/INICIAR_BUNKER_POS.vbs": {
+      "overview": "Recurso del servidor local de impresión térmica (INICIAR_BUNKER_POS.vbs).",
+      "sections": []
+    },
+    "printer-server/get_config.js": {
+      "overview": "Recurso del servidor local de impresión térmica (get_config.js).",
+      "sections": []
+    },
+    "printer-server/server.js": {
+      "overview": "Daemon local de impresión ESC/POS con auto-diagnóstico y auto-reparación de impresoras térmicas mediante MAC física y barrido ARP.",
+      "sections": [],
+      "tourOrder": 8
+    },
+    "printer-server/test_enqueue.js": {
+      "overview": "Recurso del servidor local de impresión térmica (test_enqueue.js).",
+      "sections": []
+    },
+    "prisma.config.ts": {
+      "overview": "Archivo fuente prisma.config.ts (typescript) perteneciente al proyecto Búnker.",
+      "sections": []
+    },
+    "prisma/migrations/20260119221626_init/migration.sql": {
+      "overview": "Archivo fuente migration.sql (sql) perteneciente al proyecto Búnker.",
+      "sections": []
+    },
+    "prisma/migrations/migration_lock.toml": {
+      "overview": "Archivo de configuración (migration_lock.toml) del entorno o herramientas de build.",
+      "sections": []
+    },
+    "prisma/schema.prisma": {
+      "overview": "Esquema relacional PostgreSQL/Supabase con 20 modelos: Restaurante, User, Mesa, Comanda, Arqueo, Insumo, RecetaInsumo, DispositivoRed y SyncOperation.",
+      "sections": [],
+      "tourOrder": 7
+    },
+    "scripts/archive/check_comandas.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (check_comandas.js).",
+      "sections": []
+    },
+    "scripts/archive/check_db.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (check_db.js).",
+      "sections": []
+    },
+    "scripts/archive/check_images.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (check_images.js).",
+      "sections": []
+    },
+    "scripts/archive/clean_anomalies.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (clean_anomalies.js).",
+      "sections": []
+    },
+    "scripts/archive/clean_images_db.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (clean_images_db.js).",
+      "sections": []
+    },
+    "scripts/archive/clean_orphans.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (clean_orphans.js).",
+      "sections": []
+    },
+    "scripts/archive/clean_stuck_kitchen.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (clean_stuck_kitchen.js).",
+      "sections": []
+    },
+    "scripts/archive/delete_mesas_force.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (delete_mesas_force.js).",
+      "sections": []
+    },
+    "scripts/archive/emulate_api.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (emulate_api.js).",
+      "sections": []
+    },
+    "scripts/archive/emulate_react.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (emulate_react.js).",
+      "sections": []
+    },
+    "scripts/archive/force_clean_emergency.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (force_clean_emergency.js).",
+      "sections": []
+    },
+    "scripts/archive/global_cleanup.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (global_cleanup.js).",
+      "sections": []
+    },
+    "scripts/archive/remove_ghost_kitchen.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (remove_ghost_kitchen.js).",
+      "sections": []
+    },
+    "scripts/archive/reset_db.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (reset_db.js).",
+      "sections": []
+    },
+    "scripts/archive/seed-tables.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (seed-tables.js).",
+      "sections": []
+    },
+    "scripts/archive/seed.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (seed.js).",
+      "sections": []
+    },
+    "scripts/archive/test_anomaly.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (test_anomaly.js).",
+      "sections": []
+    },
+    "scripts/archive/test_api.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (test_api.js).",
+      "sections": []
+    },
+    "scripts/archive/test_cancel.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (test_cancel.js).",
+      "sections": []
+    },
+    "scripts/archive/test_deduction.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (test_deduction.js).",
+      "sections": []
+    },
+    "scripts/archive/test_dump.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (test_dump.js).",
+      "sections": []
+    },
+    "scripts/archive/test_phantom_fix.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (test_phantom_fix.js).",
+      "sections": []
+    },
+    "scripts/archive/test_reopen.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (test_reopen.js).",
+      "sections": []
+    },
+    "scripts/archive/test_repro.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (test_repro.js).",
+      "sections": []
+    },
+    "scripts/archive/test_sim.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (test_sim.js).",
+      "sections": []
+    },
+    "scripts/archive/test_tables.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (test_tables.js).",
+      "sections": []
+    },
+    "scripts/archive/tmp_test.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (tmp_test.js).",
+      "sections": []
+    },
+    "scripts/archive/wipe_kitchen.js": {
+      "overview": "Script histórico de mantenimiento/limpieza de base de datos (wipe_kitchen.js).",
+      "sections": []
+    },
+    "scripts/backup_database.js": {
+      "overview": "Script utilitario del proyecto (backup_database.js) en javascript.",
+      "sections": []
+    },
+    "scripts/build_thesis_document.js": {
+      "overview": "Script utilitario del proyecto (build_thesis_document.js) en javascript.",
+      "sections": []
+    },
+    "scripts/calc_finanzas.py": {
+      "overview": "Script utilitario del proyecto (calc_finanzas.py) en python.",
+      "sections": []
+    },
+    "scripts/create_indexes.sql": {
+      "overview": "Script utilitario del proyecto (create_indexes.sql) en sql.",
+      "sections": []
+    },
+    "scripts/enable_rls.sql": {
+      "overview": "Script utilitario del proyecto (enable_rls.sql) en sql.",
+      "sections": []
+    },
+    "scripts/fix-decimals.js": {
+      "overview": "Script utilitario del proyecto (fix-decimals.js) en javascript.",
+      "sections": []
+    },
+    "scripts/hash-passwords.js": {
+      "overview": "Script utilitario del proyecto (hash-passwords.js) en javascript.",
+      "sections": []
+    },
+    "scripts/migrate-data.js": {
+      "overview": "Script utilitario del proyecto (migrate-data.js) en javascript.",
+      "sections": []
+    },
+    "scripts/migrate_to_bunker_tenant.js": {
+      "overview": "Script utilitario del proyecto (migrate_to_bunker_tenant.js) en javascript.",
+      "sections": []
+    },
+    "scripts/prepare_explicacion_export.py": {
+      "overview": "Script utilitario del proyecto (prepare_explicacion_export.py) en python.",
+      "sections": []
+    },
+    "scripts/prepare_puntos_export.py": {
+      "overview": "Script utilitario del proyecto (prepare_puntos_export.py) en python.",
+      "sections": []
+    },
+    "scripts/run_explicacion_export.js": {
+      "overview": "Script utilitario del proyecto (run_explicacion_export.js) en javascript.",
+      "sections": []
+    },
+    "scripts/run_pdf_export.js": {
+      "overview": "Script utilitario del proyecto (run_pdf_export.js) en javascript.",
+      "sections": []
+    },
+    "scripts/run_puntos_export.js": {
+      "overview": "Script utilitario del proyecto (run_puntos_export.js) en javascript.",
+      "sections": []
+    },
+    "scripts/seed-categories.js": {
+      "overview": "Script utilitario del proyecto (seed-categories.js) en javascript.",
+      "sections": []
+    },
+    "scripts/seed-permisos.js": {
+      "overview": "Script utilitario del proyecto (seed-permisos.js) en javascript.",
+      "sections": []
+    },
+    "scripts/test_db_integrity.js": {
+      "overview": "Script utilitario del proyecto (test_db_integrity.js) en javascript.",
+      "sections": []
+    },
+    "scripts/test_history_query.js": {
+      "overview": "Script utilitario del proyecto (test_history_query.js) en javascript.",
+      "sections": []
+    },
+    "scripts/test_orig.py": {
+      "overview": "Script utilitario del proyecto (test_orig.py) en python.",
+      "sections": []
+    },
+    "scripts/test_password_recovery.js": {
+      "overview": "Script utilitario del proyecto (test_password_recovery.js) en javascript.",
+      "sections": []
+    },
+    "scripts/test_postgres_db.js": {
+      "overview": "Script utilitario del proyecto (test_postgres_db.js) en javascript.",
+      "sections": []
+    },
+    "scripts/test_role_email.js": {
+      "overview": "Script utilitario del proyecto (test_role_email.js) en javascript.",
+      "sections": []
+    },
+    "scripts/update-image-urls.js": {
+      "overview": "Script utilitario del proyecto (update-image-urls.js) en javascript.",
+      "sections": []
+    },
+    "scripts/update_bunker_membership_and_emails.js": {
+      "overview": "Script utilitario del proyecto (update_bunker_membership_and_emails.js) en javascript.",
+      "sections": []
+    },
+    "scripts/update_docx_from_html.py": {
+      "overview": "Script utilitario del proyecto (update_docx_from_html.py) en python.",
+      "sections": []
+    },
+    "scripts/update_thesis_html.py": {
+      "overview": "Script utilitario del proyecto (update_thesis_html.py) en python.",
+      "sections": []
+    }
+  }
+}

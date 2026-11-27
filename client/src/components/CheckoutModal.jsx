@@ -429,7 +429,7 @@ export function CheckoutModal({ isOpen, onClose, order, onSuccess }) {
               <div className="bg-amber-500 text-black p-3.5 rounded-lg flex items-start gap-2.5 font-sans font-medium text-xs">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-bold">⚠️ No se puede cobrar: Hay platos pendientes en cocina.</div>
+                  <div className="font-bold">No se puede cobrar: Hay platos pendientes en cocina.</div>
                   <div className="text-[10px] opacity-90 mt-1 font-normal">
                     Faltan: {pendingKitchenItems.map(p => p.plato?.nombre || p.nombre || 'Plato sin datos').join(', ')}
                   </div>
@@ -441,7 +441,7 @@ export function CheckoutModal({ isOpen, onClose, order, onSuccess }) {
               <div className="bg-rose-600 text-white p-3.5 rounded-lg flex items-start gap-2.5 font-sans font-medium text-xs">
                 <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
                 <div>
-                  <div className="font-bold">⚠️ Cobro Bloqueado: Inconsistencia de Precios</div>
+                  <div className="font-bold">Cobro Bloqueado: Inconsistencia de Precios</div>
                   <div className="text-[10px] opacity-90 mt-1 font-normal">
                     Uno o más productos no tienen precio registrado en el catálogo. Corrija los precios para habilitar la operación.
                   </div>

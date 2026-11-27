@@ -2052,7 +2052,7 @@ const CashierView = () => {
               <div className="flex justify-between items-center pb-2 border-b border-slate-200/80 dark:border-zinc-800">
                 <div>
                   <h3 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider flex items-center gap-1.5 font-sans">
-                    <Receipt className="w-4 h-4 text-emerald-500 animate-bounce" />
+                    <Receipt className="w-4 h-4 text-emerald-500" />
                     Cuentas Abiertas
                   </h3>
                   <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-0.5 font-sans">Control de mesas en salón activo</p>

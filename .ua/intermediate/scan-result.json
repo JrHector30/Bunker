@@ -1,0 +1,2284 @@
+{
+  "scriptCompleted": true,
+  "contentDigest": "e02c71d178cccf514db0b091ae946ff9bcb340c84e261b7fb27169c28d30a8c8",
+  "files": [
+    {
+      "path": ".env.example",
+      "language": "config",
+      "sizeLines": 3,
+      "fileCategory": "config"
+    },
+    {
+      "path": ".vercelignore",
+      "language": "unknown",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "GUIA_EXPOSICION_Y_DEMO_10MIN.md",
+      "language": "markdown",
+      "sizeLines": 179,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "PROCESO_ATOMICO_COBRO_MESA_MERMAID.md",
+      "language": "markdown",
+      "sizeLines": 150,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "README.md",
+      "language": "markdown",
+      "sizeLines": 17,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "adenda_sustentacion_bunker.html",
+      "language": "html",
+      "sizeLines": 593,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "api/index.js",
+      "language": "javascript",
+      "sizeLines": 7055,
+      "fileCategory": "code"
+    },
+    {
+      "path": "check_db_perf.js",
+      "language": "javascript",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/.env.development",
+      "language": "config",
+      "sizeLines": 3,
+      "fileCategory": "config"
+    },
+    {
+      "path": "client/README.md",
+      "language": "markdown",
+      "sizeLines": 16,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "client/doctor-report.txt",
+      "language": "txt",
+      "sizeLines": 1920,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "client/eslint.config.js",
+      "language": "javascript",
+      "sizeLines": 29,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/index.html",
+      "language": "html",
+      "sizeLines": 74,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "client/package.json",
+      "language": "json",
+      "sizeLines": 47,
+      "fileCategory": "config"
+    },
+    {
+      "path": "client/postcss.config.js",
+      "language": "javascript",
+      "sizeLines": 6,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/public/manifest.json",
+      "language": "json",
+      "sizeLines": 22,
+      "fileCategory": "config"
+    },
+    {
+      "path": "client/public/robots.txt",
+      "language": "txt",
+      "sizeLines": 8,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "client/public/sitemap.xml",
+      "language": "xml",
+      "sizeLines": 15,
+      "fileCategory": "config"
+    },
+    {
+      "path": "client/public/sw.js",
+      "language": "javascript",
+      "sizeLines": 78,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/public/test_thesis.html",
+      "language": "html",
+      "sizeLines": 5,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "client/react-doctor-report.txt",
+      "language": "txt",
+      "sizeLines": 1920,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "client/src/App.jsx",
+      "language": "javascript",
+      "sizeLines": 175,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/AtomicSyncModal.jsx",
+      "language": "javascript",
+      "sizeLines": 804,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/Aurora.jsx",
+      "language": "javascript",
+      "sizeLines": 202,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/CategorizedCombobox.jsx",
+      "language": "javascript",
+      "sizeLines": 319,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/CheckoutModal.jsx",
+      "language": "javascript",
+      "sizeLines": 908,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/CircularCarousel.css",
+      "language": "css",
+      "sizeLines": 274,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "client/src/components/CircularCarousel.jsx",
+      "language": "javascript",
+      "sizeLines": 938,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/CustomCharts.jsx",
+      "language": "javascript",
+      "sizeLines": 569,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/DashboardLayout.jsx",
+      "language": "javascript",
+      "sizeLines": 1055,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/DetailModal.jsx",
+      "language": "javascript",
+      "sizeLines": 239,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/DropdownRangeDatePicker.jsx",
+      "language": "javascript",
+      "sizeLines": 200,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/ErrorBoundary.jsx",
+      "language": "javascript",
+      "sizeLines": 76,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/HeroCarousel.jsx",
+      "language": "javascript",
+      "sizeLines": 86,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/MesasMobileView.jsx",
+      "language": "javascript",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/MovimientoModal.jsx",
+      "language": "javascript",
+      "sizeLines": 269,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/PaloteoModal.jsx",
+      "language": "javascript",
+      "sizeLines": 145,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/PaymentModal.jsx",
+      "language": "javascript",
+      "sizeLines": 484,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/PermissionsConfig.jsx",
+      "language": "javascript",
+      "sizeLines": 148,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/RevealOnScroll.jsx",
+      "language": "javascript",
+      "sizeLines": 73,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/SimpleCombobox.jsx",
+      "language": "javascript",
+      "sizeLines": 341,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/SummaryTicketModal.jsx",
+      "language": "javascript",
+      "sizeLines": 258,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/TableRadialMenu.jsx",
+      "language": "javascript",
+      "sizeLines": 381,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/ToggleSwitch.jsx",
+      "language": "javascript",
+      "sizeLines": 1,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/VoiceAI.jsx",
+      "language": "javascript",
+      "sizeLines": 791,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/VoicePoweredOrb.jsx",
+      "language": "javascript",
+      "sizeLines": 336,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/animate-ui/icons/info.jsx",
+      "language": "javascript",
+      "sizeLines": 56,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/dashboard/KitchenStatusChart.jsx",
+      "language": "javascript",
+      "sizeLines": 196,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/dashboard/KpiCards.jsx",
+      "language": "javascript",
+      "sizeLines": 165,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/dashboard/KpiDetailModal.jsx",
+      "language": "javascript",
+      "sizeLines": 51,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/dashboard/LatestOrdersTable.jsx",
+      "language": "javascript",
+      "sizeLines": 270,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/dashboard/OrderDetailModal.jsx",
+      "language": "javascript",
+      "sizeLines": 119,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/dashboard/PopularMenuCard.jsx",
+      "language": "javascript",
+      "sizeLines": 123,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/dashboard/RatingsCard.jsx",
+      "language": "javascript",
+      "sizeLines": 90,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/dashboard/ReviewsModal.jsx",
+      "language": "javascript",
+      "sizeLines": 115,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/dashboard/SalesChart.jsx",
+      "language": "javascript",
+      "sizeLines": 226,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/dashboard/dashboardData.js",
+      "language": "javascript",
+      "sizeLines": 291,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/inventory/AlmacenesModal.jsx",
+      "language": "javascript",
+      "sizeLines": 355,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/inventory/AuditoriaManagement.jsx",
+      "language": "javascript",
+      "sizeLines": 1075,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/inventory/DeleteConfirmModal.jsx",
+      "language": "javascript",
+      "sizeLines": 63,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/inventory/DishModal.jsx",
+      "language": "javascript",
+      "sizeLines": 378,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/inventory/FilterCombobox.jsx",
+      "language": "javascript",
+      "sizeLines": 165,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/inventory/ImportInventoryTraceModal.jsx",
+      "language": "javascript",
+      "sizeLines": 563,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/inventory/InsumoDetailsModal.jsx",
+      "language": "javascript",
+      "sizeLines": 242,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/inventory/InsumoModal.jsx",
+      "language": "javascript",
+      "sizeLines": 380,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/inventory/InsumosManagement.jsx",
+      "language": "javascript",
+      "sizeLines": 1560,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/inventory/KardexManagement.jsx",
+      "language": "javascript",
+      "sizeLines": 1223,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/inventory/MenuKpiRow.jsx",
+      "language": "javascript",
+      "sizeLines": 101,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/inventory/MenuPlatosManagement.jsx",
+      "language": "javascript",
+      "sizeLines": 1432,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/inventory/MenuPlatosMobileView.jsx",
+      "language": "javascript",
+      "sizeLines": 1183,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/inventory/MoveAlmacenModal.jsx",
+      "language": "javascript",
+      "sizeLines": 136,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/inventory/RecipeCostModal.jsx",
+      "language": "javascript",
+      "sizeLines": 312,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/inventory/SmoothDropDown.jsx",
+      "language": "javascript",
+      "sizeLines": 4,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/recetario/AddIngredientModal.jsx",
+      "language": "javascript",
+      "sizeLines": 222,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/recetario/LeftMetricsPanel.jsx",
+      "language": "javascript",
+      "sizeLines": 323,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/recetario/RecetarioEscandallo.jsx",
+      "language": "javascript",
+      "sizeLines": 911,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/recetario/RecipeHeader.jsx",
+      "language": "javascript",
+      "sizeLines": 126,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/recetario/RightTablePanel.jsx",
+      "language": "javascript",
+      "sizeLines": 370,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/recetario/TechnicalSheetModal.jsx",
+      "language": "javascript",
+      "sizeLines": 172,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/recetario/Toast.jsx",
+      "language": "javascript",
+      "sizeLines": 43,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/recetario/TopNav.jsx",
+      "language": "javascript",
+      "sizeLines": 129,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/recetario/UnsavedChangesModal.jsx",
+      "language": "javascript",
+      "sizeLines": 94,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/recetario/mockData.js",
+      "language": "javascript",
+      "sizeLines": 604,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/tables/MesasMobileView.jsx",
+      "language": "javascript",
+      "sizeLines": 892,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/ui/BackButton.jsx",
+      "language": "javascript",
+      "sizeLines": 29,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/ui/BorderBeam.jsx",
+      "language": "javascript",
+      "sizeLines": 92,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/ui/Button.jsx",
+      "language": "javascript",
+      "sizeLines": 35,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/ui/Calendar.jsx",
+      "language": "javascript",
+      "sizeLines": 183,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/ui/CategorySmoothDropDown.jsx",
+      "language": "javascript",
+      "sizeLines": 103,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/ui/CloseButton.jsx",
+      "language": "javascript",
+      "sizeLines": 16,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/ui/CustomCheckbox.jsx",
+      "language": "javascript",
+      "sizeLines": 34,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/ui/EditButton.jsx",
+      "language": "javascript",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/ui/Popover.jsx",
+      "language": "javascript",
+      "sizeLines": 113,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/ui/Select.jsx",
+      "language": "javascript",
+      "sizeLines": 89,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/ui/SmoothDropdown.jsx",
+      "language": "javascript",
+      "sizeLines": 231,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/ui/ToggleSwitch.jsx",
+      "language": "javascript",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/ui/Trash2Icon.jsx",
+      "language": "javascript",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/components/ui/calendar-isolation.css",
+      "language": "css",
+      "sizeLines": 180,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "client/src/context/AuthContext.jsx",
+      "language": "javascript",
+      "sizeLines": 101,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/context/CajaContext.jsx",
+      "language": "javascript",
+      "sizeLines": 170,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/context/ConfirmationContext.jsx",
+      "language": "javascript",
+      "sizeLines": 122,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/context/NotificationContext.jsx",
+      "language": "javascript",
+      "sizeLines": 66,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/context/ThemeContext.jsx",
+      "language": "javascript",
+      "sizeLines": 73,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/hooks/useCache.js",
+      "language": "javascript",
+      "sizeLines": 213,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/hooks/useCache.test.jsx",
+      "language": "javascript",
+      "sizeLines": 168,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/index.css",
+      "language": "css",
+      "sizeLines": 2834,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "client/src/main.jsx",
+      "language": "javascript",
+      "sizeLines": 732,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/adapters/operationAdapter.js",
+      "language": "javascript",
+      "sizeLines": 103,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/adapters/orderOperationAdapter.js",
+      "language": "javascript",
+      "sizeLines": 118,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/adapters/printerOperationAdapter.js",
+      "language": "javascript",
+      "sizeLines": 46,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/adapters/productOperationAdapter.js",
+      "language": "javascript",
+      "sizeLines": 46,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/adapters/tableOperationAdapter.js",
+      "language": "javascript",
+      "sizeLines": 46,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/constants/recordingSources.js",
+      "language": "javascript",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/database.js",
+      "language": "javascript",
+      "sizeLines": 41,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/index.js",
+      "language": "javascript",
+      "sizeLines": 36,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/network/networkStatus.js",
+      "language": "javascript",
+      "sizeLines": 124,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/offlineService.js",
+      "language": "javascript",
+      "sizeLines": 148,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/offlineUtils.js",
+      "language": "javascript",
+      "sizeLines": 68,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/operations/createOperation.js",
+      "language": "javascript",
+      "sizeLines": 66,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/operations/entityTypes.js",
+      "language": "javascript",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/operations/operationTypes.js",
+      "language": "javascript",
+      "sizeLines": 48,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/queue/queueService.js",
+      "language": "javascript",
+      "sizeLines": 276,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/readiness/offlineReadiness.js",
+      "language": "javascript",
+      "sizeLines": 66,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/scratch/test_cache.js",
+      "language": "javascript",
+      "sizeLines": 317,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/services/offlineCashService.js",
+      "language": "javascript",
+      "sizeLines": 629,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/services/offlineCheckoutService.js",
+      "language": "javascript",
+      "sizeLines": 136,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/services/offlineKitchenService.js",
+      "language": "javascript",
+      "sizeLines": 213,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/services/offlineOrderService.js",
+      "language": "javascript",
+      "sizeLines": 211,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/services/offlineSnapshotService.js",
+      "language": "javascript",
+      "sizeLines": 373,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/shadow/shadowRecorder.js",
+      "language": "javascript",
+      "sizeLines": 173,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/sync/backoff.js",
+      "language": "javascript",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/sync/errorClassifier.js",
+      "language": "javascript",
+      "sizeLines": 53,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/sync/handlers/orderItemSyncHandler.js",
+      "language": "javascript",
+      "sizeLines": 68,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/sync/handlers/orderSyncHandler.js",
+      "language": "javascript",
+      "sizeLines": 137,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/sync/handlers/productSyncHandler.js",
+      "language": "javascript",
+      "sizeLines": 166,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/sync/syncConfig.js",
+      "language": "javascript",
+      "sizeLines": 13,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/sync/syncDispatcher.js",
+      "language": "javascript",
+      "sizeLines": 69,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/sync/syncEngine.js",
+      "language": "javascript",
+      "sizeLines": 376,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/offline/tables.js",
+      "language": "javascript",
+      "sizeLines": 41,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/CashierView.jsx",
+      "language": "javascript",
+      "sizeLines": 2446,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/CategoriesView.jsx",
+      "language": "javascript",
+      "sizeLines": 1138,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/HomeView.jsx",
+      "language": "javascript",
+      "sizeLines": 420,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/InventoryView.jsx",
+      "language": "javascript",
+      "sizeLines": 1810,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/Kitchen/BatchSuggestion.jsx",
+      "language": "javascript",
+      "sizeLines": 86,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/Kitchen/CuriousFactsSlider.jsx",
+      "language": "javascript",
+      "sizeLines": 150,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/Kitchen/KitchenBoard.jsx",
+      "language": "javascript",
+      "sizeLines": 283,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/Kitchen/KitchenClock.jsx",
+      "language": "javascript",
+      "sizeLines": 46,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/Kitchen/KitchenColumn.jsx",
+      "language": "javascript",
+      "sizeLines": 87,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/Kitchen/KitchenContext.jsx",
+      "language": "javascript",
+      "sizeLines": 357,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/Kitchen/KitchenHeader.jsx",
+      "language": "javascript",
+      "sizeLines": 229,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/Kitchen/KitchenSounds.js",
+      "language": "javascript",
+      "sizeLines": 211,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/Kitchen/KitchenStats.jsx",
+      "language": "javascript",
+      "sizeLines": 92,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/Kitchen/KitchenTimers.jsx",
+      "language": "javascript",
+      "sizeLines": 620,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/Kitchen/KitchenView.jsx",
+      "language": "javascript",
+      "sizeLines": 73,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/Kitchen/OrderCard.jsx",
+      "language": "javascript",
+      "sizeLines": 268,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/Kitchen/hooks/useKitchenBatch.js",
+      "language": "javascript",
+      "sizeLines": 78,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/Kitchen/hooks/useKitchenPolling.js",
+      "language": "javascript",
+      "sizeLines": 54,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/Kitchen/hooks/useKitchenTimers.js",
+      "language": "javascript",
+      "sizeLines": 204,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/KitchenView.jsx",
+      "language": "javascript",
+      "sizeLines": 2,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/LandingView.jsx",
+      "language": "javascript",
+      "sizeLines": 816,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/LoginPage.jsx",
+      "language": "javascript",
+      "sizeLines": 660,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/ReportesView.jsx",
+      "language": "javascript",
+      "sizeLines": 1785,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/SettingsView.jsx",
+      "language": "javascript",
+      "sizeLines": 1988,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/StaffStatsView.jsx",
+      "language": "javascript",
+      "sizeLines": 8,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/SuperAdminView.jsx",
+      "language": "javascript",
+      "sizeLines": 1372,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/SupportView.jsx",
+      "language": "javascript",
+      "sizeLines": 151,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/TablesView.jsx",
+      "language": "javascript",
+      "sizeLines": 1925,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/TenantLoginView.jsx",
+      "language": "javascript",
+      "sizeLines": 566,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/UsersView.jsx",
+      "language": "javascript",
+      "sizeLines": 1190,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/pages/WaiterOrderView.jsx",
+      "language": "javascript",
+      "sizeLines": 652,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/utils/auditLogger.js",
+      "language": "javascript",
+      "sizeLines": 37,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/utils/formatters.js",
+      "language": "javascript",
+      "sizeLines": 112,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/utils/inventoryExcel.js",
+      "language": "javascript",
+      "sizeLines": 455,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/utils/printer.js",
+      "language": "javascript",
+      "sizeLines": 56,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/utils/tenant.js",
+      "language": "javascript",
+      "sizeLines": 34,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/utils/textMatching.js",
+      "language": "javascript",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/src/views/NotFoundView.jsx",
+      "language": "javascript",
+      "sizeLines": 54,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/tailwind.config.js",
+      "language": "javascript",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "client/vite.config.js",
+      "language": "javascript",
+      "sizeLines": 27,
+      "fileCategory": "code"
+    },
+    {
+      "path": "database.sql",
+      "language": "sql",
+      "sizeLines": 50,
+      "fileCategory": "data"
+    },
+    {
+      "path": "desktop.ini",
+      "language": "config",
+      "sizeLines": 2,
+      "fileCategory": "config"
+    },
+    {
+      "path": "files_to_upload.txt",
+      "language": "txt",
+      "sizeLines": 84,
+      "fileCategory": "docs"
+    },
+    {
+      "path": "package.json",
+      "language": "json",
+      "sizeLines": 35,
+      "fileCategory": "config"
+    },
+    {
+      "path": "printer-server/.env.example",
+      "language": "config",
+      "sizeLines": 7,
+      "fileCategory": "config"
+    },
+    {
+      "path": "printer-server/BunkerTray.ps1",
+      "language": "powershell",
+      "sizeLines": 183,
+      "fileCategory": "script"
+    },
+    {
+      "path": "printer-server/Bunker_Bandeja.bat",
+      "language": "batch",
+      "sizeLines": 4,
+      "fileCategory": "script"
+    },
+    {
+      "path": "printer-server/INICIAR_BUNKER_POS.vbs",
+      "language": "vbs",
+      "sizeLines": 115,
+      "fileCategory": "code"
+    },
+    {
+      "path": "printer-server/PROBAR_COCINA_CON_CONSOLA.bat",
+      "language": "batch",
+      "sizeLines": 32,
+      "fileCategory": "script"
+    },
+    {
+      "path": "printer-server/get_config.js",
+      "language": "javascript",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "printer-server/package.json",
+      "language": "json",
+      "sizeLines": 13,
+      "fileCategory": "config"
+    },
+    {
+      "path": "printer-server/print_escpos.ps1",
+      "language": "powershell",
+      "sizeLines": 142,
+      "fileCategory": "script"
+    },
+    {
+      "path": "printer-server/selector.ps1",
+      "language": "powershell",
+      "sizeLines": 76,
+      "fileCategory": "script"
+    },
+    {
+      "path": "printer-server/server.js",
+      "language": "javascript",
+      "sizeLines": 1344,
+      "fileCategory": "code"
+    },
+    {
+      "path": "printer-server/stop_services.ps1",
+      "language": "powershell",
+      "sizeLines": 13,
+      "fileCategory": "script"
+    },
+    {
+      "path": "printer-server/test_enqueue.js",
+      "language": "javascript",
+      "sizeLines": 43,
+      "fileCategory": "code"
+    },
+    {
+      "path": "prisma.config.ts",
+      "language": "typescript",
+      "sizeLines": 14,
+      "fileCategory": "code"
+    },
+    {
+      "path": "prisma/migrations/20260119221626_init/migration.sql",
+      "language": "sql",
+      "sizeLines": 49,
+      "fileCategory": "data"
+    },
+    {
+      "path": "prisma/migrations/migration_lock.toml",
+      "language": "toml",
+      "sizeLines": 3,
+      "fileCategory": "config"
+    },
+    {
+      "path": "prisma/schema.prisma",
+      "language": "prisma",
+      "sizeLines": 357,
+      "fileCategory": "data"
+    },
+    {
+      "path": "scripts/archive/check_comandas.js",
+      "language": "javascript",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/check_db.js",
+      "language": "javascript",
+      "sizeLines": 5,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/check_images.js",
+      "language": "javascript",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/clean_anomalies.js",
+      "language": "javascript",
+      "sizeLines": 25,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/clean_images_db.js",
+      "language": "javascript",
+      "sizeLines": 29,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/clean_orphans.js",
+      "language": "javascript",
+      "sizeLines": 45,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/clean_stuck_kitchen.js",
+      "language": "javascript",
+      "sizeLines": 34,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/delete_mesas_force.js",
+      "language": "javascript",
+      "sizeLines": 48,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/emulate_api.js",
+      "language": "javascript",
+      "sizeLines": 36,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/emulate_react.js",
+      "language": "javascript",
+      "sizeLines": 66,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/force_clean_emergency.js",
+      "language": "javascript",
+      "sizeLines": 68,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/global_cleanup.js",
+      "language": "javascript",
+      "sizeLines": 57,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/remove_ghost_kitchen.js",
+      "language": "javascript",
+      "sizeLines": 51,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/reset_db.js",
+      "language": "javascript",
+      "sizeLines": 48,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/seed-tables.js",
+      "language": "javascript",
+      "sizeLines": 38,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/seed.js",
+      "language": "javascript",
+      "sizeLines": 94,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/test_anomaly.js",
+      "language": "javascript",
+      "sizeLines": 17,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/test_api.js",
+      "language": "javascript",
+      "sizeLines": 11,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/test_cancel.js",
+      "language": "javascript",
+      "sizeLines": 108,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/test_deduction.js",
+      "language": "javascript",
+      "sizeLines": 112,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/test_dump.js",
+      "language": "javascript",
+      "sizeLines": 20,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/test_phantom_fix.js",
+      "language": "javascript",
+      "sizeLines": 99,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/test_reopen.js",
+      "language": "javascript",
+      "sizeLines": 56,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/test_repro.js",
+      "language": "javascript",
+      "sizeLines": 112,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/test_sim.js",
+      "language": "javascript",
+      "sizeLines": 80,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/test_tables.js",
+      "language": "javascript",
+      "sizeLines": 24,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/tmp_test.js",
+      "language": "javascript",
+      "sizeLines": 54,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/archive/wipe_kitchen.js",
+      "language": "javascript",
+      "sizeLines": 45,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/backup_database.js",
+      "language": "javascript",
+      "sizeLines": 130,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/build_thesis_document.js",
+      "language": "javascript",
+      "sizeLines": 1870,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/calc_finanzas.py",
+      "language": "python",
+      "sizeLines": 54,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/create_indexes.sql",
+      "language": "sql",
+      "sizeLines": 18,
+      "fileCategory": "data"
+    },
+    {
+      "path": "scripts/enable_rls.sql",
+      "language": "sql",
+      "sizeLines": 67,
+      "fileCategory": "data"
+    },
+    {
+      "path": "scripts/fix-decimals.js",
+      "language": "javascript",
+      "sizeLines": 23,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/hash-passwords.js",
+      "language": "javascript",
+      "sizeLines": 49,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/migrate-data.js",
+      "language": "javascript",
+      "sizeLines": 283,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/migrate_to_bunker_tenant.js",
+      "language": "javascript",
+      "sizeLines": 121,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/prepare_explicacion_export.py",
+      "language": "python",
+      "sizeLines": 32,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/prepare_puntos_export.py",
+      "language": "python",
+      "sizeLines": 32,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/run_explicacion_export.js",
+      "language": "javascript",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/run_pdf_export.js",
+      "language": "javascript",
+      "sizeLines": 24,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/run_puntos_export.js",
+      "language": "javascript",
+      "sizeLines": 18,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/seed-categories.js",
+      "language": "javascript",
+      "sizeLines": 22,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/seed-permisos.js",
+      "language": "javascript",
+      "sizeLines": 52,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/test_db_integrity.js",
+      "language": "javascript",
+      "sizeLines": 86,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/test_history_query.js",
+      "language": "javascript",
+      "sizeLines": 141,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/test_orig.py",
+      "language": "python",
+      "sizeLines": 15,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/test_password_recovery.js",
+      "language": "javascript",
+      "sizeLines": 194,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/test_postgres_db.js",
+      "language": "javascript",
+      "sizeLines": 45,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/test_role_email.js",
+      "language": "javascript",
+      "sizeLines": 108,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/update-image-urls.js",
+      "language": "javascript",
+      "sizeLines": 40,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/update_bunker_membership_and_emails.js",
+      "language": "javascript",
+      "sizeLines": 61,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/update_docx_from_html.py",
+      "language": "python",
+      "sizeLines": 19,
+      "fileCategory": "code"
+    },
+    {
+      "path": "scripts/update_thesis_html.py",
+      "language": "python",
+      "sizeLines": 197,
+      "fileCategory": "code"
+    },
+    {
+      "path": "seccion_9_financiamiento.html",
+      "language": "html",
+      "sizeLines": 834,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "temp.css",
+      "language": "css",
+      "sizeLines": 71,
+      "fileCategory": "markup"
+    },
+    {
+      "path": "vercel.json",
+      "language": "json",
+      "sizeLines": 12,
+      "fileCategory": "config"
+    }
+  ],
+  "totalFiles": 256,
+  "filteredByIgnore": 77,
+  "estimatedComplexity": "large",
+  "failures": [],
+  "stats": {
+    "filesScanned": 256,
+    "byCategory": {
+      "config": 11,
+      "code": 218,
+      "docs": 8,
+      "markup": 8,
+      "data": 5,
+      "script": 6
+    },
+    "byLanguage": {
+      "config": 4,
+      "unknown": 1,
+      "markdown": 4,
+      "html": 4,
+      "javascript": 209,
+      "txt": 4,
+      "json": 5,
+      "xml": 1,
+      "css": 4,
+      "sql": 4,
+      "powershell": 4,
+      "batch": 2,
+      "vbs": 1,
+      "typescript": 1,
+      "toml": 1,
+      "prisma": 1,
+      "python": 6
+    }
+  },
+  "importMap": {
+    ".env.example": [],
+    ".vercelignore": [],
+    "GUIA_EXPOSICION_Y_DEMO_10MIN.md": [],
+    "PROCESO_ATOMICO_COBRO_MESA_MERMAID.md": [],
+    "README.md": [],
+    "adenda_sustentacion_bunker.html": [],
+    "api/index.js": [],
+    "check_db_perf.js": [],
+    "client/.env.development": [],
+    "client/README.md": [],
+    "client/doctor-report.txt": [],
+    "client/eslint.config.js": [],
+    "client/index.html": [],
+    "client/package.json": [],
+    "client/postcss.config.js": [],
+    "client/public/manifest.json": [],
+    "client/public/robots.txt": [],
+    "client/public/sitemap.xml": [],
+    "client/public/sw.js": [],
+    "client/public/test_thesis.html": [],
+    "client/react-doctor-report.txt": [],
+    "client/src/App.jsx": [
+      "client/src/components/DashboardLayout.jsx",
+      "client/src/context/AuthContext.jsx",
+      "client/src/context/CajaContext.jsx",
+      "client/src/context/ConfirmationContext.jsx",
+      "client/src/context/NotificationContext.jsx",
+      "client/src/context/ThemeContext.jsx",
+      "client/src/pages/CashierView.jsx",
+      "client/src/pages/CategoriesView.jsx",
+      "client/src/pages/HomeView.jsx",
+      "client/src/pages/InventoryView.jsx",
+      "client/src/pages/Kitchen/KitchenContext.jsx",
+      "client/src/pages/KitchenView.jsx",
+      "client/src/pages/LandingView.jsx",
+      "client/src/pages/LoginPage.jsx",
+      "client/src/pages/SettingsView.jsx",
+      "client/src/pages/StaffStatsView.jsx",
+      "client/src/pages/SuperAdminView.jsx",
+      "client/src/pages/SupportView.jsx",
+      "client/src/pages/TablesView.jsx",
+      "client/src/pages/TenantLoginView.jsx",
+      "client/src/pages/UsersView.jsx",
+      "client/src/pages/WaiterOrderView.jsx",
+      "client/src/views/NotFoundView.jsx"
+    ],
+    "client/src/components/AtomicSyncModal.jsx": [
+      "client/src/offline/database.js",
+      "client/src/offline/queue/queueService.js",
+      "client/src/offline/services/offlineSnapshotService.js",
+      "client/src/offline/sync/syncDispatcher.js",
+      "client/src/offline/sync/syncEngine.js",
+      "client/src/offline/tables.js"
+    ],
+    "client/src/components/Aurora.jsx": [
+      "client/src/index.css"
+    ],
+    "client/src/components/CategorizedCombobox.jsx": [],
+    "client/src/components/CheckoutModal.jsx": [
+      "client/src/context/ConfirmationContext.jsx",
+      "client/src/context/NotificationContext.jsx",
+      "client/src/hooks/useCache.js",
+      "client/src/offline/index.js",
+      "client/src/utils/formatters.js",
+      "client/src/utils/printer.js",
+      "client/src/utils/tenant.js"
+    ],
+    "client/src/components/CircularCarousel.css": [],
+    "client/src/components/CircularCarousel.jsx": [
+      "client/src/components/CircularCarousel.css"
+    ],
+    "client/src/components/CustomCharts.jsx": [
+      "client/src/utils/formatters.js"
+    ],
+    "client/src/components/DashboardLayout.jsx": [
+      "client/src/components/AtomicSyncModal.jsx",
+      "client/src/components/ErrorBoundary.jsx",
+      "client/src/components/ui/CloseButton.jsx",
+      "client/src/context/AuthContext.jsx",
+      "client/src/context/NotificationContext.jsx",
+      "client/src/context/ThemeContext.jsx",
+      "client/src/offline/index.js"
+    ],
+    "client/src/components/DetailModal.jsx": [
+      "client/src/components/ui/CloseButton.jsx",
+      "client/src/context/NotificationContext.jsx",
+      "client/src/offline/index.js",
+      "client/src/utils/formatters.js"
+    ],
+    "client/src/components/DropdownRangeDatePicker.jsx": [
+      "client/src/components/ui/Button.jsx",
+      "client/src/components/ui/Calendar.jsx",
+      "client/src/components/ui/CloseButton.jsx",
+      "client/src/components/ui/Popover.jsx",
+      "client/src/components/ui/Select.jsx"
+    ],
+    "client/src/components/ErrorBoundary.jsx": [],
+    "client/src/components/HeroCarousel.jsx": [],
+    "client/src/components/MesasMobileView.jsx": [],
+    "client/src/components/MovimientoModal.jsx": [
+      "client/src/utils/formatters.js"
+    ],
+    "client/src/components/PaloteoModal.jsx": [
+      "client/src/components/ui/CloseButton.jsx",
+      "client/src/context/NotificationContext.jsx",
+      "client/src/offline/index.js"
+    ],
+    "client/src/components/PaymentModal.jsx": [
+      "client/src/context/ConfirmationContext.jsx",
+      "client/src/context/NotificationContext.jsx",
+      "client/src/hooks/useCache.js",
+      "client/src/offline/index.js"
+    ],
+    "client/src/components/PermissionsConfig.jsx": [
+      "client/src/context/NotificationContext.jsx"
+    ],
+    "client/src/components/RevealOnScroll.jsx": [],
+    "client/src/components/SimpleCombobox.jsx": [],
+    "client/src/components/SummaryTicketModal.jsx": [
+      "client/src/components/ui/CloseButton.jsx",
+      "client/src/context/NotificationContext.jsx",
+      "client/src/offline/index.js",
+      "client/src/utils/formatters.js",
+      "client/src/utils/printer.js",
+      "client/src/utils/tenant.js"
+    ],
+    "client/src/components/TableRadialMenu.jsx": [],
+    "client/src/components/ToggleSwitch.jsx": [],
+    "client/src/components/VoiceAI.jsx": [
+      "client/src/components/VoicePoweredOrb.jsx"
+    ],
+    "client/src/components/VoicePoweredOrb.jsx": [],
+    "client/src/components/animate-ui/icons/info.jsx": [],
+    "client/src/components/dashboard/KitchenStatusChart.jsx": [
+      "client/src/components/dashboard/dashboardData.js"
+    ],
+    "client/src/components/dashboard/KpiCards.jsx": [
+      "client/src/components/dashboard/dashboardData.js",
+      "client/src/components/ui/SmoothDropdown.jsx"
+    ],
+    "client/src/components/dashboard/KpiDetailModal.jsx": [
+      "client/src/components/dashboard/dashboardData.js",
+      "client/src/components/ui/CloseButton.jsx"
+    ],
+    "client/src/components/dashboard/LatestOrdersTable.jsx": [],
+    "client/src/components/dashboard/OrderDetailModal.jsx": [
+      "client/src/components/dashboard/dashboardData.js",
+      "client/src/components/ui/CloseButton.jsx"
+    ],
+    "client/src/components/dashboard/PopularMenuCard.jsx": [
+      "client/src/components/dashboard/dashboardData.js"
+    ],
+    "client/src/components/dashboard/RatingsCard.jsx": [
+      "client/src/components/dashboard/dashboardData.js",
+      "client/src/context/NotificationContext.jsx"
+    ],
+    "client/src/components/dashboard/ReviewsModal.jsx": [
+      "client/src/components/dashboard/dashboardData.js",
+      "client/src/components/ui/CloseButton.jsx"
+    ],
+    "client/src/components/dashboard/SalesChart.jsx": [
+      "client/src/components/dashboard/dashboardData.js"
+    ],
+    "client/src/components/dashboard/dashboardData.js": [],
+    "client/src/components/inventory/AlmacenesModal.jsx": [
+      "client/src/components/ui/CloseButton.jsx"
+    ],
+    "client/src/components/inventory/AuditoriaManagement.jsx": [
+      "client/src/components/inventory/FilterCombobox.jsx",
+      "client/src/components/ui/CloseButton.jsx"
+    ],
+    "client/src/components/inventory/DeleteConfirmModal.jsx": [
+      "client/src/components/ui/CloseButton.jsx"
+    ],
+    "client/src/components/inventory/DishModal.jsx": [
+      "client/src/components/inventory/FilterCombobox.jsx",
+      "client/src/components/ui/CloseButton.jsx",
+      "client/src/utils/textMatching.js"
+    ],
+    "client/src/components/inventory/FilterCombobox.jsx": [],
+    "client/src/components/inventory/ImportInventoryTraceModal.jsx": [
+      "client/src/utils/inventoryExcel.js"
+    ],
+    "client/src/components/inventory/InsumoDetailsModal.jsx": [
+      "client/src/utils/tenant.js"
+    ],
+    "client/src/components/inventory/InsumoModal.jsx": [
+      "client/src/components/inventory/FilterCombobox.jsx",
+      "client/src/components/ui/CloseButton.jsx",
+      "client/src/components/ui/ToggleSwitch.jsx",
+      "client/src/utils/textMatching.js"
+    ],
+    "client/src/components/inventory/InsumosManagement.jsx": [
+      "client/src/components/inventory/AlmacenesModal.jsx",
+      "client/src/components/inventory/ImportInventoryTraceModal.jsx",
+      "client/src/components/inventory/InsumoDetailsModal.jsx",
+      "client/src/components/inventory/InsumoModal.jsx",
+      "client/src/components/inventory/MoveAlmacenModal.jsx",
+      "client/src/components/ui/CloseButton.jsx",
+      "client/src/components/ui/CustomCheckbox.jsx",
+      "client/src/components/ui/SmoothDropdown.jsx",
+      "client/src/components/ui/ToggleSwitch.jsx",
+      "client/src/utils/inventoryExcel.js",
+      "client/src/utils/tenant.js",
+      "client/src/utils/textMatching.js"
+    ],
+    "client/src/components/inventory/KardexManagement.jsx": [
+      "client/src/components/DropdownRangeDatePicker.jsx",
+      "client/src/components/inventory/FilterCombobox.jsx",
+      "client/src/components/ui/CloseButton.jsx"
+    ],
+    "client/src/components/inventory/MenuKpiRow.jsx": [],
+    "client/src/components/inventory/MenuPlatosManagement.jsx": [
+      "client/src/components/inventory/DeleteConfirmModal.jsx",
+      "client/src/components/inventory/DishModal.jsx",
+      "client/src/components/inventory/FilterCombobox.jsx",
+      "client/src/components/inventory/MenuKpiRow.jsx",
+      "client/src/components/inventory/MenuPlatosMobileView.jsx",
+      "client/src/components/ui/CustomCheckbox.jsx",
+      "client/src/components/ui/SmoothDropdown.jsx",
+      "client/src/utils/inventoryExcel.js",
+      "client/src/utils/tenant.js"
+    ],
+    "client/src/components/inventory/MenuPlatosMobileView.jsx": [
+      "client/src/components/inventory/DeleteConfirmModal.jsx",
+      "client/src/components/inventory/DishModal.jsx",
+      "client/src/components/inventory/FilterCombobox.jsx",
+      "client/src/components/inventory/RecipeCostModal.jsx",
+      "client/src/components/inventory/SmoothDropDown.jsx",
+      "client/src/utils/inventoryExcel.js"
+    ],
+    "client/src/components/inventory/MoveAlmacenModal.jsx": [],
+    "client/src/components/inventory/RecipeCostModal.jsx": [],
+    "client/src/components/inventory/SmoothDropDown.jsx": [
+      "client/src/components/ui/SmoothDropdown.jsx"
+    ],
+    "client/src/components/recetario/AddIngredientModal.jsx": [],
+    "client/src/components/recetario/LeftMetricsPanel.jsx": [],
+    "client/src/components/recetario/RecetarioEscandallo.jsx": [
+      "client/src/components/CategorizedCombobox.jsx",
+      "client/src/components/SimpleCombobox.jsx",
+      "client/src/components/recetario/AddIngredientModal.jsx",
+      "client/src/context/ThemeContext.jsx"
+    ],
+    "client/src/components/recetario/RecipeHeader.jsx": [],
+    "client/src/components/recetario/RightTablePanel.jsx": [],
+    "client/src/components/recetario/TechnicalSheetModal.jsx": [],
+    "client/src/components/recetario/Toast.jsx": [],
+    "client/src/components/recetario/TopNav.jsx": [],
+    "client/src/components/recetario/UnsavedChangesModal.jsx": [],
+    "client/src/components/recetario/mockData.js": [],
+    "client/src/components/tables/MesasMobileView.jsx": [],
+    "client/src/components/ui/BackButton.jsx": [],
+    "client/src/components/ui/BorderBeam.jsx": [],
+    "client/src/components/ui/Button.jsx": [],
+    "client/src/components/ui/Calendar.jsx": [],
+    "client/src/components/ui/CategorySmoothDropDown.jsx": [],
+    "client/src/components/ui/CloseButton.jsx": [],
+    "client/src/components/ui/CustomCheckbox.jsx": [],
+    "client/src/components/ui/EditButton.jsx": [],
+    "client/src/components/ui/Popover.jsx": [],
+    "client/src/components/ui/Select.jsx": [],
+    "client/src/components/ui/SmoothDropdown.jsx": [],
+    "client/src/components/ui/ToggleSwitch.jsx": [],
+    "client/src/components/ui/Trash2Icon.jsx": [],
+    "client/src/components/ui/calendar-isolation.css": [],
+    "client/src/context/AuthContext.jsx": [
+      "client/src/hooks/useCache.js"
+    ],
+    "client/src/context/CajaContext.jsx": [
+      "client/src/context/AuthContext.jsx",
+      "client/src/offline/index.js",
+      "client/src/utils/tenant.js"
+    ],
+    "client/src/context/ConfirmationContext.jsx": [],
+    "client/src/context/NotificationContext.jsx": [],
+    "client/src/context/ThemeContext.jsx": [],
+    "client/src/hooks/useCache.js": [
+      "client/src/utils/auditLogger.js"
+    ],
+    "client/src/hooks/useCache.test.jsx": [
+      "client/src/hooks/useCache.js"
+    ],
+    "client/src/index.css": [],
+    "client/src/main.jsx": [
+      "client/src/App.jsx",
+      "client/src/index.css",
+      "client/src/offline/index.js"
+    ],
+    "client/src/offline/adapters/operationAdapter.js": [
+      "client/src/offline/constants/recordingSources.js",
+      "client/src/offline/offlineUtils.js",
+      "client/src/offline/operations/createOperation.js",
+      "client/src/offline/queue/queueService.js"
+    ],
+    "client/src/offline/adapters/orderOperationAdapter.js": [
+      "client/src/offline/adapters/operationAdapter.js",
+      "client/src/offline/operations/entityTypes.js",
+      "client/src/offline/operations/operationTypes.js"
+    ],
+    "client/src/offline/adapters/printerOperationAdapter.js": [
+      "client/src/offline/adapters/operationAdapter.js",
+      "client/src/offline/operations/entityTypes.js",
+      "client/src/offline/operations/operationTypes.js"
+    ],
+    "client/src/offline/adapters/productOperationAdapter.js": [
+      "client/src/offline/adapters/operationAdapter.js",
+      "client/src/offline/operations/entityTypes.js",
+      "client/src/offline/operations/operationTypes.js"
+    ],
+    "client/src/offline/adapters/tableOperationAdapter.js": [
+      "client/src/offline/adapters/operationAdapter.js",
+      "client/src/offline/operations/entityTypes.js",
+      "client/src/offline/operations/operationTypes.js"
+    ],
+    "client/src/offline/constants/recordingSources.js": [],
+    "client/src/offline/database.js": [
+      "client/src/offline/tables.js"
+    ],
+    "client/src/offline/index.js": [],
+    "client/src/offline/network/networkStatus.js": [],
+    "client/src/offline/offlineService.js": [
+      "client/src/offline/database.js",
+      "client/src/offline/offlineUtils.js"
+    ],
+    "client/src/offline/offlineUtils.js": [],
+    "client/src/offline/operations/createOperation.js": [
+      "client/src/offline/offlineUtils.js",
+      "client/src/offline/operations/entityTypes.js",
+      "client/src/offline/operations/operationTypes.js",
+      "client/src/offline/tables.js"
+    ],
+    "client/src/offline/operations/entityTypes.js": [],
+    "client/src/offline/operations/operationTypes.js": [],
+    "client/src/offline/queue/queueService.js": [
+      "client/src/offline/database.js",
+      "client/src/offline/offlineUtils.js",
+      "client/src/offline/tables.js"
+    ],
+    "client/src/offline/readiness/offlineReadiness.js": [
+      "client/src/offline/database.js",
+      "client/src/offline/tables.js"
+    ],
+    "client/src/offline/scratch/test_cache.js": [],
+    "client/src/offline/services/offlineCashService.js": [
+      "client/src/offline/database.js",
+      "client/src/offline/offlineUtils.js",
+      "client/src/offline/operations/createOperation.js",
+      "client/src/offline/tables.js",
+      "client/src/utils/tenant.js"
+    ],
+    "client/src/offline/services/offlineCheckoutService.js": [
+      "client/src/offline/database.js",
+      "client/src/offline/offlineUtils.js",
+      "client/src/offline/operations/createOperation.js",
+      "client/src/offline/tables.js"
+    ],
+    "client/src/offline/services/offlineKitchenService.js": [
+      "client/src/offline/database.js",
+      "client/src/offline/offlineUtils.js",
+      "client/src/offline/operations/createOperation.js",
+      "client/src/offline/tables.js"
+    ],
+    "client/src/offline/services/offlineOrderService.js": [
+      "client/src/offline/database.js",
+      "client/src/offline/offlineUtils.js",
+      "client/src/offline/operations/createOperation.js",
+      "client/src/offline/tables.js"
+    ],
+    "client/src/offline/services/offlineSnapshotService.js": [
+      "client/src/offline/database.js",
+      "client/src/offline/network/networkStatus.js",
+      "client/src/offline/readiness/offlineReadiness.js",
+      "client/src/utils/tenant.js"
+    ],
+    "client/src/offline/shadow/shadowRecorder.js": [
+      "client/src/offline/constants/recordingSources.js",
+      "client/src/offline/database.js",
+      "client/src/offline/offlineUtils.js",
+      "client/src/offline/operations/createOperation.js",
+      "client/src/offline/operations/entityTypes.js",
+      "client/src/offline/tables.js"
+    ],
+    "client/src/offline/sync/backoff.js": [],
+    "client/src/offline/sync/errorClassifier.js": [],
+    "client/src/offline/sync/handlers/orderItemSyncHandler.js": [
+      "client/src/utils/tenant.js"
+    ],
+    "client/src/offline/sync/handlers/orderSyncHandler.js": [
+      "client/src/offline/database.js",
+      "client/src/offline/sync/syncConfig.js",
+      "client/src/utils/tenant.js"
+    ],
+    "client/src/offline/sync/handlers/productSyncHandler.js": [
+      "client/src/offline/database.js",
+      "client/src/offline/sync/syncConfig.js"
+    ],
+    "client/src/offline/sync/syncConfig.js": [],
+    "client/src/offline/sync/syncDispatcher.js": [
+      "client/src/offline/operations/entityTypes.js",
+      "client/src/offline/sync/handlers/orderItemSyncHandler.js",
+      "client/src/offline/sync/handlers/orderSyncHandler.js",
+      "client/src/offline/sync/handlers/productSyncHandler.js"
+    ],
+    "client/src/offline/sync/syncEngine.js": [
+      "client/src/offline/database.js",
+      "client/src/offline/offlineUtils.js",
+      "client/src/offline/queue/queueService.js",
+      "client/src/offline/sync/errorClassifier.js",
+      "client/src/offline/sync/syncConfig.js",
+      "client/src/offline/sync/syncDispatcher.js",
+      "client/src/offline/tables.js"
+    ],
+    "client/src/offline/tables.js": [],
+    "client/src/pages/CashierView.jsx": [
+      "client/src/components/CheckoutModal.jsx",
+      "client/src/components/CustomCharts.jsx",
+      "client/src/components/DetailModal.jsx",
+      "client/src/components/DropdownRangeDatePicker.jsx",
+      "client/src/components/MovimientoModal.jsx",
+      "client/src/components/PaloteoModal.jsx",
+      "client/src/components/SummaryTicketModal.jsx",
+      "client/src/components/ui/CloseButton.jsx",
+      "client/src/components/ui/SmoothDropdown.jsx",
+      "client/src/components/ui/Trash2Icon.jsx",
+      "client/src/context/AuthContext.jsx",
+      "client/src/context/CajaContext.jsx",
+      "client/src/context/ConfirmationContext.jsx",
+      "client/src/context/NotificationContext.jsx",
+      "client/src/hooks/useCache.js",
+      "client/src/offline/index.js",
+      "client/src/utils/formatters.js",
+      "client/src/utils/tenant.js"
+    ],
+    "client/src/pages/CategoriesView.jsx": [
+      "client/src/components/inventory/FilterCombobox.jsx",
+      "client/src/components/ui/CategorySmoothDropDown.jsx",
+      "client/src/components/ui/CloseButton.jsx",
+      "client/src/components/ui/CustomCheckbox.jsx",
+      "client/src/components/ui/ToggleSwitch.jsx",
+      "client/src/context/ConfirmationContext.jsx",
+      "client/src/context/NotificationContext.jsx",
+      "client/src/hooks/useCache.js"
+    ],
+    "client/src/pages/HomeView.jsx": [
+      "client/src/components/dashboard/KitchenStatusChart.jsx",
+      "client/src/components/dashboard/KpiCards.jsx",
+      "client/src/components/dashboard/KpiDetailModal.jsx",
+      "client/src/components/dashboard/LatestOrdersTable.jsx",
+      "client/src/components/dashboard/OrderDetailModal.jsx",
+      "client/src/components/dashboard/PopularMenuCard.jsx",
+      "client/src/components/dashboard/RatingsCard.jsx",
+      "client/src/components/dashboard/ReviewsModal.jsx",
+      "client/src/components/dashboard/SalesChart.jsx",
+      "client/src/components/dashboard/dashboardData.js",
+      "client/src/context/AuthContext.jsx",
+      "client/src/utils/tenant.js"
+    ],
+    "client/src/pages/InventoryView.jsx": [
+      "client/src/components/CategorizedCombobox.jsx",
+      "client/src/components/DropdownRangeDatePicker.jsx",
+      "client/src/components/SimpleCombobox.jsx",
+      "client/src/components/inventory/AuditoriaManagement.jsx",
+      "client/src/components/inventory/InsumosManagement.jsx",
+      "client/src/components/inventory/KardexManagement.jsx",
+      "client/src/components/inventory/MenuPlatosManagement.jsx",
+      "client/src/components/recetario/RecetarioEscandallo.jsx",
+      "client/src/components/recetario/UnsavedChangesModal.jsx",
+      "client/src/components/ui/CloseButton.jsx",
+      "client/src/components/ui/CustomCheckbox.jsx",
+      "client/src/components/ui/EditButton.jsx",
+      "client/src/components/ui/ToggleSwitch.jsx",
+      "client/src/context/AuthContext.jsx",
+      "client/src/context/ConfirmationContext.jsx",
+      "client/src/context/NotificationContext.jsx",
+      "client/src/hooks/useCache.js",
+      "client/src/offline/index.js",
+      "client/src/utils/tenant.js"
+    ],
+    "client/src/pages/Kitchen/BatchSuggestion.jsx": [
+      "client/src/pages/Kitchen/KitchenContext.jsx",
+      "client/src/pages/Kitchen/hooks/useKitchenBatch.js"
+    ],
+    "client/src/pages/Kitchen/CuriousFactsSlider.jsx": [
+      "client/src/pages/Kitchen/KitchenContext.jsx"
+    ],
+    "client/src/pages/Kitchen/KitchenBoard.jsx": [
+      "client/src/pages/Kitchen/KitchenColumn.jsx",
+      "client/src/pages/Kitchen/KitchenContext.jsx"
+    ],
+    "client/src/pages/Kitchen/KitchenClock.jsx": [],
+    "client/src/pages/Kitchen/KitchenColumn.jsx": [
+      "client/src/pages/Kitchen/KitchenContext.jsx",
+      "client/src/pages/Kitchen/OrderCard.jsx"
+    ],
+    "client/src/pages/Kitchen/KitchenContext.jsx": [
+      "client/src/context/AuthContext.jsx",
+      "client/src/context/ThemeContext.jsx",
+      "client/src/offline/index.js",
+      "client/src/pages/Kitchen/KitchenSounds.js",
+      "client/src/pages/Kitchen/hooks/useKitchenPolling.js",
+      "client/src/utils/tenant.js"
+    ],
+    "client/src/pages/Kitchen/KitchenHeader.jsx": [
+      "client/src/components/SimpleCombobox.jsx",
+      "client/src/pages/Kitchen/KitchenClock.jsx",
+      "client/src/pages/Kitchen/KitchenContext.jsx",
+      "client/src/pages/Kitchen/KitchenTimers.jsx"
+    ],
+    "client/src/pages/Kitchen/KitchenSounds.js": [],
+    "client/src/pages/Kitchen/KitchenStats.jsx": [
+      "client/src/pages/Kitchen/KitchenContext.jsx"
+    ],
+    "client/src/pages/Kitchen/KitchenTimers.jsx": [
+      "client/src/pages/Kitchen/KitchenContext.jsx",
+      "client/src/pages/Kitchen/hooks/useKitchenTimers.js"
+    ],
+    "client/src/pages/Kitchen/KitchenView.jsx": [
+      "client/src/pages/Kitchen/BatchSuggestion.jsx",
+      "client/src/pages/Kitchen/CuriousFactsSlider.jsx",
+      "client/src/pages/Kitchen/KitchenBoard.jsx",
+      "client/src/pages/Kitchen/KitchenContext.jsx",
+      "client/src/pages/Kitchen/KitchenHeader.jsx",
+      "client/src/pages/Kitchen/KitchenStats.jsx"
+    ],
+    "client/src/pages/Kitchen/OrderCard.jsx": [
+      "client/src/context/AuthContext.jsx",
+      "client/src/pages/Kitchen/KitchenContext.jsx"
+    ],
+    "client/src/pages/Kitchen/hooks/useKitchenBatch.js": [],
+    "client/src/pages/Kitchen/hooks/useKitchenPolling.js": [],
+    "client/src/pages/Kitchen/hooks/useKitchenTimers.js": [],
+    "client/src/pages/KitchenView.jsx": [
+      "client/src/pages/Kitchen/KitchenView.jsx"
+    ],
+    "client/src/pages/LandingView.jsx": [
+      "client/src/components/Aurora.jsx",
+      "client/src/components/CircularCarousel.jsx",
+      "client/src/components/RevealOnScroll.jsx"
+    ],
+    "client/src/pages/LoginPage.jsx": [
+      "client/src/components/ui/BackButton.jsx",
+      "client/src/context/AuthContext.jsx",
+      "client/src/hooks/useCache.js"
+    ],
+    "client/src/pages/ReportesView.jsx": [
+      "client/src/components/DropdownRangeDatePicker.jsx",
+      "client/src/context/NotificationContext.jsx",
+      "client/src/utils/tenant.js"
+    ],
+    "client/src/pages/SettingsView.jsx": [
+      "client/src/components/ui/CustomCheckbox.jsx",
+      "client/src/components/ui/ToggleSwitch.jsx",
+      "client/src/context/AuthContext.jsx",
+      "client/src/context/ConfirmationContext.jsx",
+      "client/src/context/NotificationContext.jsx",
+      "client/src/context/ThemeContext.jsx",
+      "client/src/offline/network/networkStatus.js",
+      "client/src/offline/services/offlineSnapshotService.js",
+      "client/src/utils/printer.js",
+      "client/src/utils/tenant.js"
+    ],
+    "client/src/pages/StaffStatsView.jsx": [
+      "client/src/pages/ReportesView.jsx"
+    ],
+    "client/src/pages/SuperAdminView.jsx": [
+      "client/src/components/ui/BorderBeam.jsx",
+      "client/src/components/ui/CloseButton.jsx",
+      "client/src/components/ui/SmoothDropdown.jsx"
+    ],
+    "client/src/pages/SupportView.jsx": [
+      "client/src/components/VoiceAI.jsx",
+      "client/src/components/inventory/FilterCombobox.jsx",
+      "client/src/context/AuthContext.jsx",
+      "client/src/context/NotificationContext.jsx"
+    ],
+    "client/src/pages/TablesView.jsx": [
+      "client/src/components/TableRadialMenu.jsx",
+      "client/src/components/tables/MesasMobileView.jsx",
+      "client/src/components/ui/CloseButton.jsx",
+      "client/src/components/ui/Trash2Icon.jsx",
+      "client/src/context/AuthContext.jsx",
+      "client/src/context/CajaContext.jsx",
+      "client/src/context/ConfirmationContext.jsx",
+      "client/src/context/NotificationContext.jsx",
+      "client/src/context/ThemeContext.jsx",
+      "client/src/hooks/useCache.js",
+      "client/src/offline/index.js",
+      "client/src/utils/formatters.js",
+      "client/src/utils/printer.js",
+      "client/src/utils/tenant.js"
+    ],
+    "client/src/pages/TenantLoginView.jsx": [
+      "client/src/hooks/useCache.js",
+      "client/src/offline/index.js"
+    ],
+    "client/src/pages/UsersView.jsx": [
+      "client/src/components/inventory/FilterCombobox.jsx",
+      "client/src/components/ui/CloseButton.jsx",
+      "client/src/components/ui/SmoothDropdown.jsx",
+      "client/src/context/ConfirmationContext.jsx",
+      "client/src/context/NotificationContext.jsx",
+      "client/src/hooks/useCache.js"
+    ],
+    "client/src/pages/WaiterOrderView.jsx": [
+      "client/src/components/ui/CloseButton.jsx",
+      "client/src/components/ui/Trash2Icon.jsx",
+      "client/src/context/AuthContext.jsx",
+      "client/src/context/NotificationContext.jsx",
+      "client/src/hooks/useCache.js",
+      "client/src/offline/index.js",
+      "client/src/utils/printer.js",
+      "client/src/utils/tenant.js"
+    ],
+    "client/src/utils/auditLogger.js": [],
+    "client/src/utils/formatters.js": [],
+    "client/src/utils/inventoryExcel.js": [
+      "client/src/utils/textMatching.js"
+    ],
+    "client/src/utils/printer.js": [
+      "client/src/utils/tenant.js"
+    ],
+    "client/src/utils/tenant.js": [],
+    "client/src/utils/textMatching.js": [],
+    "client/src/views/NotFoundView.jsx": [
+      "client/src/context/AuthContext.jsx"
+    ],
+    "client/tailwind.config.js": [],
+    "client/vite.config.js": [],
+    "database.sql": [],
+    "desktop.ini": [],
+    "files_to_upload.txt": [],
+    "package.json": [],
+    "printer-server/.env.example": [],
+    "printer-server/BunkerTray.ps1": [],
+    "printer-server/Bunker_Bandeja.bat": [],
+    "printer-server/INICIAR_BUNKER_POS.vbs": [],
+    "printer-server/PROBAR_COCINA_CON_CONSOLA.bat": [],
+    "printer-server/get_config.js": [],
+    "printer-server/package.json": [],
+    "printer-server/print_escpos.ps1": [],
+    "printer-server/selector.ps1": [],
+    "printer-server/server.js": [],
+    "printer-server/stop_services.ps1": [],
+    "printer-server/test_enqueue.js": [],
+    "prisma.config.ts": [],
+    "prisma/migrations/20260119221626_init/migration.sql": [],
+    "prisma/migrations/migration_lock.toml": [],
+    "prisma/schema.prisma": [],
+    "scripts/archive/check_comandas.js": [],
+    "scripts/archive/check_db.js": [],
+    "scripts/archive/check_images.js": [],
+    "scripts/archive/clean_anomalies.js": [],
+    "scripts/archive/clean_images_db.js": [],
+    "scripts/archive/clean_orphans.js": [],
+    "scripts/archive/clean_stuck_kitchen.js": [],
+    "scripts/archive/delete_mesas_force.js": [],
+    "scripts/archive/emulate_api.js": [],
+    "scripts/archive/emulate_react.js": [],
+    "scripts/archive/force_clean_emergency.js": [],
+    "scripts/archive/global_cleanup.js": [],
+    "scripts/archive/remove_ghost_kitchen.js": [],
+    "scripts/archive/reset_db.js": [],
+    "scripts/archive/seed-tables.js": [],
+    "scripts/archive/seed.js": [],
+    "scripts/archive/test_anomaly.js": [],
+    "scripts/archive/test_api.js": [],
+    "scripts/archive/test_cancel.js": [],
+    "scripts/archive/test_deduction.js": [],
+    "scripts/archive/test_dump.js": [],
+    "scripts/archive/test_phantom_fix.js": [],
+    "scripts/archive/test_reopen.js": [],
+    "scripts/archive/test_repro.js": [],
+    "scripts/archive/test_sim.js": [],
+    "scripts/archive/test_tables.js": [],
+    "scripts/archive/tmp_test.js": [],
+    "scripts/archive/wipe_kitchen.js": [],
+    "scripts/backup_database.js": [],
+    "scripts/build_thesis_document.js": [],
+    "scripts/calc_finanzas.py": [],
+    "scripts/create_indexes.sql": [],
+    "scripts/enable_rls.sql": [],
+    "scripts/fix-decimals.js": [],
+    "scripts/hash-passwords.js": [],
+    "scripts/migrate-data.js": [],
+    "scripts/migrate_to_bunker_tenant.js": [],
+    "scripts/prepare_explicacion_export.py": [],
+    "scripts/prepare_puntos_export.py": [],
+    "scripts/run_explicacion_export.js": [],
+    "scripts/run_pdf_export.js": [],
+    "scripts/run_puntos_export.js": [],
+    "scripts/seed-categories.js": [],
+    "scripts/seed-permisos.js": [],
+    "scripts/test_db_integrity.js": [],
+    "scripts/test_history_query.js": [],
+    "scripts/test_orig.py": [],
+    "scripts/test_password_recovery.js": [],
+    "scripts/test_postgres_db.js": [],
+    "scripts/test_role_email.js": [],
+    "scripts/update-image-urls.js": [],
+    "scripts/update_bunker_membership_and_emails.js": [],
+    "scripts/update_docx_from_html.py": [],
+    "scripts/update_thesis_html.py": [],
+    "seccion_9_financiamiento.html": [],
+    "temp.css": [],
+    "vercel.json": []
+  }
+}

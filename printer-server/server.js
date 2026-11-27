@@ -1,12 +1,17 @@
 const path = require('path');
 const fs = require('fs');
 
-// Load environment variables: check local printer-server/.env first, fall back to parent project's .env
+// Load environment variables: check hidden AppData config first (for distributed PCs), then local or parent .env
+const appDataDir = process.env.APPDATA || path.join(require('os').homedir(), '.config');
+const hiddenEnv = path.join(appDataDir, 'BunkerPOS', '.env');
 const localEnv = path.join(__dirname, '.env');
 const parentEnv = path.join(__dirname, '..', '.env');
-if (fs.existsSync(localEnv)) {
+
+if (fs.existsSync(hiddenEnv)) {
+  require('dotenv').config({ path: hiddenEnv });
+} else if (fs.existsSync(localEnv)) {
   require('dotenv').config({ path: localEnv });
-} else {
+} else if (fs.existsSync(parentEnv)) {
   require('dotenv').config({ path: parentEnv });
 }
 
@@ -40,12 +45,12 @@ lockServer.on('error', (err) => {
   }
 });
 
-const rawDatabaseUrl = process.env.DATABASE_URL || "postgresql://postgres.iyskqnlikuwatulyotcb:71367006Hq.2026@aws-1-us-west-2.pooler.supabase.com:6543/postgres";
-let cleanedUrl = (rawDatabaseUrl || '').replace(/^["']|["']$/g, '').trim();
+const rawDatabaseUrl = process.env.DATABASE_URL;
+const cleanedUrl = (rawDatabaseUrl || '').replace(/^["']|["']$/g, '').trim();
 
-// Migración automática a Connection Pooler IPv4 para evitar ENOTFOUND en redes residenciales sin IPv6
-if (cleanedUrl.includes('db.iyskqnlikuwatulyotcb.supabase.co')) {
-  cleanedUrl = "postgresql://postgres.iyskqnlikuwatulyotcb:71367006Hq.2026@aws-1-us-west-2.pooler.supabase.com:6543/postgres";
+if (!cleanedUrl) {
+  console.error('[ERROR] DATABASE_URL no configurada. Ejecute configurar_conexion.ps1 o configure %APPDATA%\\BunkerPOS\\.env');
+  process.exit(1);
 }
 
 const connectionString = cleanedUrl;

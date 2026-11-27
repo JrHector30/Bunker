@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { useConfirmation } from '../context/ConfirmationContext';
 import { useNotification } from '../context/NotificationContext';
-import { Banknote, CreditCard, Smartphone, CheckSquare, X, AlertCircle } from 'lucide-react';
+import { Banknote, CreditCard, Smartphone, CheckSquare, X, AlertCircle, Search } from 'lucide-react';
 import { setOptimisticLock } from '../hooks/useCache';
 import { resolveItemPrice } from '../offline';
 
@@ -210,7 +210,7 @@ const PaymentModal = ({ order, onClose, onSuccess }) => {
                     }}>
                         <AlertCircle size={24} />
                         <div>
-                            <div>⚠️ No se puede cobrar: Hay platos pendientes en cocina.</div>
+                            <div>No se puede cobrar: Hay platos pendientes en cocina.</div>
                             <div style={{ fontSize: '0.85rem', fontWeight: 'normal', marginTop: 5 }}>
                                 Faltan: {pendingKitchenItems.map(p => p.plato?.nombre || 'Plato sin datos').join(', ')}
                             </div>
@@ -232,7 +232,7 @@ const PaymentModal = ({ order, onClose, onSuccess }) => {
                     }}>
                         <AlertCircle size={24} />
                         <div>
-                            <div>⚠️ Pago Bloqueado: Inconsistencia de Precios</div>
+                            <div>Pago Bloqueado: Inconsistencia de Precios</div>
                             <div style={{ fontSize: '0.85rem', fontWeight: 'normal', marginTop: 5 }}>
                                 Uno o más platos no tienen precio registrado en el catálogo. Corrija los precios para habilitar la operación.
                             </div>
@@ -414,10 +414,14 @@ const PaymentModal = ({ order, onClose, onSuccess }) => {
                                             boxShadow: '0 0 10px rgba(20, 184, 166, 0.5)',
                                             padding: '10px',
                                             width: '100%',
-                                            fontWeight: 'bold'
+                                            fontWeight: 'bold',
+                                            display: 'inline-flex',
+                                            alignItems: 'center',
+                                            justifyContent: 'center',
+                                            gap: '6px'
                                         }}
                                     >
-                                        {isValidating ? 'Consultando...' : '🔍 Validar'}
+                                        {isValidating ? 'Consultando...' : <><Search size={16} /> Validar</>}
                                     </button>
                                 </div>
                                 {(razonSocial || direccionFiscal) && (
