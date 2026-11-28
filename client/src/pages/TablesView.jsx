@@ -12,7 +12,7 @@ import { getActiveRestaurant } from '../utils/tenant';
 import Trash2Icon from '../components/ui/Trash2Icon';
 import CloseButton from '../components/ui/CloseButton';
 import { useTheme } from '../context/ThemeContext';
-import { networkStatus, NetworkState, db, offlineOrderService, offlineSnapshotService } from '../offline';
+import { networkStatus, NetworkState, db, offlineOrderService, offlineSnapshotService, offlineKitchenService } from '../offline';
 import MesasMobileView from '../components/tables/MesasMobileView';
 import TableRadialMenu, { HandPlatterIcon, UnlinkMinimalIcon } from '../components/TableRadialMenu';
 
@@ -61,14 +61,28 @@ const TablesView = () => {
                 if (!orderItemMap.has(item.comandaId)) {
                     orderItemMap.set(item.comandaId, []);
                 }
-                const plato = productMap.get(item.platoId) || productMap.get(String(item.platoId)) || {
+                const matchedProduct = productMap.get(item.platoId) || productMap.get(String(item.platoId));
+                const sendsToKitchen = (item.enviarCocina !== undefined && item.enviarCocina !== null)
+                    ? item.enviarCocina
+                    : (matchedProduct?.enviarCocina !== undefined && matchedProduct?.enviarCocina !== null)
+                        ? matchedProduct.enviarCocina
+                        : (matchedProduct?.categoria?.enviarCocina !== undefined && matchedProduct?.categoria?.enviarCocina !== null)
+                            ? matchedProduct.categoria.enviarCocina
+                            : true;
+
+                const plato = matchedProduct || {
                     id: item.platoId,
                     nombre: item.nombre || item.plato?.nombre || 'Plato',
-                    precio: item.precio != null ? Number(item.precio) : (item.precioVenta != null ? Number(item.precioVenta) : 0)
+                    precio: item.precio != null ? Number(item.precio) : (item.precioVenta != null ? Number(item.precioVenta) : 0),
+                    enviarCocina: sendsToKitchen
                 };
                 orderItemMap.get(item.comandaId).push({
                     ...item,
-                    plato
+                    enviarCocina: sendsToKitchen,
+                    plato: {
+                        ...plato,
+                        enviarCocina: sendsToKitchen
+                    }
                 });
             });
 
@@ -820,6 +834,13 @@ const TablesView = () => {
     const deleteItem = async (detailId) => {
         if (!await showConfirmation('¿Eliminar este item definitivamente?', { type: 'danger' })) return;
         try {
+            if (networkStatus.isOffline()) {
+                await db.orderItems.delete(detailId);
+                fetchTables();
+                window.dispatchEvent(new CustomEvent('refreshKitchenQueue'));
+                window.dispatchEvent(new CustomEvent('refreshTables'));
+                return;
+            }
             await fetch(`/api/orders/details/${detailId}`, { method: 'DELETE' });
             fetchTables();
         } catch (error) { console.error(error); }
@@ -827,6 +848,20 @@ const TablesView = () => {
 
     const updateItemStatus = async (detailId, newState) => {
         try {
+            if (networkStatus.isOffline()) {
+                await offlineKitchenService.updateItemStatus(detailId, newState);
+                fetchTables();
+                window.dispatchEvent(new CustomEvent('refreshKitchenQueue'));
+                window.dispatchEvent(new CustomEvent('refreshTables'));
+                try {
+                    const channel = new BroadcastChannel('bunker');
+                    channel.postMessage('refreshKitchenQueue');
+                    channel.postMessage('refreshTables');
+                    channel.close();
+                } catch (e) {}
+                return;
+            }
+
             await fetch(`/api/orders/details/${detailId}`, {
                 method: 'PUT',
                 headers: { 'Content-Type': 'application/json' },
@@ -840,10 +875,16 @@ const TablesView = () => {
                 channel.postMessage('refreshTables');
                 channel.close();
             } catch (e) {}
-        } catch (error) { console.error(error); }
+        } catch (error) {
+            console.error(error);
+            try {
+                await offlineKitchenService.updateItemStatus(detailId, newState);
+                fetchTables();
+            } catch (_) {}
+        }
     };
 
-    const getItemStatusBadge = (status) => {
+    const getItemStatusBadge = (status, sendsToKitchen = true) => {
         const isFinished = status === 'listo' || status === 'lista' || status === 'entregado';
         if (isFinished) {
             const isDark = mode === 'dark';
@@ -873,7 +914,9 @@ const TablesView = () => {
             enviada: { bg: 'rgba(0, 0, 255, 0.2)', color: '#4dabf7', icon: '🔵', label: 'Enviada' },
             preparando: { bg: 'var(--warning)', color: '#ffffff', icon: '🟠', label: 'Preparando' },
         };
-        const s = styles[status] || styles['pendiente'];
+        // Para productos que no van a cocina (bebidas, licores), si no están entregados siempre deben mostrar 'Pendiente'
+        const effectiveStatus = (!sendsToKitchen && status === 'preparando') ? 'pendiente' : status;
+        const s = styles[effectiveStatus] || styles['pendiente'];
         return (
             <span style={{
                 background: s.bg, color: s.color,
@@ -903,6 +946,14 @@ const TablesView = () => {
             const cookName = detail.cocinero?.nombre || '';
             // La llave siempre debe ser detallada para preservar la integridad de los items
             const platoIdReal = detail.plato?.id;
+            const sendsToKitchen = (detail.enviarCocina !== undefined && detail.enviarCocina !== null)
+                ? detail.enviarCocina
+                : (detail.plato?.enviarCocina !== undefined && detail.plato?.enviarCocina !== null)
+                    ? detail.plato.enviarCocina
+                    : (detail.plato?.categoria?.enviarCocina !== undefined && detail.plato?.categoria?.enviarCocina !== null)
+                        ? detail.plato.categoria.enviarCocina
+                        : true;
+
             const key = `${platoIdReal}-${detail.estado}-${detail.observacion || ''}-${cookName}`;
             const existing = grouped.find(g => g.key === key);
             if (existing) {
@@ -915,7 +966,7 @@ const TablesView = () => {
                     detailIds: [detail.id],
                     observacion: detail.observacion,
                     cocineroNombre: cookName,
-                    enviarCocina: detail.plato?.categoria?.enviarCocina ?? true // default to true
+                    enviarCocina: sendsToKitchen
                 });
             }
         });
@@ -1133,18 +1184,19 @@ const TablesView = () => {
                                                     )}
                                                 </td>
                                                 <td style={{ padding: 10, textAlign: 'center' }}>
-                                                    {getItemStatusBadge(item.estado)}
+                                                    {getItemStatusBadge(item.estado, item.enviarCocina)}
                                                 </td>
                                                 <td style={{ padding: 10, textAlign: 'center' }}>
                                                     <div style={{ display: 'flex', gap: 5, justifyContent: 'center' }}>
-                                                        {(!item.enviarCocina && (item.estado === 'pendiente' || item.estado === 'enviada')) ? (
+                                                        {(!item.enviarCocina && !['listo', 'lista', 'entregado'].includes(item.estado)) ? (
                                                             <button
-                                                                className="glass-button"
-                                                                style={{ padding: '4px 8px', fontSize: '0.8rem', background: 'var(--success)', color: 'white', borderColor: 'transparent' }}
-                                                                onClick={() => { item.detailIds.forEach(id => updateItemStatus(id, 'entregado')); }}
-                                                                title="Marcar producto como Entregado inmediatamente"
+                                                                type="button"
+                                                                className="px-2.5 py-1 rounded-lg text-xs font-bold text-white transition-all cursor-pointer shadow-sm active:scale-95"
+                                                                style={{ backgroundColor: 'var(--success, #10b981)' }}
+                                                                onClick={() => { item.detailIds.forEach(id => updateItemStatus(id, 'listo')); }}
+                                                                title="Marcar producto como Entregado"
                                                             >
-                                                                ✓ Listo
+                                                                Entregar
                                                             </button>
                                                         ) : (
                                                             <button

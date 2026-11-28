@@ -23,15 +23,16 @@ const OrderCard = React.memo(({ item }) => {
     isDarkMode,
     timeOffsets,
     handleAddMinutes,
-    updateItemStatus
+    updateItemStatus,
+    currentTime
   } = useKitchen();
 
-  // Local calculation of elapsed wait time
+  // Local calculation of elapsed wait time (auto-increments in real-time)
   const elapsedMinutes = useMemo(() => {
-    const start = new Date(item.fechaCreacion || item.comanda?.fecha || Date.now()).getTime();
+    const start = new Date(item.fechaCreacion || item.comanda?.fecha || currentTime).getTime();
     const offset = timeOffsets[item.id] || 0;
-    return Math.floor((Date.now() - start) / 60000 + offset);
-  }, [item.fechaCreacion, item.comanda?.fecha, item.id, timeOffsets]);
+    return Math.max(0, Math.floor(((currentTime || Date.now()) - start) / 60000 + offset));
+  }, [item.fechaCreacion, item.comanda?.fecha, item.id, timeOffsets, currentTime]);
 
   // Warning thresholds (only active if not in Listos/ready state)
   const isFinished = item.estado === 'listo' || item.estado === 'lista';

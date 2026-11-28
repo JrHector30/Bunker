@@ -7,7 +7,7 @@ import { Clock, Flame, CheckCircle, Hourglass } from 'lucide-react';
  * Calculates metrics from the existing local queue in memory (zero database overhead).
  */
 export default function KitchenStats() {
-    const { queue, timeOffsets, isDarkMode } = useKitchen();
+    const { queue, timeOffsets, isDarkMode, currentTime } = useKitchen();
 
     const stats = useMemo(() => {
         const pending = queue.filter(i => i.estado === 'pendiente' || i.estado === 'enviada');
@@ -18,10 +18,11 @@ export default function KitchenStats() {
         let count = 0;
 
         const activeItems = [...pending, ...processing];
+        const now = currentTime || Date.now();
         activeItems.forEach(item => {
-            const start = new Date(item.fechaCreacion || item.comanda?.fecha || Date.now()).getTime();
+            const start = new Date(item.fechaCreacion || item.comanda?.fecha || now).getTime();
             const offset = (timeOffsets[item.id] || 0) * 60000;
-            const waitMs = (Date.now() - start) + offset;
+            const waitMs = (now - start) + offset;
             totalWaitMs += Math.max(0, waitMs);
             count++;
         });
@@ -34,7 +35,7 @@ export default function KitchenStats() {
             readyCount: ready.length,
             avgWait: avgWaitMin
         };
-    }, [queue, timeOffsets]);
+    }, [queue, timeOffsets, currentTime]);
 
     const cardBg = isDarkMode ? 'bg-[#161B22] border-[#30363D]' : 'bg-white border-gray-200 shadow-sm';
     const textLabel = 'text-[9px] font-extrabold text-gray-600 dark:text-slate-500 uppercase tracking-widest';

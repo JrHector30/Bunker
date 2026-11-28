@@ -64,6 +64,9 @@ export const offlineSnapshotService = {
             id: p.id,
             remoteId: p.id,
             categoryId: p.categoriaId,
+            categoriaId: p.categoriaId,
+            categoria: p.categoria,
+            enviarCocina: p.categoria?.enviarCocina !== undefined ? p.categoria.enviarCocina : (p.enviarCocina ?? true),
             nombre: p.nombre,
             precio: Number(p.precio),
             activo: p.activo,
@@ -157,6 +160,11 @@ export const offlineSnapshotService = {
                 nombre: det.plato?.nombre || det.nombre || 'Plato',
                 precio: unitPrice,
                 precioVenta: unitPrice,
+                enviarCocina: det.enviarCocina !== undefined
+                  ? det.enviarCocina
+                  : (det.plato?.enviarCocina !== undefined
+                      ? det.plato.enviarCocina
+                      : (det.plato?.categoria?.enviarCocina ?? true)),
                 cantidad: Number(det.cantidad || 1),
                 estado: det.estado || 'pendiente',
                 observacion: det.observacion || '',

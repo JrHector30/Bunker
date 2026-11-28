@@ -59,6 +59,15 @@ export const KitchenProvider = ({ children }) => {
     const [dismissedAlertKeys, setDismissedAlertKeys] = useState([]);
     const [timeOffsets, setTimeOffsets] = useState({});
 
+    // Ticking real-time clock to auto-increment elapsed wait times across kitchen cards every 10s
+    const [currentTime, setCurrentTime] = useState(Date.now());
+    useEffect(() => {
+        const timer = setInterval(() => {
+            setCurrentTime(Date.now());
+        }, 10000);
+        return () => clearInterval(timer);
+    }, []);
+
     // Sync preferences to LocalStorage
     useEffect(() => {
         localStorage.setItem('kitchen_sound_enabled', String(isAudioEnabled));
@@ -75,9 +84,34 @@ export const KitchenProvider = ({ children }) => {
 
     // Polling and pending updates
     const pendingUpdates = useRef({});
+    // Optimistic locks to prevent stale polling responses from reverting status
+    // Key: itemId -> Value: { estado: string, expiresAt: number }
+    const optimisticStatusLocks = useRef({});
     const fetchCounter = useRef(0);
     const lastAppliedFetchId = useRef(0);
     const activeControllerRef = useRef(null);
+
+    const mergeWithLocks = useCallback((data) => {
+        const now = Date.now();
+        return data.map(item => {
+            const pending = pendingUpdates.current[item.id];
+            const lock = optimisticStatusLocks.current[item.id];
+            let itemFinal = item;
+            if (pending) {
+                itemFinal = { ...itemFinal, ...pending };
+            }
+            if (lock && now < lock.expiresAt) {
+                if (itemFinal.estado === lock.estado) {
+                    delete optimisticStatusLocks.current[item.id];
+                } else {
+                    itemFinal = { ...itemFinal, estado: lock.estado };
+                }
+            } else if (lock && now >= lock.expiresAt) {
+                delete optimisticStatusLocks.current[item.id];
+            }
+            return itemFinal;
+        });
+    }, []);
 
     const loadKitchenQueueLocal = useCallback((currentFetchId) => {
         offlineKitchenService.getQueue()
@@ -85,11 +119,8 @@ export const KitchenProvider = ({ children }) => {
                 if (currentFetchId < lastAppliedFetchId.current) return;
                 lastAppliedFetchId.current = currentFetchId;
 
-                // Merge in-flight optimistic updates
-                const mergedData = data.map(item => {
-                    const pending = pendingUpdates.current[item.id];
-                    return pending ? { ...item, ...pending } : item;
-                });
+                // Merge in-flight optimistic updates and status locks
+                const mergedData = mergeWithLocks(data);
 
                 // Si la red falló temporalmente pero offline no tiene datos y estamos en modo ONLINE, conservar los platos en pantalla
                 if (mergedData.length === 0 && !networkStatus.isOffline()) {
@@ -99,7 +130,7 @@ export const KitchenProvider = ({ children }) => {
                 updateGlobalCache(mergedData);
             })
             .catch(err => console.error("[KitchenContext] Error leyendo cola local offline:", err));
-    }, []);
+    }, [mergeWithLocks]);
 
     const fetchQueue = useCallback(() => {
         // No realizar polling si el usuario no ha iniciado sesión
@@ -143,11 +174,8 @@ export const KitchenProvider = ({ children }) => {
                 if (currentFetchId < lastAppliedFetchId.current) return;
                 lastAppliedFetchId.current = currentFetchId;
 
-                // Merge in-flight optimistic updates
-                const mergedData = data.map(item => {
-                    const pending = pendingUpdates.current[item.id];
-                    return pending ? { ...item, ...pending } : item;
-                });
+                // Merge in-flight optimistic updates and status locks
+                const mergedData = mergeWithLocks(data);
                 updateGlobalCache(mergedData);
             })
             .catch(err => {
@@ -160,7 +188,7 @@ export const KitchenProvider = ({ children }) => {
                     activeControllerRef.current = null;
                 }
             });
-    }, [loadKitchenQueueLocal, user]);
+    }, [loadKitchenQueueLocal, mergeWithLocks, user]);
 
     // Start Polling (Visibility API smart polling is managed inside hook: 3500ms + eventos instantáneos)
     useKitchenPolling(fetchQueue, 3500);
@@ -235,6 +263,8 @@ export const KitchenProvider = ({ children }) => {
         }
 
         pendingUpdates.current[itemId] = optimisticData;
+        // Lock this status optimistically for 8 seconds to prevent stale polling responses from reverting it
+        optimisticStatusLocks.current[itemId] = { estado: status, expiresAt: Date.now() + 8000 };
 
         // Apply local optimistic update
         updateGlobalCache(prev => prev.map(item => {
@@ -265,6 +295,7 @@ export const KitchenProvider = ({ children }) => {
             } catch (err) {
                 console.error('[KitchenContext] Error al actualizar plato en cocina local:', err);
                 delete pendingUpdates.current[itemId];
+                delete optimisticStatusLocks.current[itemId];
                 fetchQueue();
             }
             return;
@@ -289,11 +320,8 @@ export const KitchenProvider = ({ children }) => {
                     lastAppliedFetchId.current = currentFetchId;
                     delete pendingUpdates.current[itemId];
 
-                    // Merge and set
-                    const mergedData = freshData.map(item => {
-                        const pending = pendingUpdates.current[item.id];
-                        return pending ? { ...item, ...pending } : item;
-                    });
+                    // Merge and set with locks
+                    const mergedData = mergeWithLocks(freshData);
                     updateGlobalCache(mergedData);
                 }
 
@@ -313,9 +341,10 @@ export const KitchenProvider = ({ children }) => {
         } catch (error) {
             console.error("Error updating item, reverting...", error);
             delete pendingUpdates.current[itemId];
+            delete optimisticStatusLocks.current[itemId];
             fetchQueue();
         }
-    }, [user, fetchQueue, triggerFirstInteraction]);
+    }, [user, fetchQueue, triggerFirstInteraction, mergeWithLocks]);
 
     const handleAddMinutes = useCallback((id, mins) => {
         triggerFirstInteraction();
@@ -345,6 +374,7 @@ export const KitchenProvider = ({ children }) => {
             handleAddMinutes,
             updateItemStatus,
             fetchQueue,
+            currentTime,
             isDarkMode,
             hasInteracted,
             triggerFirstInteraction

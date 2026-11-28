@@ -1291,27 +1291,11 @@ const InventoryView = () => {
 
     return (
         <div className="fade-in flex flex-col h-full" style={{ padding: isRecetarioTab ? '6px 12px 6px 12px' : (isInsumosTab || isPlatosTab || isKardexTab || isAuditoriaTab) ? '16px 20px' : 20 }}>
-            {!isInsumosTab && !isPlatosTab && !isKardexTab && !isAuditoriaTab && (
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: isRecetarioTab ? 6 : 20 }}>
-                    <div style={{ display: 'flex', alignItems: 'center', gap: isRecetarioTab ? 10 : 15 }}>
-                        <h1 style={{ margin: 0, fontSize: isRecetarioTab ? '1.25rem' : '1.75rem', fontWeight: 'bold' }}>{getModuleTitle()}</h1>
+            {!isRecetarioTab && !isInsumosTab && !isPlatosTab && !isKardexTab && !isAuditoriaTab && (
+                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 15 }}>
+                        <h1 style={{ margin: 0, fontSize: '1.75rem', fontWeight: 'bold' }}>{getModuleTitle()}</h1>
                     </div>
-                    {isRecetarioTab && (
-                        <button
-                            type="button"
-                            onClick={handleSaveRecipe}
-                            disabled={isSavingRecipe}
-                            className={`rounded-full px-4 py-1.5 text-xs font-bold flex items-center justify-center gap-1.5 transition-all cursor-pointer border-0 active:scale-95 text-white ${
-                                isDirtyRecipe
-                                    ? 'bg-emerald-600 hover:bg-emerald-500 shadow-md shadow-emerald-600/30 ring-2 ring-emerald-400 ring-offset-2 dark:ring-offset-slate-900 animate-pulse'
-                                    : 'bg-[#F26522] hover:bg-[#DC5616] shadow-sm'
-                            }`}
-                            title="Guardar escandallo y actualizar costos en Búnker"
-                        >
-                            <Save size={14} />
-                            <span>{isSavingRecipe ? 'Guardando...' : isDirtyRecipe ? '● Guardar Escandallo' : 'Guardar Escandallo'}</span>
-                        </button>
-                    )}
                 </div>
             )}
 

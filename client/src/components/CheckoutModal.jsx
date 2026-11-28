@@ -181,8 +181,14 @@ export function CheckoutModal({ isOpen, onClose, order, onSuccess }) {
   };
 
   // Kitchen validation
-  const pendingKitchenItems = order.detalles.filter(d => {
-    const sendsToKitchen = d.plato?.categoria?.enviarCocina ?? true;
+  const pendingKitchenItems = (order.detalles || []).filter(d => {
+    const sendsToKitchen = (d.enviarCocina !== undefined && d.enviarCocina !== null)
+      ? d.enviarCocina
+      : (d.plato?.enviarCocina !== undefined && d.plato?.enviarCocina !== null)
+        ? d.plato.enviarCocina
+        : (d.plato?.categoria?.enviarCocina !== undefined && d.plato?.categoria?.enviarCocina !== null)
+          ? d.plato.categoria.enviarCocina
+          : true;
     const isPending = !['listo', 'lista', 'entregado'].includes(d.estado);
     return sendsToKitchen && isPending;
   });

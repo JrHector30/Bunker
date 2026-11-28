@@ -538,8 +538,9 @@ export const RecetarioEscandallo = ({
                 className={`w-full sm:w-auto flex-1 md:flex-initial min-h-[40px] md:min-h-[34px] px-4 py-2 rounded-xl text-xs font-bold inline-flex items-center justify-center gap-2 active:scale-95 border-0 text-white cursor-pointer transition-all disabled:opacity-50 whitespace-nowrap ${
                   isDirty
                     ? 'bg-emerald-600 hover:bg-emerald-500 shadow-lg shadow-emerald-600/30 ring-2 ring-emerald-400 ring-offset-2 dark:ring-offset-slate-900 animate-pulse'
-                    : 'bg-[#F26522] hover:bg-[#DC5616] shadow-sm'
+                    : 'hover:opacity-90 shadow-sm'
                 }`}
+                style={!isDirty ? { backgroundColor: 'var(--primary, #F26522)' } : undefined}
                 title="Guardar escandallo y actualizar costos en Búnker"
               >
                 <Save size={15} />
@@ -732,8 +733,8 @@ export const RecetarioEscandallo = ({
                           <div className="mt-1 flex items-center gap-2">
                             <div className="w-16 h-1.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
                               <div
-                                style={{ width: `${Math.min(100, Math.max(0, pct))}%` }}
-                                className="h-full rounded-full bg-[#F26522]"
+                                style={{ width: `${Math.min(100, Math.max(0, pct))}%`, backgroundColor: 'var(--primary, #F26522)' }}
+                                className="h-full rounded-full"
                               />
                             </div>
                             <span className="text-[11px] font-semibold text-slate-500 dark:text-slate-400 tabular-nums">
