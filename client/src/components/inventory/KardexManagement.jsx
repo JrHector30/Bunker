@@ -273,8 +273,15 @@ export default function KardexManagement({
 
       if (isSinReceta) {
         key = `SINRECETA-${m.id}`;
-        titulo = `MERMA Comanda N° ${m.comandaNumero || 'S/N'} Plato: ${m.platoNombre || m.insumo?.nombre || 'Plato sin receta'}`;
-        subtitulo = m.motivo || 'Anulación de pedido';
+        if (m.tipoMovimiento === 'VENTA') {
+          const comandaNum = m.comandaNumero || (m.motivo?.match(/Comanda N°\s*(\d+)/i)?.[1]) || 'S/N';
+          const platoDisplay = m.platoNombre || m.insumo?.nombre?.replace(/\s*\(Sin receta\)/i, '') || 'Plato';
+          titulo = `Comanda N° ${comandaNum} · ${platoDisplay}`;
+          subtitulo = m.motivo || 'Venta POS';
+        } else {
+          titulo = `MERMA Comanda N° ${m.comandaNumero || 'S/N'} Plato: ${m.platoNombre || m.insumo?.nombre || 'Plato sin receta'}`;
+          subtitulo = m.motivo || 'Anulación de pedido';
+        }
       } else if (m.tipoMovimiento === 'VENTA') {
         const match = m.motivo?.match(/Comanda N°\s*(\d+)/i);
         const comandaNum = match ? match[1] : null;

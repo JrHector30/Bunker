@@ -479,8 +479,16 @@ export const AtomicSyncModal = ({
         console.warn('[AtomicSyncModal] Advertencia en hidratación final:', hErr);
       }
 
-      // Notificar a los componentes de UI (Caja, Mesas, Cocina)
+      // Notificar a los componentes de UI (Caja, Mesas, Cocina, Kardex)
       window.dispatchEvent(new Event('syncQueueChanged'));
+      window.dispatchEvent(new CustomEvent('refreshKardex'));
+      try {
+        const channel = new BroadcastChannel('bunker');
+        channel.postMessage('refreshKardex');
+        channel.postMessage('refreshTables');
+        channel.postMessage('refreshCashCount');
+        channel.close();
+      } catch (_) {}
 
       setStepProgress([100, 100, 100, 100]);
       setActiveIndex(4);

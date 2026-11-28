@@ -305,14 +305,31 @@ export default function SettingsView() {
 
       if (histRes && histRes.ok) {
         const histData = await histRes.json();
-        if (Array.isArray(histData) && histData.length > 0) {
+        if (Array.isArray(histData)) {
           setRecoveryLogs(
-            histData.slice(0, 5).map((h, idx) => ({
-              id: h.id || `hist-${idx}`,
-              hora: h.hora || new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-              dispositivo: h.dispositivo || h.impresora || 'Ethernet Printer',
-              resultado: h.resultado || h.mensaje || 'Operativo',
-            }))
+            histData.map((h, idx) => {
+              const dt = h.creadoA ? new Date(h.creadoA) : null;
+              const fechaHora = dt && !isNaN(dt.getTime())
+                ? dt.toLocaleString('es-PE', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit',
+                    second: '2-digit',
+                  })
+                : (h.hora || 'Sin fecha');
+              return {
+                id: h.id || `hist-${idx}`,
+                fechaHora,
+                dispositivo: h.dispositivoNombre || h.dispositivo || h.impresora || `Impresora (${h.estacion || selectedSt})`,
+                mac: h.mac || null,
+                ipAnterior: h.ipAnterior || '—',
+                nuevaIp: h.nuevaIp || '—',
+                tiempoMs: typeof h.tiempoMs === 'number' ? h.tiempoMs : null,
+                motivo: h.motivo || h.resultado || h.mensaje || 'Auto-reparación por barrido ARP',
+              };
+            })
           );
         }
       }
@@ -1181,17 +1198,34 @@ export default function SettingsView() {
               </button>
 
               {showRecoveryLogs && (
-                <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700 divide-y divide-slate-200/60 dark:divide-slate-700 text-xs">
-                  {recoveryLogs.map((log) => (
-                    <div key={log.id} className="p-3 space-y-0.5">
-                      <p className="font-semibold text-slate-800 dark:text-slate-100">
-                        {log.dispositivo}
-                      </p>
-                      <p className="text-slate-500 dark:text-slate-400 text-[11px]">
-                        {log.hora} · {log.resultado}
-                      </p>
+                <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700 divide-y divide-slate-200/60 dark:divide-slate-700 text-xs max-h-64 overflow-y-auto">
+                  {recoveryLogs.length === 0 ? (
+                    <div className="p-3.5 text-center text-slate-500 dark:text-slate-400 text-[11px]">
+                      No hay eventos de auto-reparación registrados para esta estación.
                     </div>
-                  ))}
+                  ) : (
+                    recoveryLogs.map((log) => (
+                      <div key={log.id} className="p-3 space-y-1">
+                        <div className="flex items-center justify-between gap-2">
+                          <p className="font-semibold text-slate-800 dark:text-slate-100">
+                            {log.dispositivo}
+                            {log.mac && <span className="ml-1.5 text-[10px] font-mono font-normal text-slate-400">({log.mac})</span>}
+                          </p>
+                          {log.tiempoMs !== null && (
+                            <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-[10px] font-bold shrink-0">
+                              {log.tiempoMs} ms
+                            </span>
+                          )}
+                        </div>
+                        <p className="font-mono text-[11px] text-slate-700 dark:text-slate-200 tabular-nums">
+                          {log.ipAnterior} → <span className="font-bold text-emerald-600 dark:text-emerald-400">{log.nuevaIp}</span>
+                        </p>
+                        <p className="text-slate-500 dark:text-slate-400 text-[11px]">
+                          {log.fechaHora} · {log.motivo}
+                        </p>
+                      </div>
+                    ))
+                  )}
                 </div>
               )}
 
@@ -1859,20 +1893,46 @@ export default function SettingsView() {
               </button>
 
               {showRecoveryLogs && (
-                <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700 divide-y divide-slate-200/60 dark:divide-slate-700 text-xs">
-                  {recoveryLogs.map((log) => (
-                    <div
-                      key={log.id}
-                      className="px-3.5 py-2.5 flex items-center justify-between gap-2"
-                    >
-                      <span className="font-semibold text-slate-800 dark:text-slate-100">
-                        {log.dispositivo}
-                      </span>
-                      <span className="text-slate-500 dark:text-slate-400 text-[11px]">
-                        {log.hora} · {log.resultado}
-                      </span>
+                <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700 divide-y divide-slate-200/60 dark:divide-slate-700 text-xs max-h-72 overflow-y-auto">
+                  {recoveryLogs.length === 0 ? (
+                    <div className="px-3.5 py-4 text-center text-slate-500 dark:text-slate-400 text-[11px]">
+                      No hay eventos de auto-reparación registrados para esta estación.
                     </div>
-                  ))}
+                  ) : (
+                    recoveryLogs.map((log) => (
+                      <div
+                        key={log.id}
+                        className="px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5"
+                      >
+                        <div className="space-y-0.5">
+                          <div className="flex items-center gap-2 flex-wrap">
+                            <span className="font-semibold text-slate-800 dark:text-slate-100">
+                              {log.dispositivo}
+                            </span>
+                            {log.mac && (
+                              <span className="text-[10px] font-mono text-slate-400">
+                                {log.mac}
+                              </span>
+                            )}
+                            <span className="font-mono text-[11px] px-2 py-0.5 rounded-md bg-slate-200/70 dark:bg-slate-700/70 text-slate-700 dark:text-slate-200 tabular-nums">
+                              {log.ipAnterior} → <strong className="text-emerald-600 dark:text-emerald-400">{log.nuevaIp}</strong>
+                            </span>
+                            {log.tiempoMs !== null && (
+                              <span className="px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 font-mono text-[10px] font-bold">
+                                {log.tiempoMs} ms
+                              </span>
+                            )}
+                          </div>
+                          <p className="text-[11px] text-slate-500 dark:text-slate-400">
+                            {log.motivo}
+                          </p>
+                        </div>
+                        <span className="text-slate-500 dark:text-slate-400 text-[11px] font-mono tabular-nums shrink-0">
+                          {log.fechaHora}
+                        </span>
+                      </div>
+                    ))
+                  )}
                 </div>
               )}
 

@@ -8,7 +8,7 @@ import { DropdownRangeDatePicker } from '../components/DropdownRangeDatePicker';
 import * as XLSX from 'xlsx';
 import ExcelJS from 'exceljs';
 import { useAuth } from '../context/AuthContext';
-import { useCache } from '../hooks/useCache';
+import { useCache, getScopedKey } from '../hooks/useCache';
 import CategorizedCombobox from '../components/CategorizedCombobox';
 import SimpleCombobox from '../components/SimpleCombobox';
 import EditButton from '../components/ui/EditButton';
@@ -16,7 +16,7 @@ import CloseButton from '../components/ui/CloseButton';
 import { CustomCheckbox } from '../components/ui/CustomCheckbox';
 import ToggleSwitch from '../components/ui/ToggleSwitch';
 import { motion } from 'motion/react';
-import { safeRecordProductShadow } from '../offline';
+import { safeRecordProductShadow, networkStatus, db } from '../offline';
 import RecetarioEscandallo from '../components/recetario/RecetarioEscandallo';
 import UnsavedChangesModal from '../components/recetario/UnsavedChangesModal';
 import InsumosManagement from '../components/inventory/InsumosManagement';
@@ -103,10 +103,110 @@ const InventoryView = () => {
         if (!res.ok) throw new Error('Error al cargar insumos');
         return res.json();
     });
-    const fetchKardexAPI = () => fetch('/api/kardex', { headers: getTenantHeader() }).then(res => {
-        if (!res.ok) throw new Error('Error al cargar kardex');
-        return res.json();
-    });
+    const loadLocalKardex = useCallback(async () => {
+        let baseSnapshot = [];
+        try {
+            const cachedSnap = localStorage.getItem(getScopedKey('kardex_offline_snapshot')) || localStorage.getItem(getScopedKey('kardex'));
+            if (cachedSnap) {
+                const parsed = JSON.parse(cachedSnap);
+                if (Array.isArray(parsed)) baseSnapshot = parsed;
+            }
+        } catch (_) {}
+
+        // Enriquecer con comandas cerradas y anuladas registradas localmente en Dexie
+        try {
+            const [localOrders, localOrderItems, localProducts] = await Promise.all([
+                db.orders.toArray(),
+                db.orderItems.toArray(),
+                db.products.toArray()
+            ]);
+
+            const productMap = new Map();
+            localProducts.forEach(p => {
+                if (p.id != null) {
+                    productMap.set(String(p.id), p);
+                    productMap.set(Number(p.id), p);
+                }
+            });
+
+            const orderItemMap = new Map();
+            localOrderItems.forEach(item => {
+                const parentId = String(item.comandaId || item.orderId || '');
+                if (!orderItemMap.has(parentId)) orderItemMap.set(parentId, []);
+                orderItemMap.get(parentId).push(item);
+            });
+
+            const localMovements = [];
+            localOrders.forEach(order => {
+                const isCerrada = (order.estado || order.status) === 'cerrada';
+                const isAnulada = (order.estado || order.status) === 'anulada';
+                if (!isCerrada && !isAnulada) return;
+
+                const comandaNum = order.numeroComanda || (String(order.id).startsWith('order-') ? order.id.slice(-4) : order.id);
+                const items = orderItemMap.get(String(order.id)) || [];
+
+                items.forEach(it => {
+                    if (it.estado === 'anulado') return;
+                    const prod = productMap.get(String(it.platoId)) || productMap.get(Number(it.platoId));
+                    const platoName = it.nombre || prod?.nombre || 'Plato';
+                    const movId = `local-${isCerrada ? 'venta' : 'anulada'}-${order.id}-${it.id}`;
+
+                    const alreadyExists = baseSnapshot.some(b => b.id === movId || (b.comandaNumero === comandaNum && b.platoNombre === platoName));
+                    if (!alreadyExists) {
+                        localMovements.push({
+                            id: movId,
+                            insumoId: 0,
+                            tipoMovimiento: isCerrada ? 'VENTA' : 'MERMA',
+                            cantidad: 0,
+                            sinReceta: true,
+                            platoNombre: platoName,
+                            comandaNumero: comandaNum,
+                            motivo: isCerrada
+                                ? `Venta automática Comanda N° ${comandaNum} · Plato: ${platoName}`
+                                : `MERMA Comanda N° ${comandaNum} · Plato: ${platoName}`,
+                            fecha: order.fechaCierre || order.updatedAt || order.fecha || new Date().toISOString(),
+                            usuarioId: order.usuarioId || 1,
+                            insumo: {
+                                id: 0,
+                                nombre: `${platoName} (Sin receta)`,
+                                unidadMedida: 'unid',
+                                precioCompra: 0,
+                                stock: 0
+                            },
+                            usuario: {
+                                id: order.usuarioId || 1,
+                                nombre: order.mozoNombre || (isCerrada ? 'Caja / Local' : 'Anulación Local'),
+                                rol: 'CAJERO'
+                            }
+                        });
+                    }
+                });
+            });
+
+            return [...localMovements, ...baseSnapshot].sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+        } catch (err) {
+            console.warn('[InventoryView] Error leyendo kardex local desde Dexie:', err);
+            return baseSnapshot;
+        }
+    }, []);
+
+    const fetchKardexAPI = useCallback(async () => {
+        if (networkStatus.isOffline()) {
+            return loadLocalKardex();
+        }
+        try {
+            const res = await fetch(`/api/kardex?_t=${Date.now()}`, { headers: getTenantHeader() });
+            if (!res.ok) throw new Error('Error al cargar kardex');
+            const data = await res.json();
+            try {
+                localStorage.setItem(getScopedKey('kardex_offline_snapshot'), JSON.stringify(data));
+            } catch (_) {}
+            return data;
+        } catch (err) {
+            console.warn('[InventoryView] Fallo al cargar kardex online, usando fallback local offline:', err);
+            return loadLocalKardex();
+        }
+    }, [loadLocalKardex]);
 
     const { data: products, mutate: refetchProducts } = useCache('products', fetchProductsAPI, []);
     const { data: categories, mutate: refetchCategories } = useCache('categories', fetchCategoriesAPI, []);
@@ -138,6 +238,31 @@ const InventoryView = () => {
         const handleCatUpdate = () => refetchCategories();
         window.addEventListener('categories-updated', handleCatUpdate);
         return () => window.removeEventListener('categories-updated', handleCatUpdate);
+    }, []);
+
+    // Escuchar eventos de actualización de Kardex (cobro en mesa, sincronización offline, etc.)
+    useEffect(() => {
+        const handleKardexRefresh = () => {
+            fetchKardex();
+        };
+        window.addEventListener('refreshKardex', handleKardexRefresh);
+        window.addEventListener('syncQueueChanged', handleKardexRefresh);
+
+        let channel = null;
+        try {
+            channel = new BroadcastChannel('bunker');
+            channel.onmessage = (event) => {
+                if (event.data === 'refreshKardex') {
+                    handleKardexRefresh();
+                }
+            };
+        } catch (e) {}
+
+        return () => {
+            window.removeEventListener('refreshKardex', handleKardexRefresh);
+            window.removeEventListener('syncQueueChanged', handleKardexRefresh);
+            if (channel) channel.close();
+        };
     }, []);
 
     useEffect(() => {

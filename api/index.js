@@ -628,9 +628,29 @@ app.get('/api/recovery/historial', async (req, res) => {
         const history = await prisma.historialReparacion.findMany({
             where: { estacion, restauranteId: tenantId },
             orderBy: { creadoA: 'desc' },
-            take: 10
+            take: 15
         });
-        res.json(history);
+
+        const deviceIds = [...new Set(history.map(h => h.dispositivoId).filter(Boolean))];
+        let deviceMap = new Map();
+        if (deviceIds.length > 0) {
+            const devices = await prisma.dispositivoRed.findMany({
+                where: { id: { in: deviceIds } },
+                select: { id: true, nombre: true, mac: true }
+            });
+            deviceMap = new Map(devices.map(d => [d.id, d]));
+        }
+
+        const enriched = history.map(h => {
+            const dev = deviceMap.get(h.dispositivoId);
+            return {
+                ...h,
+                dispositivoNombre: dev?.nombre || null,
+                mac: dev?.mac || null
+            };
+        });
+
+        res.json(enriched);
     } catch (err) {
         res.status(500).json({ error: err.message });
     }
@@ -6218,7 +6238,63 @@ app.get('/api/kardex', async (req, res) => {
                 });
             });
 
-            const todos = [...movimientos, ...mermasSinReceta].sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
+            // Platos vendidos sin receta para que figuren como VENTA con 0 insumos en Kardex
+            const cerradas = await prisma.comanda.findMany({
+                where: {
+                    restauranteId: tenantId,
+                    estado: 'cerrada'
+                },
+                include: {
+                    usuario: { select: { id: true, nombre: true, rol: true } },
+                    detalles: {
+                        where: { estado: { notIn: ['anulado'] } },
+                        include: {
+                            plato: {
+                                include: {
+                                    receta: true
+                                }
+                            }
+                        }
+                    }
+                },
+                orderBy: { id: 'desc' },
+                take: 100
+            });
+
+            const ventasSinReceta = [];
+            cerradas.forEach(c => {
+                c.detalles.forEach(d => {
+                    if (d.plato && (!d.plato.receta || d.plato.receta.length === 0)) {
+                        const comandaNum = c.numeroComanda || c.id;
+                        ventasSinReceta.push({
+                            id: `venta-sinreceta-${c.id}-${d.id}`,
+                            insumoId: 0,
+                            tipoMovimiento: 'VENTA',
+                            cantidad: 0,
+                            sinReceta: true,
+                            platoNombre: d.plato.nombre,
+                            comandaNumero: comandaNum,
+                            motivo: `Venta automática Comanda N° ${comandaNum} · Plato: ${d.plato.nombre}`,
+                            fecha: c.fechaCierre || c.updatedAt || c.fecha,
+                            usuarioId: c.usuarioId,
+                            insumo: {
+                                id: 0,
+                                nombre: `${d.plato.nombre} (Sin receta)`,
+                                unidadMedida: 'unid',
+                                precioCompra: 0,
+                                stock: 0
+                            },
+                            usuario: {
+                                id: c.usuario?.id || 1,
+                                nombre: c.usuario?.nombre || 'Mozo / Caja',
+                                rol: c.usuario?.rol || 'CAJERO'
+                            }
+                        });
+                    }
+                });
+            });
+
+            const todos = [...movimientos, ...mermasSinReceta, ...ventasSinReceta].sort((a, b) => new Date(b.fecha) - new Date(a.fecha));
             return res.json(todos);
         }
 

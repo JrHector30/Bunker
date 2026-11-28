@@ -862,6 +862,12 @@ const CashierView = () => {
     setIsCheckoutModalOpen(false);
     fetchTables();
     window.dispatchEvent(new Event('refreshCashCount'));
+    window.dispatchEvent(new Event('refreshKardex'));
+    try {
+      const channel = new BroadcastChannel('bunker');
+      channel.postMessage('refreshKardex');
+      channel.close();
+    } catch (_) {}
   };
 
   // Row actions mapper

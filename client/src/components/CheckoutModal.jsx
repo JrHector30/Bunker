@@ -316,10 +316,12 @@ export function CheckoutModal({ isOpen, onClose, order, onSuccess }) {
             if (enviarWhatsapp) sendWhatsAppReceipt();
             window.dispatchEvent(new CustomEvent('refreshCashCount'));
             window.dispatchEvent(new CustomEvent('refreshTables'));
+            window.dispatchEvent(new CustomEvent('refreshKardex'));
             try {
               const channel = new BroadcastChannel('bunker');
               channel.postMessage('refreshTables');
               channel.postMessage('refreshCashCount');
+              channel.postMessage('refreshKardex');
               channel.close();
             } catch (e) {}
             if (onSuccess) onSuccess();
@@ -376,10 +378,12 @@ export function CheckoutModal({ isOpen, onClose, order, onSuccess }) {
 
               window.dispatchEvent(new CustomEvent('refreshCashCount'));
               window.dispatchEvent(new CustomEvent('refreshTables'));
+              window.dispatchEvent(new CustomEvent('refreshKardex'));
               try {
                 const channel = new BroadcastChannel('bunker');
                 channel.postMessage('refreshTables');
                 channel.postMessage('refreshCashCount');
+                channel.postMessage('refreshKardex');
                 channel.close();
               } catch (e) { }
               if (onSuccess) onSuccess();
