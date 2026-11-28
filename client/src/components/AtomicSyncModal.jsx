@@ -499,9 +499,7 @@ export const AtomicSyncModal = ({
         onCompleteRef.current?.();
       }
 
-      // Auto-cerrar suavemente tras 1.2 segundos mostrando 100% de éxito
-      await sleep(1200);
-      onCloseRef.current?.();
+      // No auto-cerrar: permanece abierto y atento al botón "Finalizar" para la sustentación
     } catch (err) {
       console.error('[AtomicSyncModal] Fallo en la sincronización:', err);
       setHasError(true);
