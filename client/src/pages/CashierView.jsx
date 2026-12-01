@@ -79,6 +79,8 @@ const CashierView = () => {
   const [showInitialAmountModal, setShowInitialAmountModal] = useState(false);
   const [initialAmount, setInitialAmount] = useState('');
   const [formError, setFormError] = useState(null);
+  const [isTogglingShift, setIsTogglingShift] = useState(false);
+  const toggleInFlightRef = useRef(false);
 
   // Dropdowns
   const [activeDropdownId, setActiveDropdownId] = useState(null);
@@ -713,9 +715,11 @@ const CashierView = () => {
     return !!(tableError || statusError);
   }, [openTables, currentStatus]);
 
+  const isOptimisticActive = Boolean(currentStatus?.isOptimistic || isTogglingShift);
+
   // Active shift toggle logic
   const handleToggleShift = async () => {
-    if (!currentStatus) return;
+    if (!currentStatus || toggleInFlightRef.current || currentStatus?.isOptimistic) return;
 
     if (currentStatus.estado === 'abierto') {
       if (hasPricingError) {
@@ -733,6 +737,7 @@ const CashierView = () => {
 
   const confirmOpenShift = async (e) => {
     e.preventDefault();
+    if (toggleInFlightRef.current) return;
     if (Number.isNaN(initialAmount) || initialAmount === null || initialAmount === '' || parseFloat(initialAmount) < 0) {
       setFormError("Monto inicial no válido.");
       return;
@@ -741,6 +746,10 @@ const CashierView = () => {
   };
 
   const executeToggle = (montoInicial) => {
+    if (toggleInFlightRef.current) return;
+    toggleInFlightRef.current = true;
+    setIsTogglingShift(true);
+
     const accion = currentStatus?.estado === 'abierto' ? 'close' : 'open';
     const activeTenant = getActiveRestaurant();
     const tenantId = user?.restauranteId || activeTenant?.id || 1;
@@ -763,8 +772,47 @@ const CashierView = () => {
           }));
           showToast("Estado de caja cambiado localmente (Modo Offline).", "success");
         })
-        .catch(err => showToast(err.message, 'error'));
+        .catch(err => showToast(err.message, 'error'))
+        .finally(() => {
+          toggleInFlightRef.current = false;
+          setIsTogglingShift(false);
+        });
       return;
+    }
+
+    // Snapshot previo para rollback en caso de fallo
+    const prevStatus = currentStatus;
+    const prevHistory = history;
+    const prevIsOpen = currentStatus?.estado === 'abierto';
+
+    // UI Optimista al abrir caja: cerrar modal y mostrar fila visual al instante
+    if (accion === 'open') {
+      const nextSessionNum = (history?.data?.[0]?.numeroSesion || 0) + 1;
+      const optimisticRow = {
+        id: `optimistic-${Date.now()}`,
+        numeroSesion: nextSessionNum,
+        fechaInicio: new Date().toISOString(),
+        fechaFin: null,
+        montoInicial,
+        egresos: 0,
+        ingresos: { efectivo: 0, yape: 0, plin: 0, tarjeta: 0, izipay: 0, niubiz: 0, manual: 0 },
+        totalPropinas: 0,
+        totalCaja: montoInicial,
+        totalBruto: montoInicial,
+        estado: 'abierto',
+        usuarioId: user?.id,
+        usuario: { nombre: user?.nombre || 'Caja' },
+        isOptimistic: true
+      };
+
+      setShowInitialAmountModal(false);
+      setCurrentPage(1);
+      fetchStatus({ ...optimisticRow });
+      fetchHistory({
+        ...(history || { meta: { page: 1, totalPages: 1 } }),
+        data: [optimisticRow, ...(history?.data || [])]
+      });
+      if (setCajaStatus) setCajaStatus(tenantId, true);
     }
 
     fetch('/api/cashier/toggle', {
@@ -784,18 +832,34 @@ const CashierView = () => {
         // Hidratar snapshot de fondo para incorporar el cambio de sesión (omitiendo productos)
         offlineSnapshotService.hydrateOperationalSnapshot({ skipProducts: true }).catch(() => { });
 
-        fetchStatus();
-        setCurrentPage(1);
-        fetchHistory();
         setShowInitialAmountModal(false);
+        setCurrentPage(1);
+        await Promise.all([
+          fetchStatus(),
+          fetchHistory(),
+          refreshCajaStatus ? refreshCajaStatus(tenantId) : Promise.resolve()
+        ]);
         if (setCajaStatus) setCajaStatus(tenantId, accion === 'open');
-        if (refreshCajaStatus) await refreshCajaStatus(tenantId);
         window.dispatchEvent(new CustomEvent('caja-status-changed', {
           detail: { tenantId, isOpen: accion === 'open' }
         }));
         showToast("Estado de caja cambiado correctamente.", "success");
       })
-      .catch(err => showToast(err.message, 'error'));
+      .catch(err => {
+        // Rollback completo si falla el POST
+        if (accion === 'open') {
+          fetchStatus(prevStatus);
+          fetchHistory(prevHistory);
+          if (setCajaStatus) setCajaStatus(tenantId, prevIsOpen);
+          setFormError(err.message || "Error al abrir caja. Inténtalo nuevamente.");
+          setShowInitialAmountModal(true);
+        }
+        showToast(err.message || "Error al cambiar estado de caja.", 'error');
+      })
+      .finally(() => {
+        toggleInFlightRef.current = false;
+        setIsTogglingShift(false);
+      });
   };
 
   // Manual movements submit handler
@@ -1493,17 +1557,19 @@ const CashierView = () => {
                 {shiftStatus === 'abierto' ? (
                   <button
                     onClick={handleToggleShift}
-                    title="Presione para cerrar caja"
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 transition-all cursor-pointer shadow-xs active:scale-95"
+                    disabled={isOptimisticActive}
+                    title={isOptimisticActive ? "Sincronizando apertura de caja..." : "Presione para cerrar caja"}
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800 transition-all cursor-pointer shadow-xs active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                    ABIERTO
+                    {isOptimisticActive ? 'ABRIENDO...' : 'ABIERTO'}
                   </button>
                 ) : (
                   <button
                     onClick={handleToggleShift}
+                    disabled={isTogglingShift}
                     title="Presione para abrir caja"
-                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 dark:bg-rose-950/30 dark:text-rose-400 border border-rose-200 dark:border-rose-800 transition-all cursor-pointer shadow-xs active:scale-95"
+                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 dark:bg-rose-950/30 dark:text-rose-400 border border-rose-200 dark:border-rose-800 transition-all cursor-pointer shadow-xs active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-rose-500"></span>
                     CERRADO
@@ -1553,13 +1619,14 @@ const CashierView = () => {
                 <button
                   type="button"
                   onClick={() => {
+                    if (isOptimisticActive) return;
                     if (shiftStatus !== 'abierto') {
                       showToast("Debe abrir caja antes de registrar un movimiento.", "error");
                       return;
                     }
                     setIsMovModalOpen(true);
                   }}
-                  disabled={shiftStatus !== 'abierto'}
+                  disabled={shiftStatus !== 'abierto' || isOptimisticActive}
                   className="flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed group shadow-[0_4px_12px_-2px_rgba(242,101,34,0.4)] active:scale-95 transition-all font-sans border-0"
                   style={{ backgroundColor: 'var(--primary, #F26522)' }}
                 >
@@ -1769,12 +1836,18 @@ const CashierView = () => {
                           {/* Actions */}
                           <td className="py-3 px-4 text-center" onClick={(e) => e.stopPropagation()}>
                             <div className="flex justify-center items-center h-10">
-                              <SmoothDropdown
-                                id={arq.id}
-                                dropUp={paginatedHistory.indexOf(arq) >= paginatedHistory.length - 2}
-                                items={cashierActions}
-                                onAction={(actionId) => handleRowAction(actionId, arq.id)}
-                              />
+                              {arq.isOptimistic ? (
+                                <span className="text-[11px] font-semibold text-[var(--text-muted)] animate-pulse">
+                                  Sincronizando...
+                                </span>
+                              ) : (
+                                <SmoothDropdown
+                                  id={arq.id}
+                                  dropUp={paginatedHistory.indexOf(arq) >= paginatedHistory.length - 2}
+                                  items={cashierActions}
+                                  onAction={(actionId) => handleRowAction(actionId, arq.id)}
+                                />
+                              )}
                             </div>
                           </td>
                         </tr>
@@ -2394,9 +2467,10 @@ const CashierView = () => {
                   </div>
                   <button
                     type="submit"
-                    className="glass-button primary w-full py-3 px-4 text-sm font-semibold transition-colors shadow-xs cursor-pointer font-sans"
+                    disabled={isTogglingShift}
+                    className="glass-button primary w-full py-3 px-4 text-sm font-semibold transition-colors shadow-xs cursor-pointer font-sans disabled:opacity-50 disabled:cursor-not-allowed"
                   >
-                    Abrir Caja Registradora
+                    {isTogglingShift ? 'Abriendo Caja...' : 'Abrir Caja Registradora'}
                   </button>
                 </form>
               </div>

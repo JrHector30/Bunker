@@ -4818,24 +4818,24 @@ app.post('/api/cashier/toggle', async (req, res) => {
         const currentState = lastArqueo?.estado || 'cerrado';
 
         if (currentState === 'cerrado') {
-            // OPEN NEW SHIFT - Calculate consecutive numeroSesion for this restaurant
-            const maxArqueo = await prisma.arqueo.findFirst({
-                where: { restauranteId: tenantId, numeroSesion: { not: null } },
-                orderBy: { numeroSesion: 'desc' }
-            });
-            const totalArqueosCount = await prisma.arqueo.count({ where: { restauranteId: tenantId } });
+            // OPEN NEW SHIFT - Calculate consecutive numeroSesion for this restaurant in parallel
+            const [maxArqueo, totalArqueosCount, fallbackAdmin] = await Promise.all([
+                prisma.arqueo.findFirst({
+                    where: { restauranteId: tenantId, numeroSesion: { not: null } },
+                    orderBy: { numeroSesion: 'desc' },
+                    select: { numeroSesion: true }
+                }),
+                prisma.arqueo.count({ where: { restauranteId: tenantId } }),
+                req.body.usuarioId
+                    ? Promise.resolve(null)
+                    : prisma.user.findFirst({ where: { restauranteId: tenantId }, select: { id: true } })
+            ]);
             const nextNumeroSesion = Math.max(
                 maxArqueo?.numeroSesion || 0,
                 totalArqueosCount
             ) + 1;
 
-            let targetUserId = req.body.usuarioId;
-            if (!targetUserId) {
-                const tenantAdmin = await prisma.user.findFirst({
-                    where: { restauranteId: tenantId }
-                });
-                targetUserId = tenantAdmin ? tenantAdmin.id : 1;
-            }
+            const targetUserId = req.body.usuarioId || (fallbackAdmin ? fallbackAdmin.id : 1);
 
             const newArqueo = await prisma.arqueo.create({
                 data: {
@@ -4847,7 +4847,6 @@ app.post('/api/cashier/toggle', async (req, res) => {
                     numeroSesion: nextNumeroSesion
                 }
             });
-            closedArqueoCache.clear();
             return res.json({ message: "Caja Abierta", arqueo: newArqueo });
         } else {
             // CLOSE EXISTING SHIFT
@@ -4880,7 +4879,6 @@ app.post('/api/cashier/toggle', async (req, res) => {
                     // We could update final amounts here too if we want to freeze them
                 }
             });
-            closedArqueoCache.clear();
             return res.json({ message: "Caja Cerrada", arqueo: closedArqueo });
         }
     } catch (e) {
