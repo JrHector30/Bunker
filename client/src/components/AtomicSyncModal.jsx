@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
-import { AlertCircle, AlertTriangle, RefreshCw } from 'lucide-react';
+import { AlertCircle, AlertTriangle, RefreshCw, X } from 'lucide-react';
 import db from '../offline/database';
 import { QueueStatus } from '../offline/tables';
 import { queueService } from '../offline/queue/queueService';
@@ -623,6 +623,17 @@ export const AtomicSyncModal = ({
                       : 'Sincronizando operaciones locales y actualizando el servidor...'}
                 </p>
               </div>
+              {(isDone || hasError) && (
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Cerrar"
+                  title="Cerrar"
+                  className="p-1.5 rounded-lg text-neutral-400 hover:text-neutral-700 dark:hover:text-neutral-200 hover:bg-neutral-100 dark:hover:bg-neutral-900 transition-colors cursor-pointer border-0 bg-transparent shrink-0"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              )}
             </div>
 
             {/* Barra de progreso global */}
