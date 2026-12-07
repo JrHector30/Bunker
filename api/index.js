@@ -3864,8 +3864,11 @@ const sendReceiptEmail = async (to, comanda, detalles) => {
         }, {
             headers: { 'Authorization': `Bearer ${process.env.RESEND_API_KEY}` }
         });
+        return { sent: true };
     } catch (e) {
-        console.error("Error sending receipt email:", e.response?.data || e.message);
+        const errDetail = e.response?.data || e.message;
+        console.error("Error sending receipt email:", errDetail);
+        return { sent: false, error: errDetail };
     }
 };
 
@@ -4005,14 +4008,16 @@ app.post('/api/checkout/:mesaId', async (req, res) => {
             }
         }
 
+        let emailStatus = null;
         if (email) {
-            sendReceiptEmail(email, closedOrder, order.detalles).catch(err => {
+            emailStatus = await sendReceiptEmail(email, closedOrder, order.detalles).catch(err => {
                 console.error("[Checkout] Error al enviar comprobante:", err);
+                return { sent: false, error: err.message };
             });
         }
 
         // Responder al cliente una vez completadas las operaciones
-        res.json({ ...closedOrder, total, message: "Ticket generated" });
+        res.json({ ...closedOrder, total, emailStatus, message: "Ticket generated" });
     } catch (error) {
         console.error("Error finalizing payment:", error);
         res.status(500).json({ error: "Error al registrar pago: " + error.message });
