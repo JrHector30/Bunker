@@ -308,13 +308,15 @@ export default function ReportesView({
       const uName =
         c.usuarioNombre || (c.usuarioRol === "admin" ? "Administrador" : "Sin mozo asignado");
       if (!waitersMap[uName]) {
-        waitersMap[uName] = { mozo: uName, pedidos: 0, total: 0 };
+        waitersMap[uName] = { mozo: uName, pedidos: 0, propinas: 0, total: 0 };
       }
       waitersMap[uName].pedidos += 1;
+      waitersMap[uName].propinas += parseFloat(c.propina || 0);
       waitersMap[uName].total += c.total || 0;
     });
     const ventasPorMozo = Object.values(waitersMap).map((w) => ({
       ...w,
+      propinas: parseFloat(w.propinas.toFixed(2)),
       total: parseFloat(w.total.toFixed(2)),
     }));
 
@@ -590,13 +592,13 @@ export default function ReportesView({
 
     const waiterRows = activeSession.ventasPorMozo.map((w) => {
       const avg = w.pedidos > 0 ? (w.total / w.pedidos).toFixed(2) : "0.00";
-      return [w.mozo, `${w.pedidos}`, `S/. ${avg}`, `S/. ${w.total.toFixed(2)}`];
+      return [w.mozo, `${w.pedidos}`, `S/. ${avg}`, `S/. ${(w.propinas || 0).toFixed(2)}`, `S/. ${w.total.toFixed(2)}`];
     });
 
     autoTable(doc, {
       startY: currentY + 4,
-      head: [["Nombre del Mozo", "Comandas Atendidas", "Ticket Promedio", "Venta Total Cobrada"]],
-      body: waiterRows.length > 0 ? waiterRows : [["Sin datos de mozos", "-", "-", "0.00"]],
+      head: [["Nombre del Mozo", "Comandas Atendidas", "Ticket Promedio", "Propinas", "Venta Total Cobrada"]],
+      body: waiterRows.length > 0 ? waiterRows : [["Sin datos de mozos", "-", "-", "0.00", "0.00"]],
       theme: "striped",
       headStyles: { fillColor: [15, 23, 42], textColor: 255, fontStyle: "bold", fontSize: 9, halign: "center" },
       bodyStyles: { fontSize: 8.5, textColor: 50, halign: "center" },
@@ -1294,17 +1296,18 @@ export default function ReportesView({
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse">
                   <thead>
-                    <tr className="border-0 border-b border-solid border-neutral-200/80 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 text-[11px] font-medium text-neutral-500 dark:text-neutral-400 text-center">
-                      <th className="py-2.5 px-4 text-center">Mozo</th>
-                      <th className="py-2.5 px-4 text-center">Pedidos</th>
-                      <th className="py-2.5 px-4 text-center">Ticket prom.</th>
-                      <th className="py-2.5 px-4 text-center">Venta total</th>
+                    <tr className="border-0 border-b border-solid border-neutral-200/80 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 text-[11px] font-medium text-neutral-500 dark:text-neutral-400 !text-center">
+                      <th className="py-2.5 px-4 !text-center">Mozo</th>
+                      <th className="py-2.5 px-4 !text-center">Pedidos</th>
+                      <th className="py-2.5 px-4 !text-center">Ticket prom.</th>
+                      <th className="py-2.5 px-4 !text-center">Propinas</th>
+                      <th className="py-2.5 px-4 !text-center">Venta total</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/80 text-xs sm:text-[13px] text-center">
+                  <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/80 text-xs sm:text-[13px] !text-center">
                     {activeSession.ventasPorMozo.length === 0 ? (
                       <tr>
-                        <td colSpan="4" className="py-8 text-center text-xs text-neutral-400">
+                        <td colSpan="5" className="py-8 !text-center text-xs text-neutral-400">
                           Sin datos de mozos registrados
                         </td>
                       </tr>
@@ -1316,16 +1319,19 @@ export default function ReportesView({
                             key={w.mozo}
                             className="hover:bg-neutral-50/60 dark:hover:bg-neutral-900/40 transition-colors"
                           >
-                            <td className="py-3.5 px-4 text-center font-medium text-neutral-950 dark:text-white align-middle">
+                            <td className="py-3.5 px-4 !text-center font-medium text-neutral-950 dark:text-white align-middle">
                               {w.mozo}
                             </td>
-                            <td className="py-3.5 px-4 text-center text-neutral-600 dark:text-neutral-300 tabular-nums align-middle">
+                            <td className="py-3.5 px-4 !text-center text-neutral-600 dark:text-neutral-300 tabular-nums align-middle">
                               {w.pedidos}
                             </td>
-                            <td className="py-3.5 px-4 text-center text-neutral-500 dark:text-neutral-400 tabular-nums align-middle">
+                            <td className="py-3.5 px-4 !text-center text-neutral-500 dark:text-neutral-400 tabular-nums align-middle">
                               S/. {waiterAvg.toFixed(2)}
                             </td>
-                            <td className="py-3.5 px-4 text-center font-semibold text-neutral-950 dark:text-white tabular-nums align-middle">
+                            <td className="py-3.5 px-4 !text-center font-medium text-amber-600 dark:text-amber-400 tabular-nums align-middle">
+                              S/. {(w.propinas || 0).toFixed(2)}
+                            </td>
+                            <td className="py-3.5 px-4 !text-center font-semibold text-neutral-950 dark:text-white tabular-nums align-middle">
                               S/. {w.total.toFixed(2)}
                             </td>
                           </tr>
@@ -1389,41 +1395,41 @@ export default function ReportesView({
                             <div className="hidden md:block overflow-x-auto">
                               <table className="w-full border-collapse">
                                 <thead>
-                                  <tr className="border-0 border-b border-solid border-neutral-200/70 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 text-[11px] font-medium text-neutral-500 dark:text-neutral-400 text-center">
-                                    <th className="py-2 px-3 text-center">Comanda</th>
-                                    <th className="py-2 px-3 text-center">Plato</th>
-                                    <th className="py-2 px-3 text-center">Cant.</th>
-                                    <th className="py-2 px-3 text-center">Mesa</th>
-                                    <th className="py-2 px-3 text-center">Mozo</th>
-                                    <th className="py-2 px-3 text-center">Tiempo</th>
-                                    <th className="py-2 px-3 text-center">Hora listo</th>
+                                  <tr className="border-0 border-b border-solid border-neutral-200/70 dark:border-neutral-800 bg-neutral-50/70 dark:bg-neutral-900/40 text-[11px] font-medium text-neutral-500 dark:text-neutral-400 !text-center">
+                                    <th className="py-2 px-3 !text-center">Comanda</th>
+                                    <th className="py-2 px-3 !text-center">Plato</th>
+                                    <th className="py-2 px-3 !text-center">Cant.</th>
+                                    <th className="py-2 px-3 !text-center">Mesa</th>
+                                    <th className="py-2 px-3 !text-center">Mozo</th>
+                                    <th className="py-2 px-3 !text-center">Tiempo</th>
+                                    <th className="py-2 px-3 !text-center">Hora listo</th>
                                   </tr>
                                 </thead>
-                                <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/60 text-xs text-center">
+                                <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/60 text-xs !text-center">
                                   {chef.itemsDetalle.map((dish, idx) => (
                                     <tr
                                       key={`${dish.comanda}-${idx}`}
                                       className="hover:bg-neutral-50/60 dark:hover:bg-neutral-900/30 transition-colors"
                                     >
-                                      <td className="py-2.5 px-3 text-center font-mono font-semibold text-neutral-950 dark:text-white tabular-nums align-middle">
+                                      <td className="py-2.5 px-3 !text-center font-mono font-semibold text-neutral-950 dark:text-white tabular-nums align-middle">
                                         {dish.comanda}
                                       </td>
-                                      <td className="py-2.5 px-3 text-center text-neutral-700 dark:text-neutral-300 align-middle">
+                                      <td className="py-2.5 px-3 !text-center text-neutral-700 dark:text-neutral-300 align-middle">
                                         {dish.plato}
                                       </td>
-                                      <td className="py-2.5 px-3 text-center text-neutral-600 dark:text-neutral-300 tabular-nums align-middle">
+                                      <td className="py-2.5 px-3 !text-center text-neutral-600 dark:text-neutral-300 tabular-nums align-middle">
                                         {dish.cantidad}
                                       </td>
-                                      <td className="py-2.5 px-3 text-center text-neutral-500 dark:text-neutral-400 align-middle">
+                                      <td className="py-2.5 px-3 !text-center text-neutral-500 dark:text-neutral-400 align-middle">
                                         {dish.mesa}
                                       </td>
-                                      <td className="py-2.5 px-3 text-center text-neutral-500 dark:text-neutral-400 align-middle">
+                                      <td className="py-2.5 px-3 !text-center text-neutral-500 dark:text-neutral-400 align-middle">
                                         {dish.mozo}
                                       </td>
-                                      <td className="py-2.5 px-3 text-center font-medium text-neutral-900 dark:text-neutral-100 tabular-nums align-middle">
+                                      <td className="py-2.5 px-3 !text-center font-medium text-neutral-900 dark:text-neutral-100 tabular-nums align-middle">
                                         {dish.tiempo}
                                       </td>
-                                      <td className="py-2.5 px-3 text-center text-neutral-500 tabular-nums align-middle">
+                                      <td className="py-2.5 px-3 !text-center text-neutral-500 tabular-nums align-middle">
                                         {dish.horaListo}
                                       </td>
                                     </tr>
@@ -1547,35 +1553,35 @@ export default function ReportesView({
                                 <div className="hidden md:block overflow-x-auto">
                                   <table className="w-full border-collapse">
                                     <thead>
-                                      <tr className="border-0 border-b border-solid border-neutral-100 dark:border-neutral-800/80 text-[11px] font-medium text-neutral-400 text-center">
-                                        <th className="py-2 px-3 text-center">
+                                      <tr className="border-0 border-b border-solid border-neutral-100 dark:border-neutral-800/80 text-[11px] font-medium text-neutral-400 !text-center">
+                                        <th className="py-2 px-3 !text-center">
                                           Productos ({cmd.items.length})
                                         </th>
-                                        <th className="py-2 px-3 text-center">Precio</th>
-                                        <th className="py-2 px-3 text-center">Cocinero</th>
-                                        <th className="py-2 px-3 text-center">Kardex</th>
-                                        <th className="py-2 px-3 text-center">Subtotal</th>
+                                        <th className="py-2 px-3 !text-center">Precio</th>
+                                        <th className="py-2 px-3 !text-center">Cocinero</th>
+                                        <th className="py-2 px-3 !text-center">Kardex</th>
+                                        <th className="py-2 px-3 !text-center">Subtotal</th>
                                       </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/60 text-xs text-center">
+                                    <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/60 text-xs !text-center">
                                       {cmd.items.map((item) => (
                                         <tr
                                           key={item.id}
                                           className="hover:bg-neutral-50/50 dark:hover:bg-neutral-900/30 transition-colors"
                                         >
-                                          <td className="py-2.5 px-3 text-center text-neutral-700 dark:text-neutral-300 align-middle">
+                                          <td className="py-2.5 px-3 !text-center text-neutral-700 dark:text-neutral-300 align-middle">
                                             <span className="font-mono font-medium text-neutral-500 dark:text-neutral-400 tabular-nums mr-1.5">
                                               {item.cantidad}×
                                             </span>
                                             <span>{item.nombre}</span>
                                           </td>
-                                          <td className="py-2.5 px-3 text-center text-neutral-500 tabular-nums align-middle">
+                                          <td className="py-2.5 px-3 !text-center text-neutral-500 tabular-nums align-middle">
                                             S/. {item.precio.toFixed(2)}
                                           </td>
-                                          <td className="py-2.5 px-3 text-center text-neutral-500 align-middle">
+                                          <td className="py-2.5 px-3 !text-center text-neutral-500 align-middle">
                                             {item.cocinero}
                                           </td>
-                                          <td className="py-2.5 px-3 text-center align-middle">
+                                          <td className="py-2.5 px-3 !text-center align-middle">
                                             <span
                                               className={`inline-flex items-center justify-center gap-1 text-[11px] ${
                                                 item.kardexStatus === "Stock verificado" ||
@@ -1593,7 +1599,7 @@ export default function ReportesView({
                                               <span>{item.kardexStatus}</span>
                                             </span>
                                           </td>
-                                          <td className="py-2.5 px-3 text-center font-medium text-neutral-800 dark:text-neutral-200 tabular-nums align-middle">
+                                          <td className="py-2.5 px-3 !text-center font-medium text-neutral-800 dark:text-neutral-200 tabular-nums align-middle">
                                             S/. {item.subtotal.toFixed(2)}
                                           </td>
                                         </tr>
@@ -1700,41 +1706,41 @@ export default function ReportesView({
                             <div className="hidden md:block overflow-x-auto">
                               <table className="w-full border-collapse">
                                 <thead>
-                                  <tr className="border-0 border-b border-solid border-neutral-100 dark:border-neutral-800/80 bg-neutral-50/60 dark:bg-neutral-900/30 text-[11px] font-medium text-neutral-400 text-center">
-                                    <th className="py-2 px-3 text-center">
+                                  <tr className="border-0 border-b border-solid border-neutral-100 dark:border-neutral-800/80 bg-neutral-50/60 dark:bg-neutral-900/30 text-[11px] font-medium text-neutral-400 !text-center">
+                                    <th className="py-2 px-3 !text-center">
                                       Productos ({cmd.items.length})
                                     </th>
-                                    <th className="py-2 px-3 text-center">Cocinero</th>
-                                    <th className="py-2 px-3 text-center">Kardex</th>
-                                    <th className="py-2 px-3 text-center">Estado</th>
-                                    <th className="py-2 px-3 text-center">Subtotal</th>
+                                    <th className="py-2 px-3 !text-center">Cocinero</th>
+                                    <th className="py-2 px-3 !text-center">Kardex</th>
+                                    <th className="py-2 px-3 !text-center">Estado</th>
+                                    <th className="py-2 px-3 !text-center">Subtotal</th>
                                   </tr>
                                 </thead>
-                                <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/60 text-xs text-center">
+                                <tbody className="divide-y divide-neutral-100 dark:divide-neutral-800/60 text-xs !text-center">
                                   {cmd.items.map((item) => (
                                     <tr
                                       key={item.id}
                                       className="hover:bg-neutral-50/50 dark:hover:bg-neutral-900/30 transition-colors"
                                     >
-                                      <td className="py-2.5 px-3 text-center text-neutral-700 dark:text-neutral-300 align-middle">
+                                      <td className="py-2.5 px-3 !text-center text-neutral-700 dark:text-neutral-300 align-middle">
                                         <span className="font-mono font-medium text-neutral-500 dark:text-neutral-400 tabular-nums mr-1.5">
                                           {item.cantidad}×
                                         </span>
                                         <span>{item.nombre}</span>
                                       </td>
-                                      <td className="py-2.5 px-3 text-center text-neutral-500 align-middle">
+                                      <td className="py-2.5 px-3 !text-center text-neutral-500 align-middle">
                                         {item.cocinero}
                                       </td>
-                                      <td className="py-2.5 px-3 text-center text-neutral-500 align-middle">
+                                      <td className="py-2.5 px-3 !text-center text-neutral-500 align-middle">
                                         {item.kardexStatus}
                                       </td>
-                                      <td className="py-2.5 px-3 text-center align-middle">
+                                      <td className="py-2.5 px-3 !text-center align-middle">
                                         <span className="inline-flex items-center justify-center gap-1 text-neutral-800 dark:text-neutral-200 capitalize font-medium">
                                           <Check className="w-3 h-3 text-emerald-500" />
                                           {item.estado}
                                         </span>
                                       </td>
-                                      <td className="py-2.5 px-3 text-center font-medium text-neutral-800 dark:text-neutral-200 tabular-nums align-middle">
+                                      <td className="py-2.5 px-3 !text-center font-medium text-neutral-800 dark:text-neutral-200 tabular-nums align-middle">
                                         S/. {item.subtotal.toFixed(2)}
                                       </td>
                                     </tr>

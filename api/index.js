@@ -3534,6 +3534,7 @@ app.get('/api/staff/stats', async (req, res) => {
                 usuarioRol: c.usuario ? c.usuario.rol : 'mozo',
                 mesaId: c.mesaId,
                 mesaNum: c.mesa ? c.mesa.numero : 'Mesa',
+                propina: c.propina || 0,
                 total: (c.detalles || []).reduce((sum, d) => sum + ((d.plato ? d.plato.precio : (d.precio || 0)) * d.cantidad), 0),
                 detalles: (c.detalles || []).map(d => ({
                     id: d.id,
